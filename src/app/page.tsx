@@ -1,0 +1,358 @@
+import React from 'react';
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { servicesData } from '../data/servicesData';
+import { blogPosts } from '../data/blogPosts';
+import { siteConfig } from '../config/siteConfig';
+import { AuditCtaBand } from '../components/ui/AuditCtaBand';
+
+export const metadata: Metadata = {
+  title: {
+    absolute: 'Whistlenaut | Clear, Honest Digital Marketing and SEO Help',
+  },
+  description: 'Whistlenaut helps businesses get discovered, remembered and chosen with clear SEO, content, social, email and paid ads support. Start with a free SEO audit.',
+  alternates: {
+    canonical: siteConfig.siteUrl,
+  },
+  openGraph: {
+    title: 'Whistlenaut | Clear, Honest Digital Marketing and SEO Help',
+    description: 'Whistlenaut helps businesses get discovered, remembered and chosen with clear SEO, content, social, email and paid ads support. Start with a free SEO audit.',
+    url: siteConfig.siteUrl,
+    siteName: siteConfig.brandName,
+    type: 'website',
+  },
+};
+
+export default function HomePage() {
+  const faqData = [
+    {
+      question: "How long does SEO take?",
+      answer: "Usually several months. It depends on competition and where the site starts. No one can promise a ranking, but steady progress is measurable."
+    },
+    {
+      question: "What’s included in the free audit?",
+      answer: "A PDF report with the top fixes for your site, sent by email."
+    }
+  ];
+
+  const homeStructuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": siteConfig.brandName,
+      "url": siteConfig.siteUrl,
+      "description": siteConfig.description,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": siteConfig.brandName,
+      "url": siteConfig.siteUrl,
+      "description": siteConfig.description,
+      "image": `${siteConfig.siteUrl}/favicon.svg`
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqData.map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.answer
+        }
+      }))
+    }
+  ];
+
+  return (
+    <>
+      {/* Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData) }}
+      />
+
+      {/* 1. HERO SECTION */}
+      <div className="hero relative overflow-hidden py-12 md:py-16">
+        {/* Floating blobs from reference */}
+        <div className="bl b1 absolute rounded-full bg-[#E3F1E7] w-[360px] h-[360px] -right-[90px] -top-[70px] animate-blob-1 pointer-events-none" aria-hidden="true" />
+        <div className="bl b2 absolute rounded-full bg-[#8CC3A3] opacity-35 w-[210px] h-[210px] -left-[70px] -bottom-[50px] animate-blob-2 pointer-events-none" aria-hidden="true" />
+
+        <div className="max-w-[1080px] mx-auto px-5 relative z-10">
+          <div className="grid gap-10 min-[900px]:grid-cols-[1.1fr_0.9fr] items-center">
+            {/* Left Content */}
+            <div>
+              <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-3">
+                Discovered. Remembered. Chosen.
+              </p>
+              <h1 className="font-serif text-[clamp(2.4rem,7vw,4.1rem)] font-semibold text-navy leading-[1.12] tracking-[-0.015em] mb-4">
+                Digital marketing that helps the right people <span className="hl">find and choose</span> you.
+              </h1>
+              <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.6] mb-6">
+                Clear, honest marketing explained in simple steps.
+              </p>
+              <div className="flex gap-3 flex-wrap mt-6">
+                <Link
+                  href="/free-seo-audit/"
+                  className="btn inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full font-semibold text-[1rem] bg-navy text-[#F8F2E7] shadow-btn hover:translate-y-[-2px] transition-transform"
+                >
+                  Get a free SEO audit
+                </Link>
+                <a
+                  href="#how"
+                  className="btn o inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full font-semibold text-[1rem] bg-transparent text-navy shadow-[inset_0_0_0_1.5px_#17305B] hover:translate-y-[-2px] transition-transform"
+                >
+                  See how it works
+                </a>
+              </div>
+            </div>
+
+            {/* Right Search Mock Card */}
+            <div className="mk bg-[#17305B] text-[#F8F2E7] border border-[#3B5C93] rounded-[26px] p-5 shadow-mock animate-mock" aria-hidden="true">
+              <div className="sb bg-[#22427A] rounded-full py-3 px-4 text-[#B8C6DB] text-sm sm:text-[0.95rem] mb-3.5 flex items-center gap-2">
+                <span>🔍</span>
+                <span>trusted bakery for birthday cakes</span>
+              </div>
+              <div className="rs bg-[#2A4D8A] rounded-[18px] p-4 flex gap-3.5 items-center mt-3.5">
+                <span className="fv w-9 h-9 rounded-full bg-[#8CC3A3] flex-shrink-0" />
+                <div className="flex-1">
+                  <b className="text-white text-sm sm:text-base font-semibold">Your Business</b>
+                  <div className="ln h-[9px] rounded-[9px] bg-[#3B5C93] my-1.5 w-[80%]" />
+                </div>
+                <span className="fd ml-auto text-xs font-bold bg-[#8CC3A3] text-[#17305B] px-2.5 py-1 rounded-full">
+                  Found
+                </span>
+              </div>
+              <div className="rs g border border-dashed border-[#3B5C93] bg-transparent rounded-[18px] p-4 flex gap-3.5 items-center mt-3.5">
+                <span className="fv w-9 h-9 rounded-full bg-[#8CC3A3] opacity-40 flex-shrink-0" />
+                <div className="flex-1">
+                  <div className="ln h-[9px] rounded-[9px] bg-[#3B5C93] my-1.5 w-[80%]" />
+                  <div className="ln h-[9px] rounded-[9px] bg-[#3B5C93] my-1.5 w-[55%]" />
+                </div>
+              </div>
+              <div className="rs g border border-dashed border-[#3B5C93] bg-transparent rounded-[18px] p-4 flex gap-3.5 items-center mt-3.5">
+                <span className="fv w-9 h-9 rounded-full bg-[#8CC3A3] opacity-40 flex-shrink-0" />
+                <div className="flex-1">
+                  <div className="ln h-[9px] rounded-[9px] bg-[#3B5C93] my-1.5 w-[80%]" />
+                  <div className="ln h-[9px] rounded-[9px] bg-[#3B5C93] my-1.5 w-[65%]" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. THREE TRUST CARDS */}
+      <div className="max-w-[1080px] mx-auto px-5 mb-14">
+        <ul className="grid gap-[1.1rem] grid-cols-1 md:grid-cols-3 list-none p-0 m-0">
+          {/* Card 1: Navy */}
+          <li className="card rv bg-[#17305B] text-[#F8F2E7] border border-[#17305B] rounded-[22px] p-6 shadow-card hover:translate-y-[-5px] hover:shadow-lift transition-all">
+            <i className="n w-10 h-10 rounded-full bg-[#8CC3A3] text-[#17305B] font-bold text-base flex items-center justify-center mb-3.5 not-italic">
+              1
+            </i>
+            <h3 className="font-serif text-[1.2rem] font-semibold text-[#F8F2E7] mb-2">
+              Plain language
+            </h3>
+            <p className="text-[#C3CFE0] text-sm leading-relaxed m-0">
+              Every term is explained the first time it appears.
+            </p>
+          </li>
+
+          {/* Card 2: Sage */}
+          <li className="card rv bg-[#8CC3A3] text-[#17305B] border border-[#8CC3A3] rounded-[22px] p-6 shadow-card hover:translate-y-[-5px] hover:shadow-lift transition-all">
+            <i className="n w-10 h-10 rounded-full bg-[#17305B] text-[#F8F2E7] font-bold text-base flex items-center justify-center mb-3.5 not-italic">
+              2
+            </i>
+            <h3 className="font-serif text-[1.2rem] font-semibold text-[#17305B] mb-2">
+              No ranking guarantees
+            </h3>
+            <p className="text-[#23466B] text-sm leading-relaxed m-0">
+              Honest timelines instead of big promises.
+            </p>
+          </li>
+
+          {/* Card 3: Navy */}
+          <li className="card rv bg-[#17305B] text-[#F8F2E7] border border-[#17305B] rounded-[22px] p-6 shadow-card hover:translate-y-[-5px] hover:shadow-lift transition-all">
+            <i className="n w-10 h-10 rounded-full bg-[#8CC3A3] text-[#17305B] font-bold text-base flex items-center justify-center mb-3.5 not-italic">
+              3
+            </i>
+            <h3 className="font-serif text-[1.2rem] font-semibold text-[#F8F2E7] mb-2">
+              Audit first
+            </h3>
+            <p className="text-[#C3CFE0] text-sm leading-relaxed m-0">
+              A free PDF with the top fixes, before any plan.
+            </p>
+          </li>
+        </ul>
+      </div>
+
+      {/* 3. HOW IT WORKS */}
+      <section className="sec py-14" id="how">
+        <div className="max-w-[1080px] mx-auto px-5 rv">
+          <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+            A steady process
+          </p>
+          <h2 className="font-serif text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold text-navy mb-8">
+            How it works
+          </h2>
+          <ol className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 list-none p-0 m-0">
+            {/* Step 1 */}
+            <li className="card border-0 border-t-2 border-[#17305B]/25 rounded-none p-0 pt-5 relative before:content-[''] before:absolute before:-top-[7px] before:left-0 before:w-3 before:h-3 before:rounded-full before:bg-[#8CC3A3]">
+              <span className="n block w-auto h-auto bg-transparent rounded-none text-[#2F6B50] font-serif font-semibold text-[2.6rem] leading-none mb-2.5">
+                01
+              </span>
+              <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-2">Audit</h3>
+              <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
+                Review the site to see what works and what holds it back.
+              </p>
+            </li>
+
+            {/* Step 2 */}
+            <li className="card border-0 border-t-2 border-[#17305B]/25 rounded-none p-0 pt-5 relative before:content-[''] before:absolute before:-top-[7px] before:left-0 before:w-3 before:h-3 before:rounded-full before:bg-[#8CC3A3]">
+              <span className="n block w-auto h-auto bg-transparent rounded-none text-[#2F6B50] font-serif font-semibold text-[2.6rem] leading-none mb-2.5">
+                02
+              </span>
+              <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-2">Plan</h3>
+              <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
+                Pick clear priorities by likely impact and effort.
+              </p>
+            </li>
+
+            {/* Step 3 */}
+            <li className="card border-0 border-t-2 border-[#17305B]/25 rounded-none p-0 pt-5 relative before:content-[''] before:absolute before:-top-[7px] before:left-0 before:w-3 before:h-3 before:rounded-full before:bg-[#8CC3A3]">
+              <span className="n block w-auto h-auto bg-transparent rounded-none text-[#2F6B50] font-serif font-semibold text-[2.6rem] leading-none mb-2.5">
+                03
+              </span>
+              <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-2">Fix</h3>
+              <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
+                Improve key pages and technical basics, one step at a time.
+              </p>
+            </li>
+
+            {/* Step 4 */}
+            <li className="card border-0 border-t-2 border-[#17305B]/25 rounded-none p-0 pt-5 relative before:content-[''] before:absolute before:-top-[7px] before:left-0 before:w-3 before:h-3 before:rounded-full before:bg-[#8CC3A3]">
+              <span className="n block w-auto h-auto bg-transparent rounded-none text-[#2F6B50] font-serif font-semibold text-[2.6rem] leading-none mb-2.5">
+                04
+              </span>
+              <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-2">Track</h3>
+              <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
+                Check what changes and share what the evidence shows.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      {/* 4. SERVICES ON SOFT SAGE TINT (#E3F1E7) */}
+      <section className="sec alt bg-[#E3F1E7] py-14">
+        <div className="max-w-[1080px] mx-auto px-5">
+          <div className="rv mb-8">
+            <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+              What Whistlenaut offers
+            </p>
+            <h2 className="font-serif text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold text-navy">
+              Services
+            </h2>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {servicesData.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/services/${s.slug}/`}
+                className="card sv rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-5 sm:p-6 shadow-card hover:translate-y-[-5px] hover:shadow-lift hover:border-[#8CC3A3] transition-all group flex gap-3.5 items-start no-underline"
+              >
+                <span className="sn font-serif font-semibold text-[1.1rem] text-[#2F6B50] min-w-[2rem] pt-0.5">
+                  {s.number}
+                </span>
+                <div className="flex-1">
+                  <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-1 group-hover:text-[#2F6B50] transition-colors">
+                    {s.title}
+                  </h3>
+                  <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
+                    {s.shortDescription}
+                  </p>
+                </div>
+                <b className="ar font-normal text-xl text-[#2F6B50] self-center group-hover:translate-x-1.5 transition-transform" aria-hidden="true">
+                  →
+                </b>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. FROM THE BLOG */}
+      <section className="sec py-14">
+        <div className="max-w-[1080px] mx-auto px-5">
+          <div className="rv mb-8">
+            <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+              Plain-language guides
+            </p>
+            <h2 className="font-serif text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold text-navy">
+              From the blog
+            </h2>
+          </div>
+
+          <div className="grid gap-[1.1rem] grid-cols-1 md:grid-cols-3">
+            {blogPosts.map((p) => (
+              <Link
+                key={p.slug}
+                href={`/blog/${p.slug}/`}
+                className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:translate-y-[-5px] hover:shadow-lift hover:border-[#8CC3A3] transition-all no-underline group"
+              >
+                <span className="tg inline-block text-[0.78rem] font-bold text-[#2F6B50] bg-[#E3F1E7] px-3 py-1 rounded-full mb-3">
+                  {p.topicTag}
+                </span>
+                <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-2 group-hover:text-[#2F6B50] transition-colors">
+                  {p.title}
+                </h3>
+                <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
+                  {p.excerpt}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. QUICK ANSWERS / FAQ (ALT BG #E3F1E7) */}
+      <section className="sec alt bg-[#E3F1E7] py-14">
+        <div className="max-w-[780px] mx-auto px-5">
+          <div className="rv">
+            <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+              Quick answers
+            </p>
+            <h2 className="font-serif text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold text-navy mb-6">
+              A few things people ask
+            </h2>
+
+            <details className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[18px] p-4 sm:p-5 mt-3 group">
+              <summary className="cursor-pointer font-serif font-semibold text-lg sm:text-[1.1rem] text-navy list-none flex justify-between items-center gap-4">
+                <span>How long does SEO take?</span>
+                <span className="text-xl font-normal text-navy group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+              </summary>
+              <p className="text-[#4A5E7A] text-sm sm:text-base leading-relaxed mt-3 pt-3 border-t border-[#E6DCC6]/60 m-0">
+                Usually several months. It depends on competition and where the site starts. No one can promise a ranking, but steady progress is measurable.
+              </p>
+            </details>
+
+            <details className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[18px] p-4 sm:p-5 mt-3 group">
+              <summary className="cursor-pointer font-serif font-semibold text-lg sm:text-[1.1rem] text-navy list-none flex justify-between items-center gap-4">
+                <span>What’s included in the free audit?</span>
+                <span className="text-xl font-normal text-navy group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+              </summary>
+              <p className="text-[#4A5E7A] text-sm sm:text-base leading-relaxed mt-3 pt-3 border-t border-[#E6DCC6]/60 m-0">
+                A PDF report with the top fixes for your site, sent by email.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. CALL TO ACTION BAND */}
+      <AuditCtaBand />
+    </>
+  );
+}

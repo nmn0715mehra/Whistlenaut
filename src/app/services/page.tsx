@@ -1,0 +1,161 @@
+import React from 'react';
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
+import { AuditCtaBand } from '../../components/ui/AuditCtaBand';
+import { servicesData } from '../../data/servicesData';
+import { siteConfig } from '../../config/siteConfig';
+
+export const metadata: Metadata = {
+  title: {
+    absolute: 'Digital Marketing Services: SEO, Content, Email and Ads',
+  },
+  description: 'Explore Whistlenaut’s five digital marketing services: SEO, content, social media, email and paid ads, all explained in plain language and planned around you.',
+  alternates: {
+    canonical: `${siteConfig.siteUrl}/services/`,
+  },
+  openGraph: {
+    title: 'Digital Marketing Services: SEO, Content, Email and Ads',
+    description: 'Explore Whistlenaut’s five digital marketing services: SEO, content, social media, email and paid ads, all explained in plain language and planned around you.',
+    url: `${siteConfig.siteUrl}/services/`,
+    siteName: siteConfig.brandName,
+    type: 'website',
+  },
+};
+
+export default function ServicesPage() {
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Digital Marketing Services: SEO, Content, Email and Ads",
+      "description": "Explore Whistlenaut’s five digital marketing services: SEO, content, social media, email and paid ads, all explained in plain language and planned around you.",
+      "url": `${siteConfig.siteUrl}/services/`,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": siteConfig.siteUrl
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": `${siteConfig.siteUrl}/services/`
+        }
+      ]
+    }
+  ];
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+
+      {/* Navy Title Band */}
+      <div className="bg-[#17305B] text-[#F8F2E7] py-12 md:py-16">
+        <div className="max-w-[1080px] mx-auto px-5">
+          <Breadcrumbs items={[{ label: 'Services' }]} />
+          <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#8CC3A3] mb-2">
+            Five services, one clear plan
+          </p>
+          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.12] tracking-[-0.015em] mb-3">
+            Services
+          </h1>
+          <p className="lead text-lg sm:text-[1.2rem] text-[#C3CFE0] max-w-[34em] leading-[1.6]">
+            Pick one or combine a few. Everything starts with the free audit.
+          </p>
+        </div>
+      </div>
+
+      {/* Main Content on Sand Background */}
+      <div className="py-12 md:py-16">
+        <div className="max-w-[1080px] mx-auto px-5">
+          <div className="max-w-[780px] mb-12">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-4">
+              Clear digital marketing, explained in plain steps
+            </h2>
+            <p className="text-[#4A5E7A] text-base sm:text-lg leading-relaxed">
+              Whistlenaut focuses solely on organic discoverability, helpful content, dependable communications, and disciplined advertising. We do not use vanity metrics, aggressive retention locks, or exaggerated claims. Every service is built to help your business earn durable, authentic recognition over time.
+            </p>
+          </div>
+
+          {/* Five Service Cards Grid */}
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-16">
+            {servicesData.map((service) => (
+              <div
+                key={service.slug}
+                className="card bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 sm:p-7 shadow-card hover:translate-y-[-5px] hover:shadow-lift hover:border-[#8CC3A3] transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-serif font-semibold text-xl text-[#2F6B50]">
+                      {service.number}
+                    </span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#2F6B50] bg-[#E3F1E7] px-2.5 py-1 rounded-full">
+                      Service
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-2xl font-semibold text-navy mb-2.5">
+                    <Link href={`/services/${service.slug}/`} className="hover:text-[#2F6B50] transition-colors">
+                      {service.title}
+                    </Link>
+                  </h3>
+                  <p className="text-[#4A5E7A] text-sm leading-relaxed mb-6">
+                    {service.shortDescription}
+                  </p>
+
+                  <div className="space-y-2 mb-6">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#2F6B50]">
+                      What it includes:
+                    </div>
+                    <ul className="text-xs text-[#4A5E7A] space-y-1.5 pl-4 list-disc">
+                      {service.whatIncluded.slice(0, 3).map((item, i) => (
+                        <li key={i}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-[#E6DCC6]/70">
+                  <Link
+                    href={`/services/${service.slug}/`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-[#2F6B50] transition-colors group"
+                  >
+                    <span>Read full {service.title} guide</span>
+                    <span className="group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Reassurance Hub Card */}
+          <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[26px] p-8 sm:p-10 shadow-card text-center max-w-[780px] mx-auto mb-10">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-3">
+              Not sure which service your site needs first?
+            </h2>
+            <p className="text-base text-[#4A5E7A] mb-7 leading-relaxed max-w-xl mx-auto">
+              Every website starts from a different point. Rather than guessing, request Whistlenaut’s free SEO audit. We will review your site and outline the highest-impact fixes in plain language.
+            </p>
+            <Link
+              href="/free-seo-audit/"
+              className="btn inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full font-semibold text-[1rem] bg-navy text-[#F8F2E7] shadow-btn hover:translate-y-[-2px] transition-transform"
+            >
+              Get a free SEO audit
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <AuditCtaBand />
+    </>
+  );
+}
