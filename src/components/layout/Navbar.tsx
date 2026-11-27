@@ -73,7 +73,7 @@ export const Navbar: React.FC = () => {
 
             {/* 2. Free SEO Audit */}
             <Link
-              href="/free-seo-audit/"
+              href={pathname === '/' ? '#audit' : '/free-seo-audit/'}
               aria-current={isActive('/free-seo-audit/') ? 'page' : undefined}
               className={`px-3.5 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-full ${
                 isActive('/free-seo-audit/')
@@ -88,7 +88,7 @@ export const Navbar: React.FC = () => {
             <div className="relative" ref={dropdownRef}>
               <div className="flex items-center">
                 <Link
-                  href="/services/"
+                  href={pathname === '/' ? '#services' : '/services/'}
                   aria-current={isActive('/services/') ? 'page' : undefined}
                   className={`px-3 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-l-full ${
                     isActive('/services/')
@@ -228,7 +228,7 @@ export const Navbar: React.FC = () => {
 
           {/* 2. Free SEO Audit */}
           <Link
-            href="/free-seo-audit/"
+            href={pathname === '/' ? '#audit' : '/free-seo-audit/'}
             className={`px-4 py-2.5 rounded-full text-base font-medium transition-colors ${
               isActive('/free-seo-audit/')
                 ? 'bg-navy text-[#F8F2E7]'
@@ -242,7 +242,7 @@ export const Navbar: React.FC = () => {
           <div className="space-y-1">
             <div className="flex items-center justify-between px-4 py-2.5 rounded-full hover:bg-[#E3F1E7]">
               <Link
-                href="/services/"
+                href={pathname === '/' ? '#services' : '/services/'}
                 className={`text-base font-medium flex-1 ${
                   isActive('/services/') ? 'text-navy font-bold' : 'text-navy'
                 }`}

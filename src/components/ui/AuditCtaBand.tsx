@@ -5,12 +5,14 @@ interface AuditCtaBandProps {
   heading?: string;
   subline?: string;
   buttonText?: string;
+  buttonHref?: string;
 }
 
 export const AuditCtaBand: React.FC<AuditCtaBandProps> = ({
   heading = "Curious what’s holding your site back?",
   subline = "Request a free audit and get a clear PDF with the top fixes.",
   buttonText = "Get a free SEO audit",
+  buttonHref = "/free-seo-audit/",
 }) => {
   return (
     <div className="w max-w-[1080px] mx-auto px-5 my-14">
@@ -23,7 +25,7 @@ export const AuditCtaBand: React.FC<AuditCtaBandProps> = ({
         </p>
         <div>
           <Link
-            href="/free-seo-audit/"
+            href={buttonHref}
             className="btn s inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full font-semibold text-[#17305B] bg-[#8CC3A3] hover:translate-y-[-2px] transition-transform"
           >
             {buttonText}

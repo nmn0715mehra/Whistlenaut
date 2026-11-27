@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { servicesData } from '../data/servicesData';
 import { blogPosts } from '../data/blogPosts';
 import { siteConfig } from '../config/siteConfig';
+import { AuditForm } from '../components/audit/AuditForm';
 import { AuditCtaBand } from '../components/ui/AuditCtaBand';
 
 export const metadata: Metadata = {
@@ -93,12 +94,12 @@ export default function HomePage() {
                 Clear, honest marketing explained in simple steps.
               </p>
               <div className="flex gap-3 flex-wrap mt-6">
-                <Link
-                  href="/free-seo-audit/"
+                <a
+                  href="#audit"
                   className="btn inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full font-semibold text-[1rem] bg-navy text-[#F8F2E7] shadow-btn hover:translate-y-[-2px] transition-transform"
                 >
                   Get a free SEO audit
-                </Link>
+                </a>
                 <a
                   href="#how"
                   className="btn o inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full font-semibold text-[1rem] bg-transparent text-navy shadow-[inset_0_0_0_1.5px_#17305B] hover:translate-y-[-2px] transition-transform"
@@ -143,7 +144,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* 2. THREE TRUST CARDS */}
+      {/* THREE TRUST CARDS */}
       <div className="max-w-[1080px] mx-auto px-5 mb-14">
         <ul className="grid gap-[1.1rem] grid-cols-1 md:grid-cols-3 list-none p-0 m-0">
           {/* Card 1: Navy */}
@@ -187,7 +188,83 @@ export default function HomePage() {
         </ul>
       </div>
 
-      {/* 3. HOW IT WORKS */}
+      {/* 2. FREE SEO AUDIT SECTION (FORM ON HOMEPAGE) */}
+      <section className="sec py-14" id="audit">
+        <div className="max-w-[1080px] mx-auto px-5">
+          <div className="grid gap-10 min-[900px]:grid-cols-2 items-start">
+            {/* Left Column: Details */}
+            <div className="rv">
+              <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+                Free, no pressure
+              </p>
+              <h2 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-navy leading-[1.12] tracking-[-0.015em] mb-4">
+                Get a free SEO audit
+              </h2>
+              <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.6] mb-8">
+                Whistlenaut reviews your site and sends a PDF report with the top fixes by email.
+              </p>
+
+              <h3 className="font-serif text-[1.3rem] font-semibold text-navy mt-6 mb-3">
+                What the audit looks at
+              </h3>
+              <ul className="text-[#4A5E7A] text-sm sm:text-base space-y-2 pl-5 list-disc mb-6 leading-relaxed">
+                <li>Page titles and descriptions</li>
+                <li>Headings and content clarity</li>
+                <li>Page speed basics</li>
+                <li>Mobile friendliness</li>
+                <li>Indexing and sitemap</li>
+                <li>Local listing basics</li>
+              </ul>
+            </div>
+
+            {/* Right Column: Form */}
+            <div className="rv">
+              <AuditForm />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. SERVICES ON SOFT SAGE TINT (#E3F1E7) */}
+      <section className="sec alt bg-[#E3F1E7] py-14" id="services">
+        <div className="max-w-[1080px] mx-auto px-5">
+          <div className="rv mb-8">
+            <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+              What Whistlenaut offers
+            </p>
+            <h2 className="font-serif text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold text-navy">
+              Services
+            </h2>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {servicesData.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/services/${s.slug}/`}
+                className="card sv rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-5 sm:p-6 shadow-card hover:translate-y-[-5px] hover:shadow-lift hover:border-[#8CC3A3] transition-all group flex gap-3.5 items-start no-underline"
+              >
+                <span className="sn font-serif font-semibold text-[1.1rem] text-[#2F6B50] min-w-[2rem] pt-0.5">
+                  {s.number}
+                </span>
+                <div className="flex-1">
+                  <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-1 group-hover:text-[#2F6B50] transition-colors">
+                    {s.title}
+                  </h3>
+                  <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
+                    {s.shortDescription}
+                  </p>
+                </div>
+                <b className="ar font-normal text-xl text-[#2F6B50] self-center group-hover:translate-x-1.5 transition-transform" aria-hidden="true">
+                  →
+                </b>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. HOW IT WORKS */}
       <section className="sec py-14" id="how">
         <div className="max-w-[1080px] mx-auto px-5 rv">
           <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
@@ -244,47 +321,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. SERVICES ON SOFT SAGE TINT (#E3F1E7) */}
-      <section className="sec alt bg-[#E3F1E7] py-14">
-        <div className="max-w-[1080px] mx-auto px-5">
-          <div className="rv mb-8">
-            <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
-              What Whistlenaut offers
-            </p>
-            <h2 className="font-serif text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold text-navy">
-              Services
-            </h2>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {servicesData.map((s) => (
-              <Link
-                key={s.slug}
-                href={`/services/${s.slug}/`}
-                className="card sv rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-5 sm:p-6 shadow-card hover:translate-y-[-5px] hover:shadow-lift hover:border-[#8CC3A3] transition-all group flex gap-3.5 items-start no-underline"
-              >
-                <span className="sn font-serif font-semibold text-[1.1rem] text-[#2F6B50] min-w-[2rem] pt-0.5">
-                  {s.number}
-                </span>
-                <div className="flex-1">
-                  <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-1 group-hover:text-[#2F6B50] transition-colors">
-                    {s.title}
-                  </h3>
-                  <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
-                    {s.shortDescription}
-                  </p>
-                </div>
-                <b className="ar font-normal text-xl text-[#2F6B50] self-center group-hover:translate-x-1.5 transition-transform" aria-hidden="true">
-                  →
-                </b>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 5. FROM THE BLOG */}
-      <section className="sec py-14">
+      <section className="sec py-14" id="blog">
         <div className="max-w-[1080px] mx-auto px-5">
           <div className="rv mb-8">
             <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
@@ -318,7 +356,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. QUICK ANSWERS / FAQ (ALT BG #E3F1E7) */}
-      <section className="sec alt bg-[#E3F1E7] py-14">
+      <section className="sec alt bg-[#E3F1E7] py-14" id="faq">
         <div className="max-w-[780px] mx-auto px-5">
           <div className="rv">
             <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
@@ -352,7 +390,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. CALL TO ACTION BAND */}
-      <AuditCtaBand />
+      <AuditCtaBand buttonHref="#audit" />
     </>
   );
 }
