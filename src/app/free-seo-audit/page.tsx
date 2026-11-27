@@ -63,25 +63,25 @@ export default function FreeSeoAuditPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(auditStructuredData) }}
       />
 
-      <div className="py-12 md:py-16">
+      <div className="py-20 md:py-28 lg:py-32">
         <div className="max-w-[1080px] mx-auto px-5">
-          <div className="grid gap-10 min-[900px]:grid-cols-2 items-start mb-16">
+          <div className="grid gap-12 lg:gap-16 min-[900px]:grid-cols-2 items-start mb-20">
             {/* Left Content Column */}
             <div>
-              <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+              <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-3">
                 Free, no pressure
               </p>
-              <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-navy leading-[1.12] tracking-[-0.015em] mb-4">
+              <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-navy leading-[1.14] tracking-[-0.015em] mb-4">
                 Get your first consultation free
               </h1>
-              <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.6] mb-8">
+              <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.65] mb-8">
                 Whistlenaut reviews your current online presence and shares clear, honest recommendations in a 1-on-1 consultation or plain-language report. No cost and no pressure.
               </p>
 
-              <h3 className="font-serif text-[1.3rem] font-semibold text-navy mt-8 mb-3">
+              <h3 className="font-serif text-[1.3rem] font-semibold text-navy mt-8 mb-4">
                 What the consultation covers
               </h3>
-              <ul className="text-[#4A5E7A] text-sm sm:text-base space-y-2 pl-5 list-disc mb-10 leading-relaxed">
+              <ul className="text-[#4A5E7A] text-base space-y-3 pl-5 list-disc mb-10 leading-relaxed">
                 <li>Website clarity and user experience</li>
                 <li>Search visibility basics (SEO)</li>
                 <li>Social media channels and presence</li>
@@ -91,18 +91,18 @@ export default function FreeSeoAuditPage() {
               </ul>
 
               {/* FAQ Accordion on Audit page */}
-              <div className="mt-8 pt-8 border-t border-[#E6DCC6]">
-                <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-4">
+              <div className="mt-10 pt-10 border-t border-[#E6DCC6]">
+                <h3 className="font-serif text-[1.25rem] font-semibold text-navy mb-5">
                   Common consultation questions
                 </h3>
-                <div className="space-y-3">
+                <div className="space-y-4">
                   {faqData.map((faq, idx) => (
-                    <details key={idx} className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[18px] p-4 group">
+                    <details key={idx} className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-5 sm:p-6 group shadow-card">
                       <summary className="cursor-pointer font-serif font-semibold text-base sm:text-lg text-navy list-none flex justify-between items-center gap-4">
                         <span>{faq.question}</span>
                         <span className="text-xl font-normal text-navy group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
                       </summary>
-                      <p className="text-[#4A5E7A] text-sm leading-relaxed mt-2.5 pt-2.5 border-t border-[#E6DCC6]/60 m-0">
+                      <p className="text-[#4A5E7A] text-base leading-relaxed mt-3 pt-3 border-t border-[#E6DCC6]/60 m-0">
                         {faq.answer}
                       </p>
                     </details>

@@ -90,19 +90,19 @@ export const AuditForm: React.FC = () => {
   };
 
   return (
-    <div className="card bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 sm:p-8 shadow-card">
+    <div className="card bg-[#FFFDF8] border border-[#E6DCC6] rounded-[26px] p-7 sm:p-10 shadow-card">
       {isSuccess ? (
-        <div id="ok" className="block text-center py-6 space-y-4">
-          <div className="w-14 h-14 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-2xl flex items-center justify-center mx-auto">
+        <div id="ok" className="block text-center py-8 space-y-5">
+          <div className="w-16 h-16 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-2xl flex items-center justify-center mx-auto mb-2">
             ✓
           </div>
-          <h2 className="font-serif text-2xl font-semibold text-navy">
+          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy leading-snug">
             Thank you. Whistlenaut will email you to schedule your consultation.
           </h2>
-          <p className="text-[#4A5E7A] text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+          <p className="text-[#4A5E7A] text-base max-w-md mx-auto leading-relaxed">
             Your request has been received. Whistlenaut will review your business details and email your recommendations or consultation plan to <span className="font-semibold text-navy">{formData.email}</span>.
           </p>
-          <div className="pt-2">
+          <div className="pt-4">
             <button
               type="button"
               onClick={() => {
@@ -116,14 +116,14 @@ export const AuditForm: React.FC = () => {
                   botcheck: '',
                 });
               }}
-              className="text-xs font-semibold text-[#2F6B50] hover:underline"
+              className="text-sm font-semibold text-[#2F6B50] hover:underline"
             >
               Submit another request
             </button>
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="space-y-5 sm:space-y-6">
           {/* Honeypot field */}
           <input
             type="text"
@@ -139,7 +139,7 @@ export const AuditForm: React.FC = () => {
 
           {/* Name */}
           <div>
-            <label htmlFor="name" className="block font-semibold text-sm sm:text-base text-navy mb-1.5">
+            <label htmlFor="name" className="block font-semibold text-sm sm:text-base text-navy mb-2">
               Name
             </label>
             <input
@@ -150,13 +150,13 @@ export const AuditForm: React.FC = () => {
               value={formData.name}
               onChange={handleChange}
               placeholder="Your name"
-              className="w-full font-inherit text-navy bg-[#F8F2E7] border-[1.5px] border-[#E6DCC6] rounded-[14px] p-3 focus:bg-[#FFFDF8] focus:outline-none transition-colors"
+              className="w-full font-inherit text-navy bg-[#F8F2E7] border-[1.5px] border-[#E6DCC6] rounded-[14px] p-3.5 focus:bg-[#FFFDF8] focus:outline-none transition-colors"
             />
           </div>
 
           {/* Email */}
           <div>
-            <label htmlFor="email" className="block font-semibold text-sm sm:text-base text-navy mb-1.5">
+            <label htmlFor="email" className="block font-semibold text-sm sm:text-base text-navy mb-2">
               Email
             </label>
             <input
@@ -167,13 +167,13 @@ export const AuditForm: React.FC = () => {
               value={formData.email}
               onChange={handleChange}
               placeholder="alex@yourbusiness.com"
-              className="w-full font-inherit text-navy bg-[#F8F2E7] border-[1.5px] border-[#E6DCC6] rounded-[14px] p-3 focus:bg-[#FFFDF8] focus:outline-none transition-colors"
+              className="w-full font-inherit text-navy bg-[#F8F2E7] border-[1.5px] border-[#E6DCC6] rounded-[14px] p-3.5 focus:bg-[#FFFDF8] focus:outline-none transition-colors"
             />
           </div>
 
           {/* WhatsApp Number */}
           <div>
-            <label htmlFor="whatsapp" className="block font-semibold text-sm sm:text-base text-navy mb-1.5">
+            <label htmlFor="whatsapp" className="block font-semibold text-sm sm:text-base text-navy mb-2">
               WhatsApp number
             </label>
             <input
@@ -184,13 +184,13 @@ export const AuditForm: React.FC = () => {
               value={formData.whatsapp}
               onChange={handleChange}
               placeholder="e.g. +1 555 123 4567"
-              className="w-full font-inherit text-navy bg-[#F8F2E7] border-[1.5px] border-[#E6DCC6] rounded-[14px] p-3 focus:bg-[#FFFDF8] focus:outline-none transition-colors"
+              className="w-full font-inherit text-navy bg-[#F8F2E7] border-[1.5px] border-[#E6DCC6] rounded-[14px] p-3.5 focus:bg-[#FFFDF8] focus:outline-none transition-colors"
             />
           </div>
 
           {/* Website URL */}
           <div>
-            <label htmlFor="websiteUrl" className="block font-semibold text-sm sm:text-base text-navy mb-1.5">
+            <label htmlFor="websiteUrl" className="block font-semibold text-sm sm:text-base text-navy mb-2">
               Website URL <small className="font-normal text-[#4A5E7A] block sm:inline">(optional, leave empty if you have no site yet)</small>
             </label>
             <input
@@ -199,13 +199,13 @@ export const AuditForm: React.FC = () => {
               value={formData.websiteUrl}
               onChange={handleChange}
               placeholder="https://yourbusiness.com"
-              className="w-full font-inherit text-navy bg-[#F8F2E7] border-[1.5px] border-[#E6DCC6] rounded-[14px] p-3 focus:bg-[#FFFDF8] focus:outline-none transition-colors"
+              className="w-full font-inherit text-navy bg-[#F8F2E7] border-[1.5px] border-[#E6DCC6] rounded-[14px] p-3.5 focus:bg-[#FFFDF8] focus:outline-none transition-colors"
             />
           </div>
 
           {/* Business type and city */}
           <div>
-            <label htmlFor="businessTypeAndCity" className="block font-semibold text-sm sm:text-base text-navy mb-1.5">
+            <label htmlFor="businessTypeAndCity" className="block font-semibold text-sm sm:text-base text-navy mb-2">
               Business type and city
             </label>
             <input
@@ -215,7 +215,7 @@ export const AuditForm: React.FC = () => {
               value={formData.businessTypeAndCity}
               onChange={handleChange}
               placeholder="e.g. dental clinic, your city"
-              className="w-full font-inherit text-navy bg-[#F8F2E7] border-[1.5px] border-[#E6DCC6] rounded-[14px] p-3 focus:bg-[#FFFDF8] focus:outline-none transition-colors"
+              className="w-full font-inherit text-navy bg-[#F8F2E7] border-[1.5px] border-[#E6DCC6] rounded-[14px] p-3.5 focus:bg-[#FFFDF8] focus:outline-none transition-colors"
             />
           </div>
 
@@ -227,11 +227,11 @@ export const AuditForm: React.FC = () => {
           )}
 
           {/* Action Buttons */}
-          <div className="flex gap-3 flex-wrap pt-3">
+          <div className="flex gap-4 flex-wrap pt-4">
             <button
               type="submit"
               disabled={isSubmitting}
-              className="btn inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full font-semibold text-[1rem] bg-navy text-[#F8F2E7] shadow-btn hover:translate-y-[-2px] transition-transform disabled:opacity-75 cursor-pointer"
+              className="btn inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full font-semibold text-[1rem] bg-navy text-[#F8F2E7] shadow-btn hover:translate-y-[-2px] transition-transform disabled:opacity-75 cursor-pointer"
             >
               {isSubmitting ? (
                 <>

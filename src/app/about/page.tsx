@@ -58,27 +58,27 @@ export default function AboutPage() {
       />
 
       {/* Navy Title Band */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-12 md:py-16">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-16 md:py-20 lg:py-24">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs items={[{ label: 'About' }]} />
-          <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#8CC3A3] mb-2">
+          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-3">
             About
           </p>
-          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.12] tracking-[-0.015em] mb-3">
+          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.14] tracking-[-0.015em] mb-4">
             Be noticed. Be found.
           </h1>
-          <p className="lead text-lg sm:text-[1.2rem] text-[#C3CFE0] max-w-[34em] leading-[1.6]">
+          <p className="lead text-lg sm:text-[1.2rem] text-[#C3CFE0] max-w-[34em] leading-[1.65]">
             The whistle is about being noticed and heard. The naut is about navigating digital marketing like a sailor, with a clear map through search, social and ads.
           </p>
         </div>
       </div>
 
       {/* Content on Sand Background */}
-      <div className="py-12 md:py-16">
+      <div className="py-20 md:py-28 lg:py-32">
         <div className="max-w-[1080px] mx-auto px-5">
           {/* Brand Story Section */}
-          <section className="max-w-[780px] mb-14 text-[#17305B] text-base sm:text-lg leading-relaxed space-y-4">
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-4">
+          <section className="max-w-[780px] mb-16 md:mb-20 text-[#17305B] text-base sm:text-lg leading-relaxed space-y-5">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-5">
               The idea behind Whistlenaut
             </h2>
             <p>
@@ -90,9 +90,9 @@ export default function AboutPage() {
           </section>
 
           {/* Four Working Principles */}
-          <section className="mb-14">
-            <div className="mb-8">
-              <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+          <section className="mb-16 md:mb-20">
+            <div className="mb-10">
+              <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-3">
                 Our Standards
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy">
@@ -101,50 +101,50 @@ export default function AboutPage() {
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2">
-              <div className="card bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 sm:p-7 shadow-card">
-                <div className="w-10 h-10 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-4">
+              <div className="card bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-7 sm:p-8 shadow-card">
+                <div className="w-11 h-11 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-5">
                   01
                 </div>
-                <h3 className="font-serif text-xl font-semibold text-navy mb-2">
+                <h3 className="font-serif text-xl font-semibold text-navy mb-2.5">
                   Plain language
                 </h3>
-                <p className="text-[#4A5E7A] text-sm sm:text-base leading-relaxed m-0">
+                <p className="text-[#4A5E7A] text-base leading-relaxed m-0">
                   Everything is explained simply. Digital marketing does not need to sound mysterious or overwhelming.
                 </p>
               </div>
 
-              <div className="card bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 sm:p-7 shadow-card">
-                <div className="w-10 h-10 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-4">
+              <div className="card bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-7 sm:p-8 shadow-card">
+                <div className="w-11 h-11 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-5">
                   02
                 </div>
-                <h3 className="font-serif text-xl font-semibold text-navy mb-2">
+                <h3 className="font-serif text-xl font-semibold text-navy mb-2.5">
                   Fundamentals first
                 </h3>
-                <p className="text-[#4A5E7A] text-sm sm:text-base leading-relaxed m-0">
+                <p className="text-[#4A5E7A] text-base leading-relaxed m-0">
                   Fix the basics before anything fancy. A site needs clean technical crawlability, clear answers, and fast pages.
                 </p>
               </div>
 
-              <div className="card bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 sm:p-7 shadow-card">
-                <div className="w-10 h-10 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-4">
+              <div className="card bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-7 sm:p-8 shadow-card">
+                <div className="w-11 h-11 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-5">
                   03
                 </div>
-                <h3 className="font-serif text-xl font-semibold text-navy mb-2">
+                <h3 className="font-serif text-xl font-semibold text-navy mb-2.5">
                   Honest results
                 </h3>
-                <p className="text-[#4A5E7A] text-sm sm:text-base leading-relaxed m-0">
+                <p className="text-[#4A5E7A] text-base leading-relaxed m-0">
                   Clear timelines, no guarantees. Sustainable search gains take several months of steady, honest work.
                 </p>
               </div>
 
-              <div className="card bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 sm:p-7 shadow-card">
-                <div className="w-10 h-10 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-4">
+              <div className="card bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-7 sm:p-8 shadow-card">
+                <div className="w-11 h-11 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-5">
                   04
                 </div>
-                <h3 className="font-serif text-xl font-semibold text-navy mb-2">
+                <h3 className="font-serif text-xl font-semibold text-navy mb-2.5">
                   Measure and share
                 </h3>
-                <p className="text-[#4A5E7A] text-sm sm:text-base leading-relaxed m-0">
+                <p className="text-[#4A5E7A] text-base leading-relaxed m-0">
                   Track changes and share what is learned. We review real Search Console trends rather than vanity numbers.
                 </p>
               </div>

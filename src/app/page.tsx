@@ -75,34 +75,34 @@ export default function HomePage() {
       />
 
       {/* 1. HERO SECTION */}
-      <div className="hero relative overflow-hidden py-12 md:py-16">
+      <div className="hero relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28 lg:pt-32 lg:pb-36">
         {/* Floating blobs from reference */}
         <div className="bl b1 absolute rounded-full bg-[#E3F1E7] w-[360px] h-[360px] -right-[90px] -top-[70px] animate-blob-1 pointer-events-none" aria-hidden="true" />
         <div className="bl b2 absolute rounded-full bg-[#8CC3A3] opacity-35 w-[210px] h-[210px] -left-[70px] -bottom-[50px] animate-blob-2 pointer-events-none" aria-hidden="true" />
 
         <div className="max-w-[1080px] mx-auto px-5 relative z-10">
-          <div className="grid gap-10 min-[900px]:grid-cols-[1.1fr_0.9fr] items-center">
+          <div className="grid gap-12 lg:gap-16 min-[900px]:grid-cols-[1.1fr_0.9fr] items-center">
             {/* Left Content */}
             <div>
-              <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-3">
+              <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-4">
                 Discovered. Remembered. Chosen.
               </p>
-              <h1 className="font-serif text-[clamp(2.4rem,7vw,4.1rem)] font-semibold text-navy leading-[1.12] tracking-[-0.015em] mb-4">
+              <h1 className="font-serif text-[clamp(2.4rem,7vw,4.1rem)] font-semibold text-navy leading-[1.16] tracking-[-0.015em] mb-6">
                 Digital marketing that helps the right people <span className="hl">find and choose</span> you.
               </h1>
-              <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.6] mb-6">
+              <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.7] mb-8">
                 Clear, honest marketing explained in simple steps.
               </p>
-              <div className="flex gap-3 flex-wrap mt-6">
+              <div className="flex gap-4 flex-wrap mt-8">
                 <a
                   href="#audit"
-                  className="btn inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full font-semibold text-[1rem] bg-navy text-[#F8F2E7] shadow-btn hover:translate-y-[-2px] transition-transform"
+                  className="btn inline-flex items-center justify-center min-h-[50px] px-7 py-3.5 rounded-full font-semibold text-[1rem] bg-navy text-[#F8F2E7] shadow-btn hover:translate-y-[-2px] transition-transform"
                 >
                   Get your first consultation free
                 </a>
                 <a
                   href="#how"
-                  className="btn o inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full font-semibold text-[1rem] bg-transparent text-navy shadow-[inset_0_0_0_1.5px_#17305B] hover:translate-y-[-2px] transition-transform"
+                  className="btn o inline-flex items-center justify-center min-h-[50px] px-7 py-3.5 rounded-full font-semibold text-[1rem] bg-transparent text-navy shadow-[inset_0_0_0_1.5px_#17305B] hover:translate-y-[-2px] transition-transform"
                 >
                   See how it works
                 </a>
@@ -110,30 +110,30 @@ export default function HomePage() {
             </div>
 
             {/* Right Search Mock Card */}
-            <div className="mk bg-[#17305B] text-[#F8F2E7] border border-[#3B5C93] rounded-[26px] p-5 shadow-mock animate-mock" aria-hidden="true">
-              <div className="sb bg-[#22427A] rounded-full py-3 px-4 text-[#B8C6DB] text-sm sm:text-[0.95rem] mb-3.5 flex items-center gap-2">
+            <div className="mk bg-[#17305B] text-[#F8F2E7] border border-[#3B5C93] rounded-[28px] p-6 sm:p-7 shadow-mock animate-mock" aria-hidden="true">
+              <div className="sb bg-[#22427A] rounded-full py-3 px-4 text-[#B8C6DB] text-sm sm:text-[0.95rem] mb-4 flex items-center gap-2">
                 <span>🔍</span>
                 <span>trusted bakery for birthday cakes</span>
               </div>
-              <div className="rs bg-[#2A4D8A] rounded-[18px] p-4 flex gap-3.5 items-center mt-3.5">
-                <span className="fv w-9 h-9 rounded-full bg-[#8CC3A3] flex-shrink-0" />
+              <div className="rs bg-[#2A4D8A] rounded-[20px] p-4 sm:p-5 flex gap-4 items-center mt-4">
+                <span className="fv w-10 h-10 rounded-full bg-[#8CC3A3] flex-shrink-0" />
                 <div className="flex-1">
                   <b className="text-white text-sm sm:text-base font-semibold">Your Business</b>
                   <div className="ln h-[9px] rounded-[9px] bg-[#3B5C93] my-1.5 w-[80%]" />
                 </div>
-                <span className="fd ml-auto text-xs font-bold bg-[#8CC3A3] text-[#17305B] px-2.5 py-1 rounded-full">
+                <span className="fd ml-auto text-xs font-bold bg-[#8CC3A3] text-[#17305B] px-3 py-1 rounded-full">
                   Found
                 </span>
               </div>
-              <div className="rs g border border-dashed border-[#3B5C93] bg-transparent rounded-[18px] p-4 flex gap-3.5 items-center mt-3.5">
-                <span className="fv w-9 h-9 rounded-full bg-[#8CC3A3] opacity-40 flex-shrink-0" />
+              <div className="rs g border border-dashed border-[#3B5C93] bg-transparent rounded-[20px] p-4 sm:p-5 flex gap-4 items-center mt-4">
+                <span className="fv w-10 h-10 rounded-full bg-[#8CC3A3] opacity-40 flex-shrink-0" />
                 <div className="flex-1">
                   <div className="ln h-[9px] rounded-[9px] bg-[#3B5C93] my-1.5 w-[80%]" />
                   <div className="ln h-[9px] rounded-[9px] bg-[#3B5C93] my-1.5 w-[55%]" />
                 </div>
               </div>
-              <div className="rs g border border-dashed border-[#3B5C93] bg-transparent rounded-[18px] p-4 flex gap-3.5 items-center mt-3.5">
-                <span className="fv w-9 h-9 rounded-full bg-[#8CC3A3] opacity-40 flex-shrink-0" />
+              <div className="rs g border border-dashed border-[#3B5C93] bg-transparent rounded-[20px] p-4 sm:p-5 flex gap-4 items-center mt-4">
+                <span className="fv w-10 h-10 rounded-full bg-[#8CC3A3] opacity-40 flex-shrink-0" />
                 <div className="flex-1">
                   <div className="ln h-[9px] rounded-[9px] bg-[#3B5C93] my-1.5 w-[80%]" />
                   <div className="ln h-[9px] rounded-[9px] bg-[#3B5C93] my-1.5 w-[65%]" />
@@ -145,69 +145,69 @@ export default function HomePage() {
       </div>
 
       {/* THREE TRUST CARDS */}
-      <div className="max-w-[1080px] mx-auto px-5 mb-14">
-        <ul className="grid gap-[1.1rem] grid-cols-1 md:grid-cols-3 list-none p-0 m-0">
+      <section className="max-w-[1080px] mx-auto px-5 mb-24 md:mb-32 lg:mb-36">
+        <ul className="grid gap-6 md:gap-8 grid-cols-1 md:grid-cols-3 list-none p-0 m-0">
           {/* Card 1: Navy */}
-          <li className="card rv bg-[#17305B] text-[#F8F2E7] border border-[#17305B] rounded-[22px] p-6 shadow-card hover:translate-y-[-5px] hover:shadow-lift transition-all">
-            <i className="n w-10 h-10 rounded-full bg-[#8CC3A3] text-[#17305B] font-bold text-base flex items-center justify-center mb-3.5 not-italic">
+          <li className="card rv bg-[#17305B] text-[#F8F2E7] border border-[#17305B] rounded-[26px] p-7 sm:p-8 shadow-card hover:translate-y-[-5px] hover:shadow-lift transition-all">
+            <i className="n w-11 h-11 rounded-full bg-[#8CC3A3] text-[#17305B] font-bold text-base flex items-center justify-center mb-5 not-italic">
               1
             </i>
-            <h3 className="font-serif text-[1.2rem] font-semibold text-[#F8F2E7] mb-2">
+            <h3 className="font-serif text-[1.25rem] font-semibold text-[#F8F2E7] mb-2.5">
               Plain language
             </h3>
-            <p className="text-[#C3CFE0] text-sm leading-relaxed m-0">
+            <p className="text-[#C3CFE0] text-[0.9375rem] leading-[1.65] m-0">
               Every term is explained the first time it appears.
             </p>
           </li>
 
           {/* Card 2: Sage */}
-          <li className="card rv bg-[#8CC3A3] text-[#17305B] border border-[#8CC3A3] rounded-[22px] p-6 shadow-card hover:translate-y-[-5px] hover:shadow-lift transition-all">
-            <i className="n w-10 h-10 rounded-full bg-[#17305B] text-[#F8F2E7] font-bold text-base flex items-center justify-center mb-3.5 not-italic">
+          <li className="card rv bg-[#8CC3A3] text-[#17305B] border border-[#8CC3A3] rounded-[26px] p-7 sm:p-8 shadow-card hover:translate-y-[-5px] hover:shadow-lift transition-all">
+            <i className="n w-11 h-11 rounded-full bg-[#17305B] text-[#F8F2E7] font-bold text-base flex items-center justify-center mb-5 not-italic">
               2
             </i>
-            <h3 className="font-serif text-[1.2rem] font-semibold text-[#17305B] mb-2">
+            <h3 className="font-serif text-[1.25rem] font-semibold text-[#17305B] mb-2.5">
               No ranking guarantees
             </h3>
-            <p className="text-[#23466B] text-sm leading-relaxed m-0">
+            <p className="text-[#23466B] text-[0.9375rem] leading-[1.65] m-0">
               Honest timelines instead of big promises.
             </p>
           </li>
 
           {/* Card 3: Navy */}
-          <li className="card rv bg-[#17305B] text-[#F8F2E7] border border-[#17305B] rounded-[22px] p-6 shadow-card hover:translate-y-[-5px] hover:shadow-lift transition-all">
-            <i className="n w-10 h-10 rounded-full bg-[#8CC3A3] text-[#17305B] font-bold text-base flex items-center justify-center mb-3.5 not-italic">
+          <li className="card rv bg-[#17305B] text-[#F8F2E7] border border-[#17305B] rounded-[26px] p-7 sm:p-8 shadow-card hover:translate-y-[-5px] hover:shadow-lift transition-all">
+            <i className="n w-11 h-11 rounded-full bg-[#8CC3A3] text-[#17305B] font-bold text-base flex items-center justify-center mb-5 not-italic">
               3
             </i>
-            <h3 className="font-serif text-[1.2rem] font-semibold text-[#F8F2E7] mb-2">
+            <h3 className="font-serif text-[1.25rem] font-semibold text-[#F8F2E7] mb-2.5">
               Consultation first
             </h3>
-            <p className="text-[#C3CFE0] text-sm leading-relaxed m-0">
+            <p className="text-[#C3CFE0] text-[0.9375rem] leading-[1.65] m-0">
               An honest review of your marketing before any commitment.
             </p>
           </li>
         </ul>
-      </div>
+      </section>
 
       {/* 2. FREE CONSULTATION SECTION (FORM ON HOMEPAGE) */}
-      <section className="sec py-14" id="audit">
+      <section className="sec py-20 md:py-28 lg:py-32 scroll-mt-24" id="audit">
         <div className="max-w-[1080px] mx-auto px-5">
-          <div className="grid gap-10 min-[900px]:grid-cols-2 items-start">
+          <div className="grid gap-12 lg:gap-16 min-[900px]:grid-cols-2 items-start">
             {/* Left Column: Details */}
             <div className="rv">
-              <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+              <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-3">
                 Free, no pressure
               </p>
-              <h2 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-navy leading-[1.12] tracking-[-0.015em] mb-4">
+              <h2 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-navy leading-[1.14] tracking-[-0.015em] mb-4">
                 Get your first consultation free
               </h2>
-              <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.6] mb-8">
+              <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.65] mb-8">
                 Whistlenaut reviews your current online presence and shares clear, honest recommendations in a 1-on-1 consultation or plain-language report. No cost and no pressure.
               </p>
 
-              <h3 className="font-serif text-[1.3rem] font-semibold text-navy mt-6 mb-3">
+              <h3 className="font-serif text-[1.3rem] font-semibold text-navy mt-8 mb-4">
                 What the consultation covers
               </h3>
-              <ul className="text-[#4A5E7A] text-sm sm:text-base space-y-2 pl-5 list-disc mb-6 leading-relaxed">
+              <ul className="text-[#4A5E7A] text-base space-y-3 pl-5 list-disc mb-6 leading-relaxed">
                 <li>Website clarity and user experience</li>
                 <li>Search visibility basics (SEO)</li>
                 <li>Social media channels and presence</li>
@@ -226,29 +226,29 @@ export default function HomePage() {
       </section>
 
       {/* 3. SERVICES ON SOFT SAGE TINT (#E3F1E7) */}
-      <section className="sec alt bg-[#E3F1E7] py-14" id="services">
+      <section className="sec alt bg-[#E3F1E7] py-20 md:py-28 lg:py-32 scroll-mt-24" id="services">
         <div className="max-w-[1080px] mx-auto px-5">
-          <div className="rv mb-8">
-            <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+          <div className="rv mb-12 md:mb-16">
+            <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-3">
               What Whistlenaut offers
             </p>
-            <h2 className="font-serif text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold text-navy">
+            <h2 className="font-serif text-[clamp(1.8rem,4.5vw,2.6rem)] font-semibold text-navy">
               Services
             </h2>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {servicesData.map((s) => (
               <Link
                 key={s.slug}
                 href={`/services/${s.slug}/`}
-                className="card sv rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-5 sm:p-6 shadow-card hover:translate-y-[-5px] hover:shadow-lift hover:border-[#8CC3A3] transition-all group flex gap-3.5 items-start no-underline"
+                className="card sv rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 sm:p-7 shadow-card hover:translate-y-[-5px] hover:shadow-lift hover:border-[#8CC3A3] transition-all group flex gap-4 items-start no-underline"
               >
-                <span className="sn font-serif font-semibold text-[1.1rem] text-[#2F6B50] min-w-[2rem] pt-0.5">
+                <span className="sn font-serif font-semibold text-[1.15rem] text-[#2F6B50] min-w-[2.2rem] pt-0.5">
                   {s.number}
                 </span>
                 <div className="flex-1">
-                  <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-1 group-hover:text-[#2F6B50] transition-colors">
+                  <h3 className="font-serif text-[1.25rem] font-semibold text-navy mb-2 group-hover:text-[#2F6B50] transition-colors">
                     {s.title}
                   </h3>
                   <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
@@ -265,54 +265,54 @@ export default function HomePage() {
       </section>
 
       {/* 4. HOW IT WORKS */}
-      <section className="sec py-14" id="how">
+      <section className="sec py-20 md:py-28 lg:py-32 scroll-mt-24" id="how">
         <div className="max-w-[1080px] mx-auto px-5 rv">
-          <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-3">
             A steady process
           </p>
-          <h2 className="font-serif text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold text-navy mb-8">
+          <h2 className="font-serif text-[clamp(1.8rem,4.5vw,2.6rem)] font-semibold text-navy mb-12 md:mb-16">
             How it works
           </h2>
-          <ol className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 list-none p-0 m-0">
+          <ol className="grid gap-8 sm:gap-10 lg:gap-12 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 list-none p-0 m-0">
             {/* Step 1 */}
-            <li className="card border-0 border-t-2 border-[#17305B]/25 rounded-none p-0 pt-5 relative before:content-[''] before:absolute before:-top-[7px] before:left-0 before:w-3 before:h-3 before:rounded-full before:bg-[#8CC3A3]">
-              <span className="n block w-auto h-auto bg-transparent rounded-none text-[#2F6B50] font-serif font-semibold text-[2.6rem] leading-none mb-2.5">
+            <li className="card border-0 border-t-2 border-[#17305B]/25 rounded-none p-0 pt-6 relative before:content-[''] before:absolute before:-top-[7px] before:left-0 before:w-3.5 before:h-3.5 before:rounded-full before:bg-[#8CC3A3]">
+              <span className="n block w-auto h-auto bg-transparent rounded-none text-[#2F6B50] font-serif font-semibold text-[2.8rem] leading-none mb-3">
                 01
               </span>
-              <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-2">Consult</h3>
+              <h3 className="font-serif text-[1.25rem] font-semibold text-navy mb-2.5">Consult</h3>
               <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
                 Review your marketing to see what works and what holds you back.
               </p>
             </li>
 
             {/* Step 2 */}
-            <li className="card border-0 border-t-2 border-[#17305B]/25 rounded-none p-0 pt-5 relative before:content-[''] before:absolute before:-top-[7px] before:left-0 before:w-3 before:h-3 before:rounded-full before:bg-[#8CC3A3]">
-              <span className="n block w-auto h-auto bg-transparent rounded-none text-[#2F6B50] font-serif font-semibold text-[2.6rem] leading-none mb-2.5">
+            <li className="card border-0 border-t-2 border-[#17305B]/25 rounded-none p-0 pt-6 relative before:content-[''] before:absolute before:-top-[7px] before:left-0 before:w-3.5 before:h-3.5 before:rounded-full before:bg-[#8CC3A3]">
+              <span className="n block w-auto h-auto bg-transparent rounded-none text-[#2F6B50] font-serif font-semibold text-[2.8rem] leading-none mb-3">
                 02
               </span>
-              <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-2">Plan</h3>
+              <h3 className="font-serif text-[1.25rem] font-semibold text-navy mb-2.5">Plan</h3>
               <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
                 Pick clear priorities by likely impact and effort.
               </p>
             </li>
 
             {/* Step 3 */}
-            <li className="card border-0 border-t-2 border-[#17305B]/25 rounded-none p-0 pt-5 relative before:content-[''] before:absolute before:-top-[7px] before:left-0 before:w-3 before:h-3 before:rounded-full before:bg-[#8CC3A3]">
-              <span className="n block w-auto h-auto bg-transparent rounded-none text-[#2F6B50] font-serif font-semibold text-[2.6rem] leading-none mb-2.5">
+            <li className="card border-0 border-t-2 border-[#17305B]/25 rounded-none p-0 pt-6 relative before:content-[''] before:absolute before:-top-[7px] before:left-0 before:w-3.5 before:h-3.5 before:rounded-full before:bg-[#8CC3A3]">
+              <span className="n block w-auto h-auto bg-transparent rounded-none text-[#2F6B50] font-serif font-semibold text-[2.8rem] leading-none mb-3">
                 03
               </span>
-              <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-2">Fix</h3>
+              <h3 className="font-serif text-[1.25rem] font-semibold text-navy mb-2.5">Fix</h3>
               <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
                 Improve your channels and campaigns, one step at a time.
               </p>
             </li>
 
             {/* Step 4 */}
-            <li className="card border-0 border-t-2 border-[#17305B]/25 rounded-none p-0 pt-5 relative before:content-[''] before:absolute before:-top-[7px] before:left-0 before:w-3 before:h-3 before:rounded-full before:bg-[#8CC3A3]">
-              <span className="n block w-auto h-auto bg-transparent rounded-none text-[#2F6B50] font-serif font-semibold text-[2.6rem] leading-none mb-2.5">
+            <li className="card border-0 border-t-2 border-[#17305B]/25 rounded-none p-0 pt-6 relative before:content-[''] before:absolute before:-top-[7px] before:left-0 before:w-3.5 before:h-3.5 before:rounded-full before:bg-[#8CC3A3]">
+              <span className="n block w-auto h-auto bg-transparent rounded-none text-[#2F6B50] font-serif font-semibold text-[2.8rem] leading-none mb-3">
                 04
               </span>
-              <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-2">Track</h3>
+              <h3 className="font-serif text-[1.25rem] font-semibold text-navy mb-2.5">Track</h3>
               <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
                 Check what changes and share what the evidence shows.
               </p>
@@ -322,33 +322,35 @@ export default function HomePage() {
       </section>
 
       {/* 5. FROM THE BLOG */}
-      <section className="sec py-14" id="blog">
+      <section className="sec py-20 md:py-28 lg:py-32 scroll-mt-24" id="blog">
         <div className="max-w-[1080px] mx-auto px-5">
-          <div className="rv mb-8">
-            <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+          <div className="rv mb-12 md:mb-16">
+            <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-3">
               Plain-language guides
             </p>
-            <h2 className="font-serif text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold text-navy">
+            <h2 className="font-serif text-[clamp(1.8rem,4.5vw,2.6rem)] font-semibold text-navy">
               From the blog
             </h2>
           </div>
 
-          <div className="grid gap-[1.1rem] grid-cols-1 md:grid-cols-3">
+          <div className="grid gap-6 md:gap-8 grid-cols-1 md:grid-cols-3">
             {blogPosts.map((p) => (
               <Link
                 key={p.slug}
                 href={`/blog/${p.slug}/`}
-                className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:translate-y-[-5px] hover:shadow-lift hover:border-[#8CC3A3] transition-all no-underline group"
+                className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[26px] p-7 sm:p-8 shadow-card hover:translate-y-[-5px] hover:shadow-lift hover:border-[#8CC3A3] transition-all no-underline group flex flex-col justify-between"
               >
-                <span className="tg inline-block text-[0.78rem] font-bold text-[#2F6B50] bg-[#E3F1E7] px-3 py-1 rounded-full mb-3">
-                  {p.topicTag}
-                </span>
-                <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-2 group-hover:text-[#2F6B50] transition-colors">
-                  {p.title}
-                </h3>
-                <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
-                  {p.excerpt}
-                </p>
+                <div>
+                  <span className="tg inline-block text-[0.78rem] font-bold text-[#2F6B50] bg-[#E3F1E7] px-3.5 py-1 rounded-full mb-3.5">
+                    {p.topicTag}
+                  </span>
+                  <h3 className="font-serif text-[1.25rem] font-semibold text-navy mb-2.5 group-hover:text-[#2F6B50] transition-colors leading-snug">
+                    {p.title}
+                  </h3>
+                  <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
+                    {p.excerpt}
+                  </p>
+                </div>
               </Link>
             ))}
           </div>
@@ -356,27 +358,27 @@ export default function HomePage() {
       </section>
 
       {/* 6. ABOUT SECTION (ALT BG #E3F1E7) */}
-      <section className="sec alt bg-[#E3F1E7] py-14" id="about">
+      <section className="sec alt bg-[#E3F1E7] py-20 md:py-28 lg:py-32 scroll-mt-24" id="about">
         <div className="max-w-[1080px] mx-auto px-5">
-          <div className="rv mb-8">
-            <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+          <div className="rv mb-12 md:mb-16">
+            <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-3">
               About
             </p>
-            <h2 className="font-serif text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold text-navy mb-3">
+            <h2 className="font-serif text-[clamp(1.8rem,4.5vw,2.6rem)] font-semibold text-navy mb-4">
               Be noticed. Be found.
             </h2>
-            <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.6]">
+            <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.65]">
               The whistle is about being noticed and heard. The naut is about navigating digital marketing like a sailor, with a clear map through search, social and ads.
             </p>
           </div>
 
           {/* 4 Working Principles */}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-10">
-            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
-              <div className="w-10 h-10 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-4">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-14 md:mb-16">
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-7 sm:p-8 shadow-card hover:border-[#8CC3A3] transition-all">
+              <div className="w-11 h-11 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-5">
                 01
               </div>
-              <h3 className="font-serif text-lg font-semibold text-navy mb-2">
+              <h3 className="font-serif text-lg font-semibold text-navy mb-2.5">
                 Plain language
               </h3>
               <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
@@ -384,11 +386,11 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
-              <div className="w-10 h-10 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-4">
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-7 sm:p-8 shadow-card hover:border-[#8CC3A3] transition-all">
+              <div className="w-11 h-11 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-5">
                 02
               </div>
-              <h3 className="font-serif text-lg font-semibold text-navy mb-2">
+              <h3 className="font-serif text-lg font-semibold text-navy mb-2.5">
                 Fundamentals first
               </h3>
               <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
@@ -396,11 +398,11 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
-              <div className="w-10 h-10 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-4">
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-7 sm:p-8 shadow-card hover:border-[#8CC3A3] transition-all">
+              <div className="w-11 h-11 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-5">
                 03
               </div>
-              <h3 className="font-serif text-lg font-semibold text-navy mb-2">
+              <h3 className="font-serif text-lg font-semibold text-navy mb-2.5">
                 Honest results
               </h3>
               <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
@@ -408,11 +410,11 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
-              <div className="w-10 h-10 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-4">
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-7 sm:p-8 shadow-card hover:border-[#8CC3A3] transition-all">
+              <div className="w-11 h-11 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-5">
                 04
               </div>
-              <h3 className="font-serif text-lg font-semibold text-navy mb-2">
+              <h3 className="font-serif text-lg font-semibold text-navy mb-2.5">
                 Measure and share
               </h3>
               <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
@@ -422,25 +424,25 @@ export default function HomePage() {
           </div>
 
           {/* Personal Note from Founder */}
-          <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[26px] p-6 sm:p-8 shadow-card flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
+          <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[28px] p-8 sm:p-12 shadow-card flex flex-col sm:flex-row items-center gap-8 sm:gap-10">
             <div
-              className="ph w-[100px] h-[100px] rounded-full bg-[#E3F1E7] border-2 border-dashed border-[#8CC3A3] flex flex-col items-center justify-center text-[#2F6B50] text-xs font-semibold text-center flex-shrink-0"
+              className="ph w-[110px] h-[110px] rounded-full bg-[#E3F1E7] border-2 border-dashed border-[#8CC3A3] flex flex-col items-center justify-center text-[#2F6B50] text-xs font-semibold text-center flex-shrink-0"
               aria-label="Founder photo placeholder"
             >
               <span>Your photo</span>
             </div>
 
             <div className="flex-1 text-center sm:text-left">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#2F6B50] block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#2F6B50] block mb-1.5">
                 A personal note
               </span>
-              <h3 className="font-serif text-xl sm:text-2xl font-semibold text-navy mb-2.5">
+              <h3 className="font-serif text-xl sm:text-2xl font-semibold text-navy mb-3">
                 A note from the founder
               </h3>
-              <p className="text-[#4A5E7A] text-sm sm:text-base leading-relaxed mb-4">
+              <p className="text-[#4A5E7A] text-base leading-relaxed mb-5">
                 Whistlenaut is a growing freelance practice that explains everything it does. I work directly on every consultation and recommendation, making sure you understand the reasons behind every fix. My goal is to give independent businesses and founders honest advice without the agency bloat or confusing marketing jargon.
               </p>
-              <div className="text-xs text-[#4A5E7A] bg-[#F8F2E7] p-3 rounded-[12px] border border-[#E6DCC6] mb-3">
+              <div className="text-xs text-[#4A5E7A] bg-[#F8F2E7] p-3.5 rounded-[14px] border border-[#E6DCC6] mb-3">
                 <strong className="text-navy">Primary tools used:</strong> {siteConfig.founderTools}
               </div>
               <div className="font-serif font-bold text-navy text-lg">
@@ -452,28 +454,28 @@ export default function HomePage() {
       </section>
 
       {/* 7. CONTACT SECTION */}
-      <section className="sec py-14" id="contact">
+      <section className="sec py-20 md:py-28 lg:py-32 scroll-mt-24" id="contact">
         <div className="max-w-[1080px] mx-auto px-5">
-          <div className="rv mb-8">
-            <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+          <div className="rv mb-12 md:mb-16">
+            <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-3">
               Contact
             </p>
-            <h2 className="font-serif text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold text-navy mb-3">
+            <h2 className="font-serif text-[clamp(1.8rem,4.5vw,2.6rem)] font-semibold text-navy mb-4">
               Say hello
             </h2>
-            <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.6]">
+            <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.65]">
               Tell Whistlenaut about your business. The best first step is a free consultation.
             </p>
           </div>
 
           {/* Contact Cards Grid */}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-12 md:mb-16">
             {/* Email */}
-            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-7 sm:p-8 shadow-card hover:border-[#8CC3A3] transition-all">
               <h3 className="font-serif text-xl font-semibold text-navy mb-2">
                 Email
               </h3>
-              <p className="text-xs text-[#4A5E7A] mb-3">
+              <p className="text-xs text-[#4A5E7A] mb-3.5">
                 For detailed project questions.
               </p>
               <a
@@ -485,11 +487,11 @@ export default function HomePage() {
             </div>
 
             {/* Phone */}
-            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-7 sm:p-8 shadow-card hover:border-[#8CC3A3] transition-all">
               <h3 className="font-serif text-xl font-semibold text-navy mb-2">
                 Phone
               </h3>
-              <p className="text-xs text-[#4A5E7A] mb-3">
+              <p className="text-xs text-[#4A5E7A] mb-3.5">
                 Call for direct conversation.
               </p>
               <a
@@ -501,11 +503,11 @@ export default function HomePage() {
             </div>
 
             {/* LinkedIn */}
-            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-7 sm:p-8 shadow-card hover:border-[#8CC3A3] transition-all">
               <h3 className="font-serif text-xl font-semibold text-navy mb-2">
                 LinkedIn
               </h3>
-              <p className="text-xs text-[#4A5E7A] mb-3">
+              <p className="text-xs text-[#4A5E7A] mb-3.5">
                 Professional updates and network.
               </p>
               <a
@@ -519,11 +521,11 @@ export default function HomePage() {
             </div>
 
             {/* Instagram */}
-            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-7 sm:p-8 shadow-card hover:border-[#8CC3A3] transition-all">
               <h3 className="font-serif text-xl font-semibold text-navy mb-2">
                 Instagram
               </h3>
-              <p className="text-xs text-[#4A5E7A] mb-3">
+              <p className="text-xs text-[#4A5E7A] mb-3.5">
                 Social presence and quick updates.
               </p>
               <a
@@ -537,10 +539,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="rv flex gap-3 flex-wrap">
+          <div className="rv flex gap-4 flex-wrap pt-2">
             <a
               href="#audit"
-              className="btn inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full font-semibold text-[1rem] bg-navy text-[#F8F2E7] shadow-btn hover:translate-y-[-2px] transition-transform"
+              className="btn inline-flex items-center justify-center min-h-[50px] px-8 py-3.5 rounded-full font-semibold text-[1rem] bg-navy text-[#F8F2E7] shadow-btn hover:translate-y-[-2px] transition-transform"
             >
               Get your first consultation free
             </a>
@@ -549,35 +551,37 @@ export default function HomePage() {
       </section>
 
       {/* 8. QUICK ANSWERS / FAQ (ALT BG #E3F1E7) */}
-      <section className="sec alt bg-[#E3F1E7] py-14" id="faq">
-        <div className="max-w-[780px] mx-auto px-5">
+      <section className="sec alt bg-[#E3F1E7] py-20 md:py-28 lg:py-32 scroll-mt-24" id="faq">
+        <div className="max-w-[800px] mx-auto px-5">
           <div className="rv">
-            <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+            <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-3">
               Quick answers
             </p>
-            <h2 className="font-serif text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold text-navy mb-6">
+            <h2 className="font-serif text-[clamp(1.8rem,4.5vw,2.6rem)] font-semibold text-navy mb-8 md:mb-10">
               A few things people ask
             </h2>
 
-            <details className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[18px] p-4 sm:p-5 mt-3 group">
-              <summary className="cursor-pointer font-serif font-semibold text-lg sm:text-[1.1rem] text-navy list-none flex justify-between items-center gap-4">
-                <span>How long do marketing results take?</span>
-                <span className="text-xl font-normal text-navy group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
-              </summary>
-              <p className="text-[#4A5E7A] text-sm sm:text-base leading-relaxed mt-3 pt-3 border-t border-[#E6DCC6]/60 m-0">
-                SEO and content marketing usually take several months to build steady organic traffic. Paid ads can yield traffic sooner once campaigns launch. Steady progress is always measurable.
-              </p>
-            </details>
+            <div className="space-y-4 sm:space-y-5">
+              <details className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-5 sm:p-6 group shadow-card">
+                <summary className="cursor-pointer font-serif font-semibold text-lg sm:text-[1.15rem] text-navy list-none flex justify-between items-center gap-4">
+                  <span>How long do marketing results take?</span>
+                  <span className="text-xl font-normal text-navy group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+                </summary>
+                <p className="text-[#4A5E7A] text-base leading-relaxed mt-3.5 pt-3.5 border-t border-[#E6DCC6]/60 m-0">
+                  SEO and content marketing usually take several months to build steady organic traffic. Paid ads can yield traffic sooner once campaigns launch. Steady progress is always measurable.
+                </p>
+              </details>
 
-            <details className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[18px] p-4 sm:p-5 mt-3 group">
-              <summary className="cursor-pointer font-serif font-semibold text-lg sm:text-[1.1rem] text-navy list-none flex justify-between items-center gap-4">
-                <span>What’s included in the free consultation?</span>
-                <span className="text-xl font-normal text-navy group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
-              </summary>
-              <p className="text-[#4A5E7A] text-sm sm:text-base leading-relaxed mt-3 pt-3 border-t border-[#E6DCC6]/60 m-0">
-                A plain-language review of your current marketing channels and clear recommendations on what to prioritize first, sent by email or discussed 1-on-1.
-              </p>
-            </details>
+              <details className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-5 sm:p-6 group shadow-card">
+                <summary className="cursor-pointer font-serif font-semibold text-lg sm:text-[1.15rem] text-navy list-none flex justify-between items-center gap-4">
+                  <span>What’s included in the free consultation?</span>
+                  <span className="text-xl font-normal text-navy group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+                </summary>
+                <p className="text-[#4A5E7A] text-base leading-relaxed mt-3.5 pt-3.5 border-t border-[#E6DCC6]/60 m-0">
+                  A plain-language review of your current marketing channels and clear recommendations on what to prioritize first, sent by email or discussed 1-on-1.
+                </p>
+              </details>
+            </div>
           </div>
         </div>
       </section>

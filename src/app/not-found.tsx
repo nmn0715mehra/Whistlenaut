@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="py-20 md:py-28">
+    <div className="py-24 md:py-36 lg:py-44">
       <div className="max-w-[700px] mx-auto px-5 text-center">
         <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-3">
           Error 404
