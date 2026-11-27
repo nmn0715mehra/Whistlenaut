@@ -2,12 +2,12 @@ export const seoMetadata = [
   {
     path: '/',
     title: 'Whistlenaut | Clear, Honest Digital Marketing and SEO Help',
-    description: 'Whistlenaut helps businesses get discovered, remembered and chosen with clear SEO, content, social, email and paid ads support. Start with a free SEO audit.'
+    description: 'Whistlenaut helps businesses get discovered, remembered and chosen with clear SEO, content, social, email and paid ads support. Get your free consultation.'
   },
   {
     path: '/free-seo-audit/',
-    title: 'Free SEO Audit: Get a PDF Report of Top Fixes | Whistlenaut',
-    description: 'Request a free SEO audit from Whistlenaut. Share your site and business details, and get a clear PDF report with the top fixes sent straight to your email.'
+    title: 'Free Consultation: Get Clear Marketing Advice | Whistlenaut',
+    description: 'Request your free consultation with Whistlenaut. Share your business goals and get clear, honest digital marketing recommendations sent straight to your email.'
   },
   {
     path: '/services/',
@@ -67,7 +67,7 @@ export const seoMetadata = [
   {
     path: '/contact/',
     title: 'Contact Whistlenaut | Digital Marketing and SEO Freelancer',
-    description: 'Contact Whistlenaut by email, phone, LinkedIn or Instagram to ask about digital marketing and SEO, or start with a free SEO audit of your own website.'
+    description: 'Contact Whistlenaut by email, phone, LinkedIn or Instagram to ask about digital marketing and SEO, or request a free consultation for your business website.'
   },
   {
     path: '/privacy-policy/',
@@ -77,11 +77,11 @@ export const seoMetadata = [
   {
     path: '/terms/',
     title: 'Terms of Service for Whistlenaut Digital Marketing Services',
-    description: 'Read the terms for using the Whistlenaut website and services, including how the free audit works and why no rankings or results can ever be guaranteed.'
+    description: 'Read the terms for using the Whistlenaut website and services, including how free consultations work and why no results or rankings can ever be guaranteed.'
   },
   {
     path: '/404',
     title: 'Page Not Found | Whistlenaut Digital Marketing and SEO Help',
-    description: 'The page you were looking for could not be found. Return to the Whistlenaut homepage, explore the services, or request a free SEO audit for your website.'
+    description: 'The page you were looking for could not be found. Return to the Whistlenaut homepage, explore the services, or request a free consultation for your business.'
   }
 ];

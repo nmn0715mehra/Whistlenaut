@@ -149,7 +149,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               href="/free-seo-audit/"
               className="btn s inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full font-semibold text-[#17305B] bg-[#8CC3A3] hover:translate-y-[-2px] transition-transform"
             >
-              Get a free SEO audit
+              Get your first consultation free
             </Link>
           </div>
         </div>

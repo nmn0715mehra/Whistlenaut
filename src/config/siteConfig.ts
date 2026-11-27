@@ -12,14 +12,14 @@ export const siteConfig = {
   siteUrl: "https://whistlenaut.online",
   tagline: "Discovered. Remembered. Chosen.",
   descriptor: "Clear, honest digital marketing.",
-  description: "Whistlenaut helps businesses get discovered, remembered and chosen with clear SEO, content, social, email and paid ads support. Start with a free SEO audit.",
+  description: "Whistlenaut helps businesses get discovered, remembered and chosen with clear SEO, content, social, email and paid ads support. Get your free consultation.",
 
   // Contact & Social Details
   founderName: "Naman Mehra",
   email: "namanmehra1507@gmail.com",
   phone: "+91 8824201010",
   whatsappNumber: "918824201010", // digits only for wa.me
-  whatsappPrefillMessage: "Hi Whistlenaut, I'd like a free SEO audit.",
+  whatsappPrefillMessage: "Hi Whistlenaut, I'd like to book a free marketing consultation.",
   linkedinUrl: "https://www.linkedin.com/in/namanmehra15",
   instagramUrl: "https://www.instagram.com/whistlenaut/?hl=en",
 
@@ -31,10 +31,10 @@ export const siteConfig = {
   // Optional tool stack on About page
   founderTools: "Screaming Frog, Google Search Console, Google Analytics 4, Ahrefs, and clean semantic code.",
 
-  // Nav Links (Order: Home, Free SEO Audit, Services, Blog, About, Contact)
+  // Nav Links (Order: Home, Free Consultation, Services, Blog, About, Contact)
   navLinks: [
     { label: "Home", path: "/" },
-    { label: "Free SEO Audit", path: "/free-seo-audit/" },
+    { label: "Free Consultation", path: "/free-seo-audit/" },
     { 
       label: "Services", 
       path: "/services/",

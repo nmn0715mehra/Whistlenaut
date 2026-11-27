@@ -9,13 +9,13 @@ export const metadata: Metadata = {
   title: {
     absolute: 'Contact Whistlenaut | Digital Marketing and SEO Freelancer',
   },
-  description: 'Contact Whistlenaut by email, phone, LinkedIn or Instagram to ask about digital marketing and SEO, or start with a free SEO audit of your own website.',
+  description: 'Contact Whistlenaut by email, phone, LinkedIn or Instagram to ask about digital marketing and SEO, or request a free consultation for your business website.',
   alternates: {
     canonical: `${siteConfig.siteUrl}/contact/`,
   },
   openGraph: {
     title: 'Contact Whistlenaut | Digital Marketing and SEO Freelancer',
-    description: 'Contact Whistlenaut by email, phone, LinkedIn or Instagram to ask about digital marketing and SEO, or start with a free SEO audit of your own website.',
+    description: 'Contact Whistlenaut by email, phone, LinkedIn or Instagram to ask about digital marketing and SEO, or request a free consultation for your business website.',
     url: `${siteConfig.siteUrl}/contact/`,
     siteName: siteConfig.brandName,
     type: 'website',
@@ -28,7 +28,7 @@ export default function ContactPage() {
       "@context": "https://schema.org",
       "@type": "ContactPage",
       "name": "Contact Whistlenaut | Digital Marketing and SEO Freelancer",
-      "description": "Contact Whistlenaut by email, phone, LinkedIn or Instagram to ask about digital marketing and SEO, or start with a free SEO audit of your own website.",
+      "description": "Contact Whistlenaut by email, phone, LinkedIn or Instagram to ask about digital marketing and SEO, or request a free consultation for your business website.",
       "url": `${siteConfig.siteUrl}/contact/`,
     },
     {
@@ -69,7 +69,7 @@ export default function ContactPage() {
             Say hello
           </h1>
           <p className="lead text-lg sm:text-[1.2rem] text-[#C3CFE0] max-w-[34em] leading-[1.6]">
-            Tell Whistlenaut about your business. The best first step is the free audit.
+            Tell Whistlenaut about your business. The best first step is a free consultation.
           </p>
         </div>
       </div>
@@ -151,16 +151,16 @@ export default function ContactPage() {
           {/* Audit CTA Action */}
           <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[26px] p-8 sm:p-10 text-center max-w-[680px] mx-auto shadow-card">
             <h2 className="font-serif text-2xl font-semibold text-navy mb-3">
-              Want an honest look at your website?
+              Want clear guidance for your online marketing?
             </h2>
             <p className="text-[#4A5E7A] text-sm sm:text-base mb-6 leading-relaxed">
-              Whistlenaut reviews your site manually and emails a plain-language PDF report with the top fixes. No cost and no pushy sales follow-ups.
+              Whistlenaut reviews your business goals and online presence and shares clear, honest recommendations. No cost and no pushy sales follow-ups.
             </p>
             <Link
               href="/free-seo-audit/"
               className="btn inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full font-semibold text-[1rem] bg-navy text-[#F8F2E7] shadow-btn hover:translate-y-[-2px] transition-transform"
             >
-              Get a free SEO audit
+              Get your first consultation free
             </Link>
           </div>
         </div>

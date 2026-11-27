@@ -8,13 +8,13 @@ export const metadata: Metadata = {
   title: {
     absolute: 'Terms of Service for Whistlenaut Digital Marketing Services',
   },
-  description: 'Read the terms for using the Whistlenaut website and services, including how the free audit works and why no rankings or results can ever be guaranteed.',
+  description: 'Read the terms for using the Whistlenaut website and services, including how free consultations work and why no results or rankings can ever be guaranteed.',
   alternates: {
     canonical: `${siteConfig.siteUrl}/terms/`,
   },
   openGraph: {
     title: 'Terms of Service for Whistlenaut Digital Marketing Services',
-    description: 'Read the terms for using the Whistlenaut website and services, including how the free audit works and why no rankings or results can ever be guaranteed.',
+    description: 'Read the terms for using the Whistlenaut website and services, including how free consultations work and why no results or rankings can ever be guaranteed.',
     url: `${siteConfig.siteUrl}/terms/`,
     siteName: siteConfig.brandName,
     type: 'website',
@@ -49,16 +49,16 @@ export default function TermsPage() {
                 1. Acceptance of terms
               </h2>
               <p className="text-[#4A5E7A] leading-relaxed">
-                By browsing the Whistlenaut website ({siteConfig.domain}) or submitting an audit request, you agree to these clear and straightforward terms of service. Whistlenaut operates as an independent freelance marketing consultancy.
+                By browsing the Whistlenaut website ({siteConfig.domain}) or submitting a consultation request, you agree to these clear and straightforward terms of service. Whistlenaut operates as an independent freelance marketing consultancy.
               </p>
             </section>
 
             <section>
               <h2 className="font-serif text-xl sm:text-2xl font-semibold text-navy mb-3">
-                2. Nature of the free SEO audit
+                2. Nature of the free consultation
               </h2>
               <p className="text-[#4A5E7A] leading-relaxed">
-                The free SEO audit is provided for informational and educational purposes. Whistlenaut examines public signals on your website and prepares an observational PDF report highlighting recommended areas of improvement. Submitting an audit request creates no binding contractual obligation to hire Whistlenaut for ongoing services.
+                The free consultation is provided for informational and educational purposes. Whistlenaut examines public signals regarding your online presence and prepares observational recommendations or reports highlighting priority areas of growth. Requesting a consultation creates no binding contractual obligation to hire Whistlenaut for ongoing services.
               </p>
             </section>
 

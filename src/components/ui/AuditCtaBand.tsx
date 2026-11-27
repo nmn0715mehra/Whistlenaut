@@ -9,9 +9,9 @@ interface AuditCtaBandProps {
 }
 
 export const AuditCtaBand: React.FC<AuditCtaBandProps> = ({
-  heading = "Curious what’s holding your site back?",
-  subline = "Request a free audit and get a clear PDF with the top fixes.",
-  buttonText = "Get a free SEO audit",
+  heading = "Curious how to grow your business online?",
+  subline = "Request a free consultation and get clear, honest guidance on where to start.",
+  buttonText = "Get your first consultation free",
   buttonHref = "/free-seo-audit/",
 }) => {
   return (

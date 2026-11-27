@@ -70,7 +70,7 @@ export default function ServicesPage() {
             Services
           </h1>
           <p className="lead text-lg sm:text-[1.2rem] text-[#C3CFE0] max-w-[34em] leading-[1.6]">
-            Pick one or combine a few. Everything starts with the free audit.
+            Pick one or combine a few. Everything starts with a free consultation.
           </p>
         </div>
       </div>
@@ -140,16 +140,16 @@ export default function ServicesPage() {
           {/* Reassurance Hub Card */}
           <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[26px] p-8 sm:p-10 shadow-card text-center max-w-[780px] mx-auto mb-10">
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-3">
-              Not sure which service your site needs first?
+              Not sure which service your business needs first?
             </h2>
             <p className="text-base text-[#4A5E7A] mb-7 leading-relaxed max-w-xl mx-auto">
-              Every website starts from a different point. Rather than guessing, request Whistlenaut’s free SEO audit. We will review your site and outline the highest-impact fixes in plain language.
+              Every business starts from a different point. Rather than guessing, request Whistlenaut’s free marketing consultation. We will review your online presence and outline the highest-impact fixes in plain language.
             </p>
             <Link
               href="/free-seo-audit/"
               className="btn inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full font-semibold text-[1rem] bg-navy text-[#F8F2E7] shadow-btn hover:translate-y-[-2px] transition-transform"
             >
-              Get a free SEO audit
+              Get your first consultation free
             </Link>
           </div>
         </div>

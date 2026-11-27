@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: {
     absolute: 'Page Not Found | Whistlenaut Digital Marketing and SEO Help',
   },
-  description: 'The page you were looking for could not be found. Return to the Whistlenaut homepage, explore the services, or request a free SEO audit for your website.',
+  description: 'The page you were looking for could not be found. Return to the Whistlenaut homepage, explore the services, or request a free consultation for your business.',
   robots: {
     index: false,
     follow: false,
@@ -38,7 +38,7 @@ export default function NotFound() {
             href="/free-seo-audit/"
             className="btn s inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full font-semibold text-[1rem] bg-[#8CC3A3] text-[#17305B] hover:translate-y-[-2px] transition-transform"
           >
-            Get a free SEO audit
+            Get your first consultation free
           </Link>
         </div>
       </div>

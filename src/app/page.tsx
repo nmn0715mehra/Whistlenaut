@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   title: {
     absolute: 'Whistlenaut | Clear, Honest Digital Marketing and SEO Help',
   },
-  description: 'Whistlenaut helps businesses get discovered, remembered and chosen with clear SEO, content, social, email and paid ads support. Start with a free SEO audit.',
+  description: 'Whistlenaut helps businesses get discovered, remembered and chosen with clear SEO, content, social, email and paid ads support. Get your free consultation.',
   alternates: {
     canonical: siteConfig.siteUrl,
   },
   openGraph: {
     title: 'Whistlenaut | Clear, Honest Digital Marketing and SEO Help',
-    description: 'Whistlenaut helps businesses get discovered, remembered and chosen with clear SEO, content, social, email and paid ads support. Start with a free SEO audit.',
+    description: 'Whistlenaut helps businesses get discovered, remembered and chosen with clear SEO, content, social, email and paid ads support. Get your free consultation.',
     url: siteConfig.siteUrl,
     siteName: siteConfig.brandName,
     type: 'website',
@@ -27,12 +27,12 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const faqData = [
     {
-      question: "How long does SEO take?",
-      answer: "Usually several months. It depends on competition and where the site starts. No one can promise a ranking, but steady progress is measurable."
+      question: "How long do marketing results take?",
+      answer: "SEO and content marketing usually take several months to build steady organic traffic. Paid ads can yield traffic sooner once campaigns launch. Steady progress is always measurable."
     },
     {
-      question: "What’s included in the free audit?",
-      answer: "A PDF report with the top fixes for your site, sent by email."
+      question: "What’s included in the free consultation?",
+      answer: "A plain-language review of your current marketing channels and clear recommendations on what to prioritize first, sent by email or discussed 1-on-1."
     }
   ];
 
@@ -98,7 +98,7 @@ export default function HomePage() {
                   href="#audit"
                   className="btn inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full font-semibold text-[1rem] bg-navy text-[#F8F2E7] shadow-btn hover:translate-y-[-2px] transition-transform"
                 >
-                  Get a free SEO audit
+                  Get your first consultation free
                 </a>
                 <a
                   href="#how"
@@ -179,16 +179,16 @@ export default function HomePage() {
               3
             </i>
             <h3 className="font-serif text-[1.2rem] font-semibold text-[#F8F2E7] mb-2">
-              Audit first
+              Consultation first
             </h3>
             <p className="text-[#C3CFE0] text-sm leading-relaxed m-0">
-              A free PDF with the top fixes, before any plan.
+              An honest review of your marketing before any commitment.
             </p>
           </li>
         </ul>
       </div>
 
-      {/* 2. FREE SEO AUDIT SECTION (FORM ON HOMEPAGE) */}
+      {/* 2. FREE CONSULTATION SECTION (FORM ON HOMEPAGE) */}
       <section className="sec py-14" id="audit">
         <div className="max-w-[1080px] mx-auto px-5">
           <div className="grid gap-10 min-[900px]:grid-cols-2 items-start">
@@ -198,22 +198,22 @@ export default function HomePage() {
                 Free, no pressure
               </p>
               <h2 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-navy leading-[1.12] tracking-[-0.015em] mb-4">
-                Get a free SEO audit
+                Get your first consultation free
               </h2>
               <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.6] mb-8">
-                Whistlenaut reviews your site and sends a PDF report with the top fixes by email.
+                Whistlenaut reviews your current online presence and shares clear, honest recommendations in a 1-on-1 consultation or plain-language report. No cost and no pressure.
               </p>
 
               <h3 className="font-serif text-[1.3rem] font-semibold text-navy mt-6 mb-3">
-                What the audit looks at
+                What the consultation covers
               </h3>
               <ul className="text-[#4A5E7A] text-sm sm:text-base space-y-2 pl-5 list-disc mb-6 leading-relaxed">
-                <li>Page titles and descriptions</li>
-                <li>Headings and content clarity</li>
-                <li>Page speed basics</li>
-                <li>Mobile friendliness</li>
-                <li>Indexing and sitemap</li>
-                <li>Local listing basics</li>
+                <li>Website clarity and user experience</li>
+                <li>Search visibility basics (SEO)</li>
+                <li>Social media channels and presence</li>
+                <li>Paid ad readiness and audience targeting</li>
+                <li>Email and customer follow-up flow</li>
+                <li>Clear priority fixes for your growth</li>
               </ul>
             </div>
 
@@ -279,9 +279,9 @@ export default function HomePage() {
               <span className="n block w-auto h-auto bg-transparent rounded-none text-[#2F6B50] font-serif font-semibold text-[2.6rem] leading-none mb-2.5">
                 01
               </span>
-              <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-2">Audit</h3>
+              <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-2">Consult</h3>
               <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
-                Review the site to see what works and what holds it back.
+                Review your marketing to see what works and what holds you back.
               </p>
             </li>
 
@@ -303,7 +303,7 @@ export default function HomePage() {
               </span>
               <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-2">Fix</h3>
               <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
-                Improve key pages and technical basics, one step at a time.
+                Improve your channels and campaigns, one step at a time.
               </p>
             </li>
 
@@ -366,7 +366,7 @@ export default function HomePage() {
               Be noticed. Be found.
             </h2>
             <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.6]">
-              The whistle is about being noticed and heard. The naut is about navigating Google like a sailor, with a clear map.
+              The whistle is about being noticed and heard. The naut is about navigating digital marketing like a sailor, with a clear map through search, social and ads.
             </p>
           </div>
 
@@ -438,7 +438,7 @@ export default function HomePage() {
                 A note from the founder
               </h3>
               <p className="text-[#4A5E7A] text-sm sm:text-base leading-relaxed mb-4">
-                Whistlenaut is a growing freelance practice that explains everything it does. I work directly on every audit and recommendation, making sure you understand the reasons behind every fix. My goal is to give independent businesses and founders honest advice without the agency bloat or confusing marketing jargon.
+                Whistlenaut is a growing freelance practice that explains everything it does. I work directly on every consultation and recommendation, making sure you understand the reasons behind every fix. My goal is to give independent businesses and founders honest advice without the agency bloat or confusing marketing jargon.
               </p>
               <div className="text-xs text-[#4A5E7A] bg-[#F8F2E7] p-3 rounded-[12px] border border-[#E6DCC6] mb-3">
                 <strong className="text-navy">Primary tools used:</strong> {siteConfig.founderTools}
@@ -462,7 +462,7 @@ export default function HomePage() {
               Say hello
             </h2>
             <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.6]">
-              Tell Whistlenaut about your business. The best first step is the free audit.
+              Tell Whistlenaut about your business. The best first step is a free consultation.
             </p>
           </div>
 
@@ -542,7 +542,7 @@ export default function HomePage() {
               href="#audit"
               className="btn inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full font-semibold text-[1rem] bg-navy text-[#F8F2E7] shadow-btn hover:translate-y-[-2px] transition-transform"
             >
-              Get a free SEO audit
+              Get your first consultation free
             </a>
           </div>
         </div>
@@ -561,21 +561,21 @@ export default function HomePage() {
 
             <details className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[18px] p-4 sm:p-5 mt-3 group">
               <summary className="cursor-pointer font-serif font-semibold text-lg sm:text-[1.1rem] text-navy list-none flex justify-between items-center gap-4">
-                <span>How long does SEO take?</span>
+                <span>How long do marketing results take?</span>
                 <span className="text-xl font-normal text-navy group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
               </summary>
               <p className="text-[#4A5E7A] text-sm sm:text-base leading-relaxed mt-3 pt-3 border-t border-[#E6DCC6]/60 m-0">
-                Usually several months. It depends on competition and where the site starts. No one can promise a ranking, but steady progress is measurable.
+                SEO and content marketing usually take several months to build steady organic traffic. Paid ads can yield traffic sooner once campaigns launch. Steady progress is always measurable.
               </p>
             </details>
 
             <details className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[18px] p-4 sm:p-5 mt-3 group">
               <summary className="cursor-pointer font-serif font-semibold text-lg sm:text-[1.1rem] text-navy list-none flex justify-between items-center gap-4">
-                <span>What’s included in the free audit?</span>
+                <span>What’s included in the free consultation?</span>
                 <span className="text-xl font-normal text-navy group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
               </summary>
               <p className="text-[#4A5E7A] text-sm sm:text-base leading-relaxed mt-3 pt-3 border-t border-[#E6DCC6]/60 m-0">
-                A PDF report with the top fixes for your site, sent by email.
+                A plain-language review of your current marketing channels and clear recommendations on what to prioritize first, sent by email or discussed 1-on-1.
               </p>
             </details>
           </div>

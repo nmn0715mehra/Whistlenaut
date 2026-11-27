@@ -51,7 +51,7 @@ export const Footer: React.FC = () => {
               Home
             </Link>
             <Link href="/free-seo-audit/" className="hover:text-[#8CC3A3] transition-colors font-semibold text-[#8CC3A3]">
-              Free SEO Audit
+              Free Consultation
             </Link>
             <Link href="/services/" className="hover:text-[#8CC3A3] transition-colors">
               Services

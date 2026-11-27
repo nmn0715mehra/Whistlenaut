@@ -55,7 +55,7 @@ export const AuditForm: React.FC = () => {
         },
         body: JSON.stringify({
           access_key: siteConfig.web3formsAccessKey,
-          subject: `New Free SEO Audit Request: ${formData.name}`,
+          subject: `New Free Consultation Request: ${formData.name}`,
           from_name: 'Whistlenaut Website Form',
           name: formData.name,
           email: formData.email,
@@ -97,10 +97,10 @@ export const AuditForm: React.FC = () => {
             ✓
           </div>
           <h2 className="font-serif text-2xl font-semibold text-navy">
-            Thank you. Whistlenaut will email your audit report.
+            Thank you. Whistlenaut will email you to schedule your consultation.
           </h2>
           <p className="text-[#4A5E7A] text-sm sm:text-base max-w-md mx-auto leading-relaxed">
-            Your request has been received. Whistlenaut will manually inspect your site details and email your prioritized PDF report to <span className="font-semibold text-navy">{formData.email}</span>.
+            Your request has been received. Whistlenaut will review your business details and email your recommendations or consultation plan to <span className="font-semibold text-navy">{formData.email}</span>.
           </p>
           <div className="pt-2">
             <button
@@ -239,7 +239,7 @@ export const AuditForm: React.FC = () => {
                   <span>Submitting request...</span>
                 </>
               ) : (
-                'Request my free audit'
+                'Request my free consultation'
               )}
             </button>
 

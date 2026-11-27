@@ -56,7 +56,7 @@ export const Navbar: React.FC = () => {
           {/* Logo */}
           <Logo />
 
-          {/* Desktop Navigation - EXACT Order: Home, Free SEO Audit, Services, Blog, About, Contact */}
+          {/* Desktop Navigation - EXACT Order: Home, Free Consultation, Services, Blog, About, Contact */}
           <nav aria-label="Main Navigation" className="hidden min-[900px]:flex items-center gap-1">
             {/* 1. Home */}
             <Link
@@ -70,7 +70,7 @@ export const Navbar: React.FC = () => {
               Home
             </Link>
 
-            {/* 2. Free SEO Audit */}
+            {/* 2. Free Consultation */}
             <Link
               href={pathname === '/' ? '#audit' : '/free-seo-audit/'}
               aria-current={isActive('/free-seo-audit/') ? 'page' : undefined}
@@ -79,7 +79,7 @@ export const Navbar: React.FC = () => {
                   : 'text-navy hover:bg-[#E3F1E7]'
                 }`}
             >
-              Free SEO Audit
+              Free Consultation
             </Link>
 
             {/* 3. Services Dropdown (5 Services) */}
@@ -217,7 +217,7 @@ export const Navbar: React.FC = () => {
             Home
           </Link>
 
-          {/* 2. Free SEO Audit */}
+          {/* 2. Free Consultation */}
           <Link
             href={pathname === '/' ? '#audit' : '/free-seo-audit/'}
             className={`px-4 py-2.5 rounded-full text-base font-medium transition-colors ${isActive('/free-seo-audit/')
@@ -225,7 +225,7 @@ export const Navbar: React.FC = () => {
                 : 'text-navy hover:bg-[#E3F1E7]'
               }`}
           >
-            Free SEO Audit
+            Free Consultation
           </Link>
 
           {/* 3. Services with Sub-items */}

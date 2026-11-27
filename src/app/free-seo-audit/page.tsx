@@ -6,15 +6,15 @@ import { siteConfig } from '../../config/siteConfig';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Free SEO Audit: Get a PDF Report of Top Fixes | Whistlenaut',
+    absolute: 'Free Consultation: Get Clear Marketing Advice | Whistlenaut',
   },
-  description: 'Request a free SEO audit from Whistlenaut. Share your site and business details, and get a clear PDF report with the top fixes sent straight to your email.',
+  description: 'Request your free consultation with Whistlenaut. Share your business goals and get clear, honest digital marketing recommendations sent straight to your email.',
   alternates: {
     canonical: `${siteConfig.siteUrl}/free-seo-audit/`,
   },
   openGraph: {
-    title: 'Free SEO Audit: Get a PDF Report of Top Fixes | Whistlenaut',
-    description: 'Request a free SEO audit from Whistlenaut. Share your site and business details, and get a clear PDF report with the top fixes sent straight to your email.',
+    title: 'Free Consultation: Get Clear Marketing Advice | Whistlenaut',
+    description: 'Request your free consultation with Whistlenaut. Share your business goals and get clear, honest digital marketing recommendations sent straight to your email.',
     url: `${siteConfig.siteUrl}/free-seo-audit/`,
     siteName: siteConfig.brandName,
     type: 'website',
@@ -24,12 +24,12 @@ export const metadata: Metadata = {
 export default function FreeSeoAuditPage() {
   const faqData = [
     {
-      question: "How long does SEO take?",
-      answer: "Usually several months. It depends on competition and where the site starts. No one can promise a ranking, but steady progress is measurable."
+      question: "How long do marketing results take?",
+      answer: "SEO and content marketing usually take several months to build steady organic traffic. Paid ads can yield traffic sooner once campaigns launch. Steady progress is always measurable."
     },
     {
-      question: "What’s included in the free audit?",
-      answer: "A PDF report with the top fixes for your site, sent by email."
+      question: "What’s included in the free consultation?",
+      answer: "A plain-language review of your current marketing channels and clear recommendations on what to prioritize first, sent by email or discussed 1-on-1."
     }
   ];
 
@@ -37,8 +37,8 @@ export default function FreeSeoAuditPage() {
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Free SEO Audit: Get a PDF Report of Top Fixes | Whistlenaut",
-      "description": "Request a free SEO audit from Whistlenaut. Share your site and business details, and get a clear PDF report with the top fixes sent straight to your email.",
+      "name": "Free Consultation: Get Clear Marketing Advice | Whistlenaut",
+      "description": "Request your free consultation with Whistlenaut. Share your business goals and get clear, honest digital marketing recommendations sent straight to your email.",
       "url": `${siteConfig.siteUrl}/free-seo-audit/`,
     },
     {
@@ -72,28 +72,28 @@ export default function FreeSeoAuditPage() {
                 Free, no pressure
               </p>
               <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-navy leading-[1.12] tracking-[-0.015em] mb-4">
-                Get a free SEO audit
+                Get your first consultation free
               </h1>
               <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.6] mb-8">
-                Whistlenaut reviews your site and sends a PDF report with the top fixes by email.
+                Whistlenaut reviews your current online presence and shares clear, honest recommendations in a 1-on-1 consultation or plain-language report. No cost and no pressure.
               </p>
 
               <h3 className="font-serif text-[1.3rem] font-semibold text-navy mt-8 mb-3">
-                What the audit looks at
+                What the consultation covers
               </h3>
               <ul className="text-[#4A5E7A] text-sm sm:text-base space-y-2 pl-5 list-disc mb-10 leading-relaxed">
-                <li>Page titles and descriptions</li>
-                <li>Headings and content clarity</li>
-                <li>Page speed basics</li>
-                <li>Mobile friendliness</li>
-                <li>Indexing and sitemap</li>
-                <li>Local listing basics</li>
+                <li>Website clarity and user experience</li>
+                <li>Search visibility basics (SEO)</li>
+                <li>Social media channels and presence</li>
+                <li>Paid ad readiness and audience targeting</li>
+                <li>Email and customer follow-up flow</li>
+                <li>Clear priority fixes for your growth</li>
               </ul>
 
               {/* FAQ Accordion on Audit page */}
               <div className="mt-8 pt-8 border-t border-[#E6DCC6]">
                 <h3 className="font-serif text-[1.2rem] font-semibold text-navy mb-4">
-                  Common audit questions
+                  Common consultation questions
                 </h3>
                 <div className="space-y-3">
                   {faqData.map((faq, idx) => (

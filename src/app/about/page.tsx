@@ -68,7 +68,7 @@ export default function AboutPage() {
             Be noticed. Be found.
           </h1>
           <p className="lead text-lg sm:text-[1.2rem] text-[#C3CFE0] max-w-[34em] leading-[1.6]">
-            The whistle is about being noticed and heard. The naut is about navigating Google like a sailor, with a clear map.
+            The whistle is about being noticed and heard. The naut is about navigating digital marketing like a sailor, with a clear map through search, social and ads.
           </p>
         </div>
       </div>
@@ -170,7 +170,7 @@ export default function AboutPage() {
                   A note from the founder
                 </h3>
                 <p className="text-[#4A5E7A] text-sm sm:text-base leading-relaxed mb-4">
-                  Whistlenaut is a growing freelance practice that explains everything it does. I work directly on every audit and recommendation, making sure you understand the reasons behind every fix. My goal is to give independent businesses and founders honest advice without the agency bloat or confusing marketing jargon.
+                  Whistlenaut is a growing freelance practice that explains everything it does. I work directly on every consultation and recommendation, making sure you understand the reasons behind every fix. My goal is to give independent businesses and founders honest advice without the agency bloat or confusing marketing jargon.
                 </p>
                 <div className="text-xs text-[#4A5E7A] bg-[#F8F2E7] p-3 rounded-[12px] border border-[#E6DCC6] mb-4">
                   <strong className="text-navy">Primary tools used:</strong> {siteConfig.founderTools}

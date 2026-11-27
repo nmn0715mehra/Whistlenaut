@@ -46,10 +46,10 @@ export default function PrivacyPolicyPage() {
           <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[26px] p-6 sm:p-10 shadow-card text-[#17305B] text-base leading-relaxed space-y-8">
             <section>
               <h2 className="font-serif text-xl sm:text-2xl font-semibold text-navy mb-3">
-                1. Information collected via the free audit form
+                1. Information collected via the free consultation form
               </h2>
               <p className="text-[#4A5E7A] leading-relaxed">
-                When you request a free SEO audit, Whistlenaut asks for your name, email address, WhatsApp number, website URL, and your general business type and area. This information is gathered solely to inspect your website, prepare your personalized PDF audit report, and communicate the findings with you directly.
+                When you request a free consultation, Whistlenaut asks for your name, email address, WhatsApp number, website URL, and your general business type and area. This information is gathered solely to review your online presence, prepare your personalized recommendations, and communicate the findings with you directly.
               </p>
             </section>
 
@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
                 2. Form processing and third-party delivery
               </h2>
               <p className="text-[#4A5E7A] leading-relaxed">
-                Audit requests are transmitted securely through Web3Forms to Whistlenaut’s primary inbox ({siteConfig.email}). Web3Forms acts solely as an encrypted transmission processor and does not sell or distribute your contact details to third parties.
+                Consultation requests are transmitted securely through Web3Forms to Whistlenaut’s primary inbox ({siteConfig.email}). Web3Forms acts solely as an encrypted transmission processor and does not sell or distribute your contact details to third parties.
               </p>
             </section>
 
@@ -76,7 +76,7 @@ export default function PrivacyPolicyPage() {
                 4. Data retention and no-spam commitment
               </h2>
               <p className="text-[#4A5E7A] leading-relaxed">
-                Whistlenaut never sells, rents, or shares your contact information with external marketing companies. Your email and phone details are used exclusively for direct correspondence regarding your website audit and related inquiries.
+                Whistlenaut never sells, rents, or shares your contact information with external marketing companies. Your email and phone details are used exclusively for direct correspondence regarding your marketing consultation and related inquiries.
               </p>
             </section>
 
