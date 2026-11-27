@@ -63,7 +63,7 @@ export default function FreeSeoAuditPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(auditStructuredData) }}
       />
 
-      <div className="py-16 md:py-20">
+      <div className="py-12 md:py-16">
         <div className="max-w-[1080px] mx-auto px-5">
           <div className="grid gap-10 lg:gap-14 min-[900px]:grid-cols-2 items-start mb-14 md:mb-16">
             {/* Left Content Column */}
