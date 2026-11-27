@@ -134,7 +134,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       />
 
       {/* Navy Title Band */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-14 md:py-16">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-12 md:py-14">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs
             items={[
@@ -142,10 +142,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               { label: post.title }
             ]}
           />
-          <div className="inline-block text-xs font-bold uppercase tracking-wider text-[#8CC3A3] mb-2.5">
+          <div className="inline-block text-xs font-bold uppercase tracking-wider text-[#8CC3A3] mb-2">
             {post.topicTag}
           </div>
-          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.14] tracking-[-0.015em] mb-3">
+          <h1 className="font-serif text-[clamp(1.85rem,3.5vw,2.5rem)] font-semibold text-[#F8F2E7] leading-[1.2] tracking-[-0.015em] mb-2.5">
             {post.title}
           </h1>
 
@@ -161,7 +161,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       </div>
 
       {/* Article Content on Sand Background */}
-      <article className="py-16 md:py-20">
+      <article className="py-12 md:py-16">
         <div className="max-w-[800px] mx-auto px-5">
           {/* Table of Contents Box */}
           <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 sm:p-7 mb-10 shadow-card">
