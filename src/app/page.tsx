@@ -75,7 +75,7 @@ export default function HomePage() {
       />
 
       {/* 1. HERO SECTION */}
-      <div className="hero relative overflow-hidden pt-14 pb-14 md:pt-18 md:pb-18">
+      <div className="hero relative overflow-hidden min-h-[calc(100vh-67px)] min-h-[calc(100dvh-67px)] flex flex-col justify-center py-12 md:py-16">
         {/* Floating blobs from reference */}
         <div className="bl b1 absolute rounded-full bg-[#E3F1E7] w-[360px] h-[360px] -right-[90px] -top-[70px] animate-blob-1 pointer-events-none" aria-hidden="true" />
         <div className="bl b2 absolute rounded-full bg-[#8CC3A3] opacity-35 w-[210px] h-[210px] -left-[70px] -bottom-[50px] animate-blob-2 pointer-events-none" aria-hidden="true" />
@@ -145,7 +145,7 @@ export default function HomePage() {
       </div>
 
       {/* THREE TRUST CARDS */}
-      <section className="max-w-[1080px] mx-auto px-5 mb-16 md:mb-18">
+      <section className="max-w-[1080px] mx-auto px-5 pt-8 md:pt-12 mb-16 md:mb-18">
         <ul className="grid gap-5 sm:gap-6 grid-cols-1 md:grid-cols-3 list-none p-0 m-0">
           {/* Card 1: Navy */}
           <li className="card rv bg-[#17305B] text-[#F8F2E7] border border-[#17305B] rounded-[22px] p-6 sm:p-7 shadow-card hover:translate-y-[-5px] hover:shadow-lift transition-all">
