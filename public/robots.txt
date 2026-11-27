@@ -1,6 +1,0 @@
-# Robots.txt for Whistlenaut
-User-agent: *
-Allow: /
-
-# Sitemap
-Sitemap: https://whistlenaut.online/sitemap.xml
