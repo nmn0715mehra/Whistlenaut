@@ -75,7 +75,7 @@ export default function HomePage() {
       />
 
       {/* 1. HERO SECTION */}
-      <div className="hero relative overflow-hidden pt-10 pb-10 md:pt-12 md:pb-12">
+      <div className="hero relative overflow-hidden pt-12 pb-12 md:pt-16 md:pb-16">
         {/* Floating blobs from reference */}
         <div className="bl b1 absolute rounded-full bg-[#E3F1E7] w-[360px] h-[360px] -right-[90px] -top-[70px] animate-blob-1 pointer-events-none" aria-hidden="true" />
         <div className="bl b2 absolute rounded-full bg-[#8CC3A3] opacity-35 w-[210px] h-[210px] -left-[70px] -bottom-[50px] animate-blob-2 pointer-events-none" aria-hidden="true" />
@@ -87,7 +87,7 @@ export default function HomePage() {
               <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-4">
                 Discovered. Remembered. Chosen.
               </p>
-              <h1 className="font-serif text-[clamp(2rem,4.6vw,3.25rem)] font-semibold text-navy leading-[1.16] tracking-[-0.015em] mb-5">
+              <h1 className="font-serif text-[clamp(2.35rem,6.6vw,3.85rem)] font-semibold text-navy leading-[1.16] tracking-[-0.015em] mb-5">
                 Digital marketing that helps the right people <span className="hl">find and choose</span> you.
               </h1>
               <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.7] mb-6">
@@ -145,7 +145,7 @@ export default function HomePage() {
       </div>
 
       {/* THREE TRUST CARDS */}
-      <section className="max-w-[1080px] mx-auto px-5 mb-10 md:mb-12">
+      <section className="max-w-[1080px] mx-auto px-5 mb-14 md:mb-16">
         <ul className="grid gap-5 sm:gap-6 grid-cols-1 md:grid-cols-3 list-none p-0 m-0">
           {/* Card 1: Navy */}
           <li className="card rv bg-[#17305B] text-[#F8F2E7] border border-[#17305B] rounded-[22px] p-6 sm:p-7 shadow-card hover:translate-y-[-5px] hover:shadow-lift transition-all">
@@ -189,7 +189,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. FREE CONSULTATION SECTION (FORM ON HOMEPAGE) */}
-      <section className="sec pt-6 md:pt-8 pb-16 md:pb-20 scroll-mt-20" id="audit">
+      <section className="sec pt-12 md:pt-14 pb-16 md:pb-20 scroll-mt-20" id="audit">
         <div className="max-w-[1080px] mx-auto px-5">
           <div className="grid gap-10 lg:gap-14 min-[900px]:grid-cols-2 items-start">
             {/* Left Column: Details */}
