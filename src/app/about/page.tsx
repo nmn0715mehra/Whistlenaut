@@ -58,7 +58,7 @@ export default function AboutPage() {
       />
 
       {/* Navy Title Band */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-12 md:py-14">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-14 md:py-16">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs items={[{ label: 'About' }]} />
           <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-2.5">
@@ -74,7 +74,7 @@ export default function AboutPage() {
       </div>
 
       {/* Content on Sand Background */}
-      <div className="py-12 md:py-16">
+      <div className="py-16 md:py-20">
         <div className="max-w-[1080px] mx-auto px-5">
           {/* Brand Story Section */}
           <section className="max-w-[780px] mb-10 md:mb-12 text-[#17305B] text-base sm:text-lg leading-relaxed space-y-4">

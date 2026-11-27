@@ -60,7 +60,7 @@ export default function ServicesPage() {
       />
 
       {/* Navy Title Band */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-12 md:py-14">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-14 md:py-16">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs items={[{ label: 'Services' }]} />
           <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-2.5">
@@ -76,9 +76,9 @@ export default function ServicesPage() {
       </div>
 
       {/* Main Content on Sand Background */}
-      <div className="py-12 md:py-16">
+      <div className="py-16 md:py-20">
         <div className="max-w-[1080px] mx-auto px-5">
-          <div className="max-w-[780px] mb-8 md:mb-10">
+          <div className="max-w-[780px] mb-10 md:mb-12">
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-3">
               Clear digital marketing, explained in plain steps
             </h2>
@@ -88,7 +88,7 @@ export default function ServicesPage() {
           </div>
 
           {/* Five Service Cards Grid */}
-          <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 mb-12 md:mb-14">
+          <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 mb-16 md:mb-20">
             {servicesData.map((service) => (
               <div
                 key={service.slug}
