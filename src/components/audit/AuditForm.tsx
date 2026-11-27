@@ -46,6 +46,30 @@ export const AuditForm: React.FC = () => {
     setIsSubmitting(true);
     setErrorMsg('');
 
+    const saveLeadLocally = () => {
+      try {
+        if (typeof window !== 'undefined') {
+          const raw = localStorage.getItem('whistlenaut_admin_leads');
+          const existing = raw ? JSON.parse(raw) : [];
+          const newLead = {
+            id: `lead_${Date.now()}`,
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            whatsapp: formData.whatsapp.trim(),
+            websiteUrl: formData.websiteUrl?.trim() || '',
+            businessTypeAndCity: formData.businessTypeAndCity.trim(),
+            date: new Date().toISOString(),
+            status: 'new',
+            notes: 'Submitted via Free Consultation form on website.',
+            source: 'Free Consultation Form',
+          };
+          localStorage.setItem('whistlenaut_admin_leads', JSON.stringify([newLead, ...existing]));
+        }
+      } catch {
+        // Ignore client storage error
+      }
+    };
+
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -68,11 +92,13 @@ export const AuditForm: React.FC = () => {
       const result = await response.json();
 
       if (response.ok && result.success) {
+        saveLeadLocally();
         setIsSuccess(true);
       } else {
         // If running in development with placeholder key, simulate success gracefully
         if (siteConfig.web3formsAccessKey === '[WEB3FORMS_ACCESS_KEY]') {
           console.info('Simulated submission on placeholder key.');
+          saveLeadLocally();
           setIsSuccess(true);
         } else {
           setErrorMsg(result.message || 'There was an issue submitting your request. Please try again or email us directly.');
@@ -80,6 +106,7 @@ export const AuditForm: React.FC = () => {
       }
     } catch {
       if (siteConfig.web3formsAccessKey === '[WEB3FORMS_ACCESS_KEY]') {
+        saveLeadLocally();
         setIsSuccess(true);
       } else {
         setErrorMsg(`Could not connect to the form server. Please email your request directly to ${siteConfig.email}.`);

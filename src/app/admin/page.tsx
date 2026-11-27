@@ -1,146 +1,217 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
+  LayoutDashboard,
+  Users,
+  Briefcase,
+  FileText,
   Sparkles,
+  Search,
+  Settings,
+  Lock,
+  LogOut,
+  ExternalLink,
   Plus,
-  Edit3,
   Trash2,
+  Edit3,
   Eye,
-  Check,
+  CheckCircle2,
+  AlertTriangle,
   Copy,
   Download,
-  Search,
-  Filter,
-  ArrowRight,
-  Lock,
-  Unlock,
-  Settings,
-  FileText,
-  Lightbulb,
-  CheckCircle2,
+  Upload,
   RefreshCw,
-  ExternalLink,
-  ShieldAlert,
-  Sliders,
+  Phone,
+  Mail,
+  MessageSquare,
+  Globe,
+  ShieldCheck,
+  Code,
   X,
+  Menu,
+  ChevronRight,
+  Send,
   BookOpen,
-  Calendar,
-  Clock,
-  Tag,
-  ToggleLeft,
-  ToggleRight
+  Filter,
+  Check,
+  Share2,
 } from 'lucide-react';
-import { AdminBlogPost, AIIdea, AdminSettings } from '../../types/adminBlog';
+
+import {
+  AdminBlogPost,
+  AIIdea,
+  LeadItem,
+  ServiceManagerItem,
+  PageMetadataItem,
+  WebsiteSettings,
+} from '../../types/adminBlog';
+
 import {
   getAdminPosts,
   saveAdminPosts,
   getAIIdeas,
   saveAIIdeas,
-  getAdminSettings,
-  saveAdminSettings,
+  getStoredLeads,
+  saveStoredLeads,
+  addLead,
+  updateLead,
+  deleteLead,
+  exportLeadsCSV,
+  getStoredServices,
+  saveStoredServices,
+  getStoredPages,
+  saveStoredPages,
+  getStoredWebsiteSettings,
+  saveStoredWebsiteSettings,
   checkIsAuthenticated,
   setAuthenticated,
   generateTypeScriptCode,
-  DEFAULT_PASSCODE
+  generateSiteConfigTypeScript,
+  exportFullBackupJSON,
+  restoreFullBackupJSON,
+  DEFAULT_PASSCODE,
 } from '../../services/storageService';
-import { generateBlogIdeas, generateBlogPost, testGeminiConnection, slugify } from '../../services/aiService';
 
-type ActiveTab = 'dashboard' | 'blog' | 'ai' | 'editor' | 'export' | 'settings';
-type AiSubTab = 'ideas' | 'writer' | 'config';
+import {
+  generateBlogIdeas,
+  generateFullArticle,
+  testGeminiApiKey,
+} from '../../services/aiService';
+
+// Main Navigation Modules
+type MainTab = 'dashboard' | 'leads' | 'services' | 'pages' | 'blog' | 'technical' | 'settings';
+
+// Blog Sub-tabs inside Blog Module
+type BlogSubTab = 'posts' | 'ai' | 'editor' | 'export';
 
 export default function AdminPage() {
   // Authentication State
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [passcodeAttempt, setPasscodeAttempt] = useState<string>('');
-  const [rememberMe, setRememberMe] = useState<boolean>(true);
   const [authError, setAuthError] = useState<string>('');
+  const [rememberMe, setRememberMe] = useState<boolean>(true);
+  const [isClient, setIsClient] = useState<boolean>(false);
 
-  // Main Admin State
-  const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
+  // Navigation State
+  const [activeTab, setActiveTab] = useState<MainTab>('dashboard');
+  const [blogSubTab, setBlogSubTab] = useState<BlogSubTab>('posts');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+
+  // Data Collections
+  const [leads, setLeads] = useState<LeadItem[]>([]);
   const [posts, setPosts] = useState<AdminBlogPost[]>([]);
-  const [aiIdeas, setAiIdeas] = useState<AIIdea[]>([]);
-  const [settings, setSettings] = useState<AdminSettings>(getAdminSettings());
+  const [ideas, setIdeas] = useState<AIIdea[]>([]);
+  const [services, setServices] = useState<ServiceManagerItem[]>([]);
+  const [pages, setPages] = useState<PageMetadataItem[]>([]);
+  const [siteSettings, setSiteSettings] = useState<WebsiteSettings>(getStoredWebsiteSettings());
 
-  // Blog Manager State
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'draft'>('all');
+  // Notification Toast
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+
+  // Leads Filter & Search
+  const [leadSearch, setLeadSearch] = useState<string>('');
+  const [leadStatusFilter, setLeadStatusFilter] = useState<string>('all');
+  const [showAddLeadModal, setShowAddLeadModal] = useState<boolean>(false);
+  const [newLeadForm, setNewLeadForm] = useState({
+    name: '',
+    email: '',
+    whatsapp: '',
+    websiteUrl: '',
+    businessTypeAndCity: '',
+    status: 'new' as LeadItem['status'],
+    notes: '',
+  });
+
+  // Blog Filter & Editor
+  const [blogSearch, setBlogSearch] = useState<string>('');
+  const [blogTagFilter, setBlogTagFilter] = useState<string>('all');
   const [previewPost, setPreviewPost] = useState<AdminBlogPost | null>(null);
-
-  // Editor State
-  const [editingPost, setEditingPost] = useState<AdminBlogPost>({
-    id: '',
-    status: 'draft',
-    createdAt: new Date().toISOString().split('T')[0],
-    updatedAt: new Date().toISOString().split('T')[0],
-    slug: '',
+  const [editingPost, setEditingPost] = useState<AdminBlogPost | null>(null);
+  const [editorFormData, setEditorFormData] = useState({
     title: '',
+    slug: '',
     metaDescription: '',
-    publishDate: new Date().toISOString().split('T')[0],
-    formattedDate: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
-    readTime: '5 min read',
-    topicTag: 'Digital Marketing',
+    topicTag: 'SEO',
+    readTime: '4 min read',
     excerpt: '',
     intro: '',
-    toc: [{ id: 'overview', title: '1. Overview' }],
-    content: [
-      {
-        sectionId: 'overview',
-        sectionTitle: '1. Overview',
-        paragraphs: ['Explain your concept clearly in conversational, friendly language.'],
-        callout: 'A practical tip for the reader.'
-      }
-    ],
-    relatedPostSlugs: ['seo-myths-and-fixes']
+    section1Title: '',
+    section1Body: '',
+    section2Title: '',
+    section2Body: '',
+    section3Title: '',
+    section3Body: '',
+    callout: '',
+    status: 'active' as 'active' | 'draft',
   });
-  const [editorPreviewMode, setEditorPreviewMode] = useState<boolean>(false);
 
   // AI Studio State
-  const [aiSubTab, setAiSubTab] = useState<AiSubTab>('ideas');
-  const [ideaPrompt, setIdeaPrompt] = useState<string>('');
-  const [isGeneratingIdeas, setIsGeneratingIdeas] = useState<boolean>(false);
-  const [writerPrompt, setWriterPrompt] = useState<string>('');
-  const [writerTone, setWriterTone] = useState<string>('Calm & Plain-language (Whistlenaut style)');
-  const [writerKeywords, setWriterKeywords] = useState<string>('');
-  const [isGeneratingArticle, setIsGeneratingArticle] = useState<boolean>(false);
-  const [generatedArticlePreview, setGeneratedArticlePreview] = useState<AdminBlogPost | null>(null);
-  const [apiTestStatus, setApiTestStatus] = useState<{ testing: boolean; message: string; success?: boolean }>({
-    testing: false,
-    message: ''
-  });
+  const [aiTopicInput, setAiTopicInput] = useState<string>('Local SEO for Independent Cafes & Bakeries');
+  const [aiAudienceInput, setAiAudienceInput] = useState<string>('Small business owners and local service providers');
+  const [aiIsBrainstorming, setAiIsBrainstorming] = useState<boolean>(false);
+  const [aiIsWriting, setAiIsWriting] = useState<boolean>(false);
+  const [generatedArticle, setGeneratedArticle] = useState<AdminBlogPost | null>(null);
 
-  // Export State
-  const [copiedCode, setCopiedCode] = useState<boolean>(false);
+  // Pages & SEO Filter & Editor
+  const [pageSearch, setPageSearch] = useState<string>('');
+  const [pageSectionFilter, setPageSectionFilter] = useState<string>('all');
+  const [editingPage, setEditingPage] = useState<PageMetadataItem | null>(null);
 
-  // Initial Load
+  // Services Editor
+  const [editingService, setEditingService] = useState<ServiceManagerItem | null>(null);
+
+  // Technical Diagnostics
+  const [crawlerRunning, setCrawlerRunning] = useState<boolean>(false);
+  const [crawlerResults, setCrawlerResults] = useState<{ checked: number; passed: number; issues: string[] } | null>(null);
+
+  // Settings State
+  const [apiKeyInput, setApiKeyInput] = useState<string>('');
+  const [apiKeyTesting, setApiKeyTesting] = useState<boolean>(false);
+  const [apiKeyStatus, setApiKeyStatus] = useState<string | null>(null);
+  const [newPasscode, setNewPasscode] = useState<string>('');
+
+  // Hydrate Data on Mount
   useEffect(() => {
-    const isAuth = checkIsAuthenticated();
-    setIsAuthenticated(isAuth);
-    if (isAuth) {
-      setPosts(getAdminPosts());
-      setAiIdeas(getAIIdeas());
-      setSettings(getAdminSettings());
+    setIsClient(true);
+    const authed = checkIsAuthenticated();
+    setIsAuthenticated(authed);
+
+    if (authed) {
+      refreshAllData();
     }
   }, []);
 
-  // Sync posts whenever they change
-  const handleUpdatePosts = (newPosts: AdminBlogPost[]) => {
-    setPosts(newPosts);
-    saveAdminPosts(newPosts);
+  const refreshAllData = () => {
+    setLeads(getStoredLeads());
+    setPosts(getAdminPosts());
+    setIdeas(getAIIdeas());
+    setServices(getStoredServices());
+    setPages(getStoredPages());
+    const s = getStoredWebsiteSettings();
+    setSiteSettings(s);
+    setApiKeyInput(s.geminiApiKey || '');
   };
 
-  // Auth Submit
+  const showToast = (msg: string) => {
+    setToastMsg(msg);
+    setTimeout(() => setToastMsg(null), 3500);
+  };
+
+  // --- AUTHENTICATION HANDLERS ---
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    const storedSettings = getAdminSettings();
-    if (passcodeAttempt === storedSettings.passcode || passcodeAttempt === DEFAULT_PASSCODE) {
-      setIsAuthenticated(true);
+    const stored = getStoredWebsiteSettings();
+    const expected = stored.adminPasscode || DEFAULT_PASSCODE;
+
+    if (passcodeAttempt.trim() === expected) {
       setAuthenticated(true, rememberMe);
+      setIsAuthenticated(true);
       setAuthError('');
-      setPosts(getAdminPosts());
-      setAiIdeas(getAIIdeas());
-      setSettings(storedSettings);
+      setPasscodeAttempt('');
+      refreshAllData();
+      showToast('Welcome back to Whistlenaut Admin Hub');
     } else {
       setAuthError('Incorrect passcode. Please try again.');
     }
@@ -149,1742 +220,2758 @@ export default function AdminPage() {
   const handleLogout = () => {
     setAuthenticated(false);
     setIsAuthenticated(false);
-    setPasscodeAttempt('');
+    showToast('Logged out of Admin Hub');
   };
 
-  // Toggle Post Status (Active vs Draft)
-  const handleToggleStatus = (id: string) => {
-    const updated = posts.map((p) => {
-      if (p.id === id) {
-        const nextStatus: 'active' | 'draft' = p.status === 'active' ? 'draft' : 'active';
-        return { ...p, status: nextStatus, updatedAt: new Date().toISOString().split('T')[0] };
-      }
-      return p;
-    });
-    handleUpdatePosts(updated);
+  // --- LEADS CRM HANDLERS ---
+  const handleStatusChange = (id: string, status: LeadItem['status']) => {
+    const target = leads.find((l) => l.id === id);
+    if (!target) return;
+    const updated = { ...target, status };
+    updateLead(updated);
+    setLeads(getStoredLeads());
+    showToast(`Lead status updated to ${status}`);
   };
 
-  // Delete Post
-  const handleDeletePost = (id: string, title: string) => {
-    if (window.confirm(`Are you sure you want to delete "${title}"?`)) {
-      const updated = posts.filter((p) => p.id !== id);
-      handleUpdatePosts(updated);
+  const handleDeleteLead = (id: string) => {
+    if (confirm('Are you sure you want to delete this lead?')) {
+      deleteLead(id);
+      setLeads(getStoredLeads());
+      showToast('Lead removed');
     }
   };
 
-  // Duplicate Post
-  const handleDuplicatePost = (post: AdminBlogPost) => {
-    const duplicate: AdminBlogPost = {
-      ...post,
-      id: `post-${Date.now()}`,
-      title: `${post.title} (Copy)`,
-      slug: `${post.slug}-copy`,
-      status: 'draft',
-      createdAt: new Date().toISOString().split('T')[0],
-      updatedAt: new Date().toISOString().split('T')[0],
-    };
-    handleUpdatePosts([duplicate, ...posts]);
-  };
-
-  // Open Post in Editor
-  const handleEditPost = (post: AdminBlogPost) => {
-    setEditingPost(JSON.parse(JSON.stringify(post)));
-    setEditorPreviewMode(false);
-    setActiveTab('editor');
-  };
-
-  // Create Fresh Post
-  const handleCreateNewPost = () => {
-    const now = new Date();
-    setEditingPost({
-      id: `post-${Date.now()}`,
-      status: 'draft',
-      createdAt: now.toISOString().split('T')[0],
-      updatedAt: now.toISOString().split('T')[0],
-      slug: '',
-      title: '',
-      metaDescription: '',
-      publishDate: now.toISOString().split('T')[0],
-      formattedDate: now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
-      readTime: '5 min read',
-      topicTag: 'Digital Marketing',
-      excerpt: '',
-      intro: '',
-      toc: [{ id: 'part-1', title: '1. What this means' }],
-      content: [
-        {
-          sectionId: 'part-1',
-          sectionTitle: '1. What this means',
-          paragraphs: ['Write your first section explanation here in calm, plain language.'],
-          callout: 'Actionable takeaway tip for the client.'
-        }
-      ],
-      relatedPostSlugs: ['seo-myths-and-fixes']
-    });
-    setEditorPreviewMode(false);
-    setActiveTab('editor');
-  };
-
-  // Save Editor Post
-  const handleSaveEditorPost = (asStatus?: 'active' | 'draft') => {
-    if (!editingPost.title.trim()) {
-      alert('Please enter a post title.');
+  const handleCreateLead = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newLeadForm.name.trim() || !newLeadForm.email.trim() || !newLeadForm.whatsapp.trim()) {
+      alert('Name, Email, and WhatsApp are required.');
       return;
     }
-    const finalSlug = editingPost.slug.trim() || slugify(editingPost.title);
-    const targetStatus = asStatus || editingPost.status;
-    const finalPost: AdminBlogPost = {
-      ...editingPost,
-      id: editingPost.id || `post-${Date.now()}`,
-      slug: finalSlug,
-      status: targetStatus,
-      updatedAt: new Date().toISOString().split('T')[0],
-    };
-
-    const exists = posts.some((p) => p.id === finalPost.id);
-    let updated: AdminBlogPost[];
-    if (exists) {
-      updated = posts.map((p) => (p.id === finalPost.id ? finalPost : p));
-    } else {
-      updated = [finalPost, ...posts];
-    }
-
-    handleUpdatePosts(updated);
-    setActiveTab('blog');
-  };
-
-  // Section Management in Editor
-  const handleAddSection = () => {
-    const num = editingPost.content.length + 1;
-    const newSection = {
-      sectionId: `section-${num}`,
-      sectionTitle: `${num}. New Section Heading`,
-      paragraphs: ['Write clear, practical guidance for this section.'],
-      callout: ''
-    };
-    const newTocItem = { id: `section-${num}`, title: `${num}. New Section Heading` };
-    setEditingPost({
-      ...editingPost,
-      toc: [...editingPost.toc, newTocItem],
-      content: [...editingPost.content, newSection]
+    addLead({
+      name: newLeadForm.name.trim(),
+      email: newLeadForm.email.trim(),
+      whatsapp: newLeadForm.whatsapp.trim(),
+      websiteUrl: newLeadForm.websiteUrl.trim(),
+      businessTypeAndCity: newLeadForm.businessTypeAndCity.trim() || 'General Business',
+      status: newLeadForm.status,
+      notes: newLeadForm.notes.trim() || 'Manually logged in Admin Hub',
+      source: 'Direct Phone / Admin Log',
     });
-  };
-
-  const handleRemoveSection = (idx: number) => {
-    if (editingPost.content.length <= 1) {
-      alert('A post must have at least one content section.');
-      return;
-    }
-    const newContent = editingPost.content.filter((_, i) => i !== idx);
-    const newToc = editingPost.toc.filter((_, i) => i !== idx);
-    setEditingPost({ ...editingPost, content: newContent, toc: newToc });
-  };
-
-  // AI Idea Generation
-  const handleGenerateIdeas = async () => {
-    setIsGeneratingIdeas(true);
-    try {
-      const ideas = await generateBlogIdeas(ideaPrompt, settings.geminiApiKey);
-      const combined = [...ideas, ...aiIdeas];
-      setAiIdeas(combined);
-      saveAIIdeas(combined);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setIsGeneratingIdeas(false);
-    }
-  };
-
-  // Convert Idea to Article Prompt
-  const handleUseIdeaForArticle = (idea: AIIdea) => {
-    setWriterPrompt(idea.title);
-    setAiSubTab('writer');
-  };
-
-  // AI Article Generation
-  const handleGenerateArticle = async () => {
-    if (!writerPrompt.trim()) {
-      alert('Please enter a topic or title for the AI to write about.');
-      return;
-    }
-    setIsGeneratingArticle(true);
-    try {
-      const article = await generateBlogPost(writerPrompt, writerTone, settings.geminiApiKey, writerKeywords);
-      setGeneratedArticlePreview(article);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setIsGeneratingArticle(false);
-    }
-  };
-
-  // Save Generated Article
-  const handleSaveGeneratedArticle = (status: 'active' | 'draft') => {
-    if (!generatedArticlePreview) return;
-    const postToSave: AdminBlogPost = {
-      ...generatedArticlePreview,
-      status,
-      id: `post-${Date.now()}`
-    };
-    handleUpdatePosts([postToSave, ...posts]);
-    setGeneratedArticlePreview(null);
-    setActiveTab('blog');
-  };
-
-  // Test Gemini Key
-  const handleTestApiKey = async () => {
-    setApiTestStatus({ testing: true, message: 'Verifying with Google Gemini API...' });
-    const res = await testGeminiConnection(settings.geminiApiKey);
-    setApiTestStatus({ testing: false, message: res.message, success: res.success });
-  };
-
-  // Filtered Posts
-  const filteredPosts = useMemo(() => {
-    return posts.filter((p) => {
-      const matchesSearch =
-        p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.topicTag.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.slug.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesStatus = statusFilter === 'all' || p.status === statusFilter;
-      return matchesSearch && matchesStatus;
+    setLeads(getStoredLeads());
+    setShowAddLeadModal(false);
+    setNewLeadForm({
+      name: '',
+      email: '',
+      whatsapp: '',
+      websiteUrl: '',
+      businessTypeAndCity: '',
+      status: 'new',
+      notes: '',
     });
-  }, [posts, searchQuery, statusFilter]);
-
-  // Copy Code to Clipboard
-  const handleCopyCode = () => {
-    const code = generateTypeScriptCode(posts);
-    navigator.clipboard.writeText(code);
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 2500);
+    showToast('New lead added to CRM');
   };
 
-  // Download TypeScript File
-  const handleDownloadFile = () => {
-    const code = generateTypeScriptCode(posts);
-    const blob = new Blob([code], { type: 'text/typescript;charset=utf-8;' });
+  const handleExportLeadsCSV = () => {
+    const csv = exportLeadsCSV(leads);
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'blogPosts.ts';
+    link.download = `whistlenaut-leads-${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
-    URL.revokeObjectURL(url);
+    showToast('Leads CSV downloaded');
   };
 
-  // -------------------------------------------------------------
-  // RENDER: Lock Screen if not authenticated
-  // -------------------------------------------------------------
+  // --- BLOG HANDLERS ---
+  const handleTogglePostStatus = (id: string) => {
+    const updated = posts.map((p) => {
+      if (p.id === id) {
+        const nextStatus = p.status === 'active' ? 'draft' : 'active';
+        return { ...p, status: nextStatus as 'active' | 'draft', updatedAt: new Date().toISOString() };
+      }
+      return p;
+    });
+    saveAdminPosts(updated);
+    setPosts(updated);
+    showToast('Post status updated');
+  };
+
+  const handleDeletePost = (id: string) => {
+    if (confirm('Are you sure you want to delete this article?')) {
+      const updated = posts.filter((p) => p.id !== id);
+      saveAdminPosts(updated);
+      setPosts(updated);
+      showToast('Article deleted');
+    }
+  };
+
+  const handleDuplicatePost = (post: AdminBlogPost) => {
+    const dup: AdminBlogPost = {
+      ...post,
+      id: `copy_${Date.now()}`,
+      slug: `${post.slug}-copy`,
+      title: `${post.title} (Copy)`,
+      status: 'draft',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    const updated = [dup, ...posts];
+    saveAdminPosts(updated);
+    setPosts(updated);
+    showToast('Article duplicated as draft');
+  };
+
+  const handleOpenEditor = (post?: AdminBlogPost) => {
+    if (post) {
+      setEditingPost(post);
+      setEditorFormData({
+        title: post.title,
+        slug: post.slug,
+        metaDescription: post.metaDescription,
+        topicTag: post.topicTag,
+        readTime: post.readTime,
+        excerpt: post.excerpt,
+        intro: post.intro,
+        section1Title: post.content[0]?.sectionTitle || '',
+        section1Body: post.content[0]?.paragraphs?.join('\n\n') || '',
+        section2Title: post.content[1]?.sectionTitle || '',
+        section2Body: post.content[1]?.paragraphs?.join('\n\n') || '',
+        section3Title: post.content[2]?.sectionTitle || '',
+        section3Body: post.content[2]?.paragraphs?.join('\n\n') || '',
+        callout: post.content[0]?.callout || '',
+        status: post.status,
+      });
+    } else {
+      setEditingPost(null);
+      setEditorFormData({
+        title: '',
+        slug: '',
+        metaDescription: '',
+        topicTag: 'SEO',
+        readTime: '4 min read',
+        excerpt: '',
+        intro: '',
+        section1Title: 'Understanding the Core Problem',
+        section1Body: '',
+        section2Title: 'Step-by-Step Implementation',
+        section2Body: '',
+        section3Title: 'Measuring What Actually Works',
+        section3Body: '',
+        callout: '',
+        status: 'active',
+      });
+    }
+    setActiveTab('blog');
+    setBlogSubTab('editor');
+  };
+
+  const handleSaveEditor = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editorFormData.title.trim() || !editorFormData.slug.trim()) {
+      alert('Title and Slug are required.');
+      return;
+    }
+
+    const content = [
+      {
+        sectionId: 'section-1',
+        sectionTitle: editorFormData.section1Title,
+        paragraphs: editorFormData.section1Body.split('\n\n').filter((p) => p.trim()),
+        callout: editorFormData.callout || undefined,
+      },
+      {
+        sectionId: 'section-2',
+        sectionTitle: editorFormData.section2Title,
+        paragraphs: editorFormData.section2Body.split('\n\n').filter((p) => p.trim()),
+      },
+      {
+        sectionId: 'section-3',
+        sectionTitle: editorFormData.section3Title,
+        paragraphs: editorFormData.section3Body.split('\n\n').filter((p) => p.trim()),
+      },
+    ].filter((s) => s.paragraphs.length > 0 || s.sectionTitle);
+
+    const toc = content
+      .filter((s) => s.sectionTitle)
+      .map((s) => ({
+        id: s.sectionId,
+        title: s.sectionTitle,
+      }));
+
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    });
+
+    if (editingPost) {
+      const updated = posts.map((p) => {
+        if (p.id === editingPost.id) {
+          return {
+            ...p,
+            title: editorFormData.title.trim(),
+            slug: editorFormData.slug.trim(),
+            metaDescription: editorFormData.metaDescription.trim(),
+            topicTag: editorFormData.topicTag,
+            readTime: editorFormData.readTime,
+            excerpt: editorFormData.excerpt.trim(),
+            intro: editorFormData.intro.trim(),
+            status: editorFormData.status,
+            updatedAt: now.toISOString(),
+            content,
+            toc,
+          };
+        }
+        return p;
+      });
+      saveAdminPosts(updated);
+      setPosts(updated);
+      showToast('Article updated successfully');
+    } else {
+      const newPost: AdminBlogPost = {
+        id: `post_${Date.now()}`,
+        slug: editorFormData.slug.trim(),
+        title: editorFormData.title.trim(),
+        metaDescription: editorFormData.metaDescription.trim(),
+        publishDate: now.toISOString().slice(0, 10),
+        formattedDate,
+        readTime: editorFormData.readTime,
+        topicTag: editorFormData.topicTag,
+        excerpt: editorFormData.excerpt.trim(),
+        intro: editorFormData.intro.trim(),
+        toc,
+        content,
+        relatedPostSlugs: ['local-seo-checklist', 'seo-myths-and-fixes'],
+        status: editorFormData.status,
+        createdAt: now.toISOString(),
+        updatedAt: now.toISOString(),
+      };
+      const updated = [newPost, ...posts];
+      saveAdminPosts(updated);
+      setPosts(updated);
+      showToast('New article published to blog');
+    }
+
+    setBlogSubTab('posts');
+  };
+
+  // --- AI STUDIO HANDLERS ---
+  const handleBrainstormIdeas = async () => {
+    if (!aiTopicInput.trim()) return;
+    setAiIsBrainstorming(true);
+    try {
+      const results = await generateBlogIdeas(aiTopicInput, siteSettings.geminiApiKey);
+      setIdeas(results);
+      saveAIIdeas(results);
+      showToast('Generated 3 fresh content strategies');
+    } catch {
+      showToast('Idea generation error');
+    } finally {
+      setAiIsBrainstorming(false);
+    }
+  };
+
+  const handleGenerateFullArticle = async (topicTitle: string, targetAudience?: string) => {
+    setAiIsWriting(true);
+    try {
+      const article = await generateFullArticle(
+        topicTitle,
+        targetAudience || aiAudienceInput,
+        siteSettings.geminiApiKey
+      );
+      setGeneratedArticle(article);
+      showToast('AI article generated successfully');
+    } catch {
+      showToast('Article generation error');
+    } finally {
+      setAiIsWriting(false);
+    }
+  };
+
+  const handleSaveAiArticleToBlog = () => {
+    if (!generatedArticle) return;
+    const updated = [generatedArticle, ...posts];
+    saveAdminPosts(updated);
+    setPosts(updated);
+    setGeneratedArticle(null);
+    setBlogSubTab('posts');
+    showToast('AI article saved and activated on Blog!');
+  };
+
+  // --- SERVICES HANDLERS ---
+  const handleToggleService = (id: string) => {
+    const updated = services.map((s) => (s.id === id ? { ...s, active: !s.active } : s));
+    saveStoredServices(updated);
+    setServices(updated);
+    showToast('Service status toggled');
+  };
+
+  const handleSaveService = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingService) return;
+    const updated = services.map((s) => (s.id === editingService.id ? editingService : s));
+    saveStoredServices(updated);
+    setServices(updated);
+    setEditingService(null);
+    showToast('Service details updated');
+  };
+
+  // --- PAGES & SEO HANDLERS ---
+  const handleSavePageMetadata = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingPage) return;
+    const updated = pages.map((p) => (p.path === editingPage.path ? editingPage : p));
+    saveStoredPages(updated);
+    setPages(updated);
+    setEditingPage(null);
+    showToast('Page SEO metadata saved');
+  };
+
+  // --- TECHNICAL DIAGNOSTICS HANDLER ---
+  const handleRunCrawlerCheck = () => {
+    setCrawlerRunning(true);
+    setTimeout(() => {
+      let passed = 0;
+      const issues: string[] = [];
+
+      pages.forEach((p) => {
+        const titleLen = p.title.length;
+        const descLen = p.description.length;
+        const titleValid = titleLen >= 55 && titleLen <= 59;
+        const descValid = descLen >= 150 && descLen <= 159;
+
+        if (titleValid && descValid) {
+          passed++;
+        } else {
+          if (!titleValid) issues.push(`${p.path}: Title length is ${titleLen} (expected 55-59 chars)`);
+          if (!descValid) issues.push(`${p.path}: Description length is ${descLen} (expected 150-159 chars)`);
+        }
+      });
+
+      setCrawlerResults({
+        checked: pages.length,
+        passed,
+        issues,
+      });
+      setCrawlerRunning(false);
+      showToast('Technical crawl diagnostics completed');
+    }, 900);
+  };
+
+  // --- SETTINGS HANDLERS ---
+  const handleTestApiKey = async () => {
+    if (!apiKeyInput.trim()) {
+      alert('Please enter a Gemini API Key to test.');
+      return;
+    }
+    setApiKeyTesting(true);
+    setApiKeyStatus(null);
+    const ok = await testGeminiApiKey(apiKeyInput.trim());
+    setApiKeyTesting(false);
+    if (ok) {
+      setApiKeyStatus('valid');
+      const updated = { ...siteSettings, geminiApiKey: apiKeyInput.trim() };
+      saveStoredWebsiteSettings(updated);
+      setSiteSettings(updated);
+      showToast('Gemini API key verified & saved!');
+    } else {
+      setApiKeyStatus('invalid');
+      showToast('Key test failed. Check key format.');
+    }
+  };
+
+  const handleSavePasscode = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newPasscode.length < 6) {
+      alert('Passcode must be at least 6 characters.');
+      return;
+    }
+    const updated = { ...siteSettings, adminPasscode: newPasscode.trim() };
+    saveStoredWebsiteSettings(updated);
+    setSiteSettings(updated);
+    setNewPasscode('');
+    showToast('Admin passcode updated successfully');
+  };
+
+  const handleSaveGeneralSettings = (e: React.FormEvent) => {
+    e.preventDefault();
+    saveStoredWebsiteSettings(siteSettings);
+    showToast('Website brand settings updated');
+  };
+
+  const handleDownloadFullBackup = () => {
+    const json = exportFullBackupJSON();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `whistlenaut-full-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    showToast('Full backup downloaded');
+  };
+
+  const handleRestoreBackup = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (evt) => {
+      const text = evt.target?.result as string;
+      if (restoreFullBackupJSON(text)) {
+        refreshAllData();
+        showToast('Backup restored successfully');
+      } else {
+        alert('Invalid backup file.');
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  if (!isClient) return null;
+
+  // --- PASSCODE LOGIN SCREEN ---
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#F8F2E7] flex items-center justify-center p-5">
-        <div className="w-full max-w-md bg-[#17305B] text-[#F8F2E7] rounded-[28px] p-8 sm:p-10 shadow-2xl border border-[#3B5C93]/50">
-          <div className="flex items-center justify-center w-14 h-14 rounded-full bg-[#8CC3A3] text-[#17305B] mx-auto mb-5 font-bold">
+      <div className="min-h-screen bg-[#F8F2E7] flex items-center justify-center px-4 py-12">
+        <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[28px] p-8 sm:p-12 max-w-[460px] w-full shadow-card text-center">
+          <div className="w-16 h-16 rounded-full bg-[#17305B] text-[#8CC3A3] flex items-center justify-center mx-auto mb-6 shadow-btn">
             <Lock className="w-7 h-7" />
           </div>
-
-          <div className="text-center mb-6">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#8CC3A3] mb-1">
-              Whistlenaut Control Room
-            </p>
-            <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-white">
-              Admin & Blog Studio
-            </h1>
-            <p className="text-[#C3CFE0] text-sm mt-2">
-              Enter your admin passcode to manage blog articles and generate AI content.
-            </p>
-          </div>
+          <span className="inline-block text-xs font-bold tracking-[0.14em] uppercase text-[#2F6B50] bg-[#E3F1E7] px-3.5 py-1 rounded-full mb-3">
+            Whistlenaut Administration
+          </span>
+          <h1 className="font-serif text-3xl font-bold text-[#17305B] mb-2">
+            Master Admin Hub
+          </h1>
+          <p className="text-sm text-[#4A5E7A] mb-8 leading-relaxed">
+            Enter your admin passcode to access site management, CRM leads, blog studio, and SEO controls.
+          </p>
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label htmlFor="passcode" className="block text-xs font-semibold text-[#8CC3A3] uppercase tracking-wider mb-2">
-                Passcode
-              </label>
               <input
-                id="passcode"
                 type="password"
                 value={passcodeAttempt}
                 onChange={(e) => setPasscodeAttempt(e.target.value)}
-                placeholder="Enter passcode (default: whistle2026)"
-                className="w-full bg-[#22427A] border border-[#3B5C93] rounded-xl px-4 py-3 text-white placeholder-[#7C97C0] text-sm focus:outline-none focus:border-[#8CC3A3] transition-colors"
+                placeholder="Enter passcode"
+                className="w-full px-5 py-3.5 rounded-full border border-[#D5C9B3] bg-white text-[#17305B] text-center text-lg tracking-wider focus:outline-none focus:border-[#17305B] transition-all"
                 autoFocus
               />
+              {authError && <p className="text-xs text-red-600 mt-2 font-medium">{authError}</p>}
             </div>
 
-            {authError && (
-              <div className="p-3 rounded-lg bg-red-950/80 border border-red-500/50 text-red-200 text-xs flex items-center gap-2">
-                <ShieldAlert className="w-4 h-4 flex-shrink-0" />
-                <span>{authError}</span>
-              </div>
-            )}
-
-            <div className="flex items-center justify-between text-xs text-[#C3CFE0]">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded border-[#3B5C93] bg-[#22427A] text-[#8CC3A3] focus:ring-0"
-                />
-                <span>Remember me on this browser</span>
-              </label>
-              <span className="text-[#8CC3A3] opacity-75">v1.0</span>
+            <div className="flex items-center justify-center gap-2 text-xs text-[#4A5E7A]">
+              <input
+                type="checkbox"
+                id="remember"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+                className="rounded text-[#17305B] focus:ring-0"
+              />
+              <label htmlFor="remember">Remember login on this browser</label>
             </div>
 
             <button
               type="submit"
-              className="w-full mt-2 py-3.5 px-6 rounded-full font-semibold text-[#17305B] bg-[#8CC3A3] hover:bg-[#A3D6B8] hover:translate-y-[-1px] transition-all shadow-btn text-sm flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full min-h-[50px] bg-[#17305B] text-[#F8F2E7] rounded-full font-semibold text-base shadow-btn hover:translate-y-[-1px] transition-transform"
             >
-              <Unlock className="w-4 h-4" />
-              <span>Unlock Admin Panel</span>
+              Unlock Admin Hub
             </button>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-[#2A4D8A] text-center">
-            <Link href="/" className="text-xs text-[#C3CFE0] hover:text-[#8CC3A3] transition-colors">
-              ← Return to Whistlenaut Homepage
-            </Link>
+          <div className="mt-8 pt-6 border-t border-[#E6DCC6] text-xs text-[#4A5E7A]">
+            Default passcode for initial setup:{' '}
+            <code className="bg-[#EAE1D0] px-2 py-0.5 rounded text-[#17305B] font-mono font-semibold">
+              whistle2026
+            </code>
           </div>
         </div>
       </div>
     );
   }
 
-  // -------------------------------------------------------------
-  // RENDER: Authenticated Admin Dashboard
-  // -------------------------------------------------------------
+  // Filtered Leads
+  const filteredLeads = leads.filter((lead) => {
+    const matchesSearch =
+      lead.name.toLowerCase().includes(leadSearch.toLowerCase()) ||
+      lead.email.toLowerCase().includes(leadSearch.toLowerCase()) ||
+      lead.businessTypeAndCity.toLowerCase().includes(leadSearch.toLowerCase()) ||
+      lead.whatsapp.includes(leadSearch);
+    const matchesStatus = leadStatusFilter === 'all' || lead.status === leadStatusFilter;
+    return matchesSearch && matchesStatus;
+  });
+
+  // Filtered Posts
+  const filteredPosts = posts.filter((post) => {
+    const matchesSearch =
+      post.title.toLowerCase().includes(blogSearch.toLowerCase()) ||
+      post.excerpt.toLowerCase().includes(blogSearch.toLowerCase());
+    const matchesTag = blogTagFilter === 'all' || post.topicTag === blogTagFilter;
+    return matchesSearch && matchesTag;
+  });
+
+  // Filtered Pages
+  const filteredPages = pages.filter((page) => {
+    const matchesSearch =
+      page.path.toLowerCase().includes(pageSearch.toLowerCase()) ||
+      page.title.toLowerCase().includes(pageSearch.toLowerCase());
+    const matchesSection = pageSectionFilter === 'all' || page.section === pageSectionFilter;
+    return matchesSearch && matchesSection;
+  });
+
+  const newLeadsCount = leads.filter((l) => l.status === 'new').length;
+  const activePostsCount = posts.filter((p) => p.status === 'active').length;
+
   return (
     <div className="min-h-screen bg-[#F8F2E7] text-[#17305B] flex flex-col font-sans">
-      {/* Top Admin Navigation Header */}
-      <header className="sticky top-0 z-40 bg-[#17305B] text-[#F8F2E7] border-b-2 border-[#8CC3A3] shadow-md px-4 sm:px-6 py-3">
-        <div className="max-w-[1280px] mx-auto flex flex-wrap items-center justify-between gap-3">
-          {/* Logo & Brand */}
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-[#8CC3A3] text-[#17305B] flex items-center justify-center font-bold text-sm">
+      {/* Toast Notification */}
+      {toastMsg && (
+        <div className="fixed bottom-6 right-6 z-50 bg-[#17305B] text-[#F8F2E7] px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-[#8CC3A3]/30 animate-fade-in">
+          <CheckCircle2 className="w-5 h-5 text-[#8CC3A3]" />
+          <span className="text-sm font-medium">{toastMsg}</span>
+        </div>
+      )}
+
+      {/* TOP HEADER BAR */}
+      <header className="sticky top-0 z-40 bg-[#17305B] text-[#F8F2E7] border-b border-[#2A436E] px-4 sm:px-6 py-3.5 flex items-center justify-between shadow-md">
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-1.5 rounded-lg text-[#C3CFE0] hover:text-white hover:bg-white/10"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+
+          <Link href="/admin/" className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-[#8CC3A3] text-[#17305B] font-serif font-black text-xl flex items-center justify-center shadow-sm">
               W
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="font-serif font-bold text-white text-base">Whistlenaut</span>
-                <span className="text-[0.65rem] font-bold bg-[#8CC3A3] text-[#17305B] px-2 py-0.5 rounded-full uppercase tracking-wider">
-                  Admin
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Navigation Tabs */}
-          <nav className="flex items-center gap-1 sm:gap-2 overflow-x-auto py-1">
-            <button
-              onClick={() => setActiveTab('dashboard')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
-                activeTab === 'dashboard' ? 'bg-[#8CC3A3] text-[#17305B]' : 'text-[#C3CFE0] hover:bg-[#22427A]'
-              }`}
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Dashboard</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('blog')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
-                activeTab === 'blog' ? 'bg-[#8CC3A3] text-[#17305B]' : 'text-[#C3CFE0] hover:bg-[#22427A]'
-              }`}
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Blog Panel</span>
-              <span className="ml-1 text-[0.65rem] bg-[#17305B] text-white px-1.5 py-0.2 rounded-full border border-[#3B5C93]">
-                {posts.filter((p) => p.status === 'active').length}
+              <span className="font-serif font-bold text-lg tracking-tight block leading-none">
+                Whistlenaut
               </span>
-            </button>
+              <span className="text-[10px] text-[#8CC3A3] font-bold tracking-[0.14em] uppercase block mt-0.5">
+                Admin Control Center
+              </span>
+            </div>
+          </Link>
+        </div>
 
-            <button
-              onClick={() => setActiveTab('ai')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
-                activeTab === 'ai' ? 'bg-[#8CC3A3] text-[#17305B]' : 'text-[#C3CFE0] hover:bg-[#22427A]'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>AI Studio</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('editor')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
-                activeTab === 'editor' ? 'bg-[#8CC3A3] text-[#17305B]' : 'text-[#C3CFE0] hover:bg-[#22427A]'
-              }`}
-            >
-              <Edit3 className="w-3.5 h-3.5" />
-              <span>Editor</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('export')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
-                activeTab === 'export' ? 'bg-[#8CC3A3] text-[#17305B]' : 'text-[#C3CFE0] hover:bg-[#22427A]'
-              }`}
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Export Code</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('settings')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
-                activeTab === 'settings' ? 'bg-[#8CC3A3] text-[#17305B]' : 'text-[#C3CFE0] hover:bg-[#22427A]'
-              }`}
-            >
-              <Settings className="w-3.5 h-3.5" />
-              <span>Settings</span>
-            </button>
-          </nav>
-
-          {/* Quick Actions / Logout */}
-          <div className="flex items-center gap-3">
-            <Link
-              href="/blog/"
-              target="_blank"
-              className="text-xs text-[#8CC3A3] hover:underline flex items-center gap-1"
-            >
-              <span>View Blog</span>
-              <ExternalLink className="w-3 h-3" />
-            </Link>
-
-            <button
-              onClick={handleLogout}
-              className="text-xs text-[#C3CFE0] hover:text-white px-2.5 py-1 rounded bg-[#22427A] hover:bg-[#2A4D8A] transition-colors cursor-pointer"
-            >
-              Sign Out
-            </button>
+        <div className="flex items-center gap-2 sm:gap-4">
+          <div className="hidden lg:flex items-center gap-2 text-xs text-[#C3CFE0] bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>Site Live: whistlenaut.online</span>
           </div>
+
+          <a
+            href="https://whistlenaut.online"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#8CC3A3] bg-white/10 hover:bg-white/15 px-3.5 py-1.5 rounded-full transition-colors"
+          >
+            <span>Live Website</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+
+          <button
+            onClick={handleLogout}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C3CFE0] hover:text-white px-3 py-1.5 rounded-full hover:bg-white/10 transition-colors"
+            title="Log out"
+          >
+            <LogOut className="w-4 h-4" />
+            <span className="hidden sm:inline">Logout</span>
+          </button>
         </div>
       </header>
 
-      {/* Main Admin Content Container */}
-      <main className="flex-1 max-w-[1280px] w-full mx-auto p-4 sm:p-6 lg:p-8">
-        {/* ========================================================= */}
-        {/* TAB 1: DASHBOARD                                         */}
-        {/* ========================================================= */}
-        {activeTab === 'dashboard' && (
-          <div className="space-y-8 animate-fadeIn">
-            {/* Welcome Banner */}
-            <div className="bg-[#17305B] text-[#F8F2E7] rounded-[24px] p-6 sm:p-8 shadow-card border border-[#3B5C93]/40 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      {/* MAIN CONTAINER WITH SIDEBAR */}
+      <div className="flex-1 flex overflow-hidden">
+        {/* SIDEBAR NAVIGATION */}
+        <aside
+          className={`fixed md:static inset-y-0 left-0 z-30 w-64 bg-[#17305B] text-[#F8F2E7] p-4 flex flex-col justify-between border-r border-[#2A436E] transition-transform duration-200 ease-in-out md:translate-x-0 ${
+            mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+        >
+          <div className="space-y-1.5 pt-2">
+            <div className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#8CC3A3] px-3 py-1 mb-1">
+              Website Management
+            </div>
+
+            <button
+              onClick={() => {
+                setActiveTab('dashboard');
+                setMobileMenuOpen(false);
+              }}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                activeTab === 'dashboard'
+                  ? 'bg-[#8CC3A3] text-[#17305B] shadow-sm'
+                  : 'text-[#C3CFE0] hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <LayoutDashboard className="w-4 h-4" />
+                <span>Dashboard</span>
+              </div>
+            </button>
+
+            <button
+              onClick={() => {
+                setActiveTab('leads');
+                setMobileMenuOpen(false);
+              }}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                activeTab === 'leads'
+                  ? 'bg-[#8CC3A3] text-[#17305B] shadow-sm'
+                  : 'text-[#C3CFE0] hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <Users className="w-4 h-4" />
+                <span>Inquiries & Leads</span>
+              </div>
+              {newLeadsCount > 0 && (
+                <span className="text-xs bg-emerald-500 text-white font-bold px-2 py-0.5 rounded-full">
+                  {newLeadsCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              onClick={() => {
+                setActiveTab('services');
+                setMobileMenuOpen(false);
+              }}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                activeTab === 'services'
+                  ? 'bg-[#8CC3A3] text-[#17305B] shadow-sm'
+                  : 'text-[#C3CFE0] hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <Briefcase className="w-4 h-4" />
+                <span>Services</span>
+              </div>
+              <span className="text-xs text-[#8CC3A3] font-mono">5</span>
+            </button>
+
+            <button
+              onClick={() => {
+                setActiveTab('pages');
+                setMobileMenuOpen(false);
+              }}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                activeTab === 'pages'
+                  ? 'bg-[#8CC3A3] text-[#17305B] shadow-sm'
+                  : 'text-[#C3CFE0] hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <FileText className="w-4 h-4" />
+                <span>Site Pages & SEO</span>
+              </div>
+              <span className="text-xs text-[#8CC3A3] font-mono">17</span>
+            </button>
+
+            <div className="pt-3 pb-1">
+              <div className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#8CC3A3] px-3 py-1 mb-1">
+                Content Engine
+              </div>
+            </div>
+
+            {/* BLOG PANEL BUTTON WITH SUB-INDICATOR */}
+            <button
+              onClick={() => {
+                setActiveTab('blog');
+                setBlogSubTab('posts');
+                setMobileMenuOpen(false);
+              }}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                activeTab === 'blog'
+                  ? 'bg-[#8CC3A3] text-[#17305B] shadow-sm'
+                  : 'text-[#C3CFE0] hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <BookOpen className="w-4 h-4" />
+                <span>Blog & AI Studio</span>
+              </div>
+              <span className="text-xs bg-[#17305B] text-[#8CC3A3] font-bold px-2 py-0.5 rounded-full border border-[#8CC3A3]/40">
+                {activePostsCount} Active
+              </span>
+            </button>
+
+            <div className="pt-3 pb-1">
+              <div className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#8CC3A3] px-3 py-1 mb-1">
+                Technical & System
+              </div>
+            </div>
+
+            <button
+              onClick={() => {
+                setActiveTab('technical');
+                setMobileMenuOpen(false);
+              }}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                activeTab === 'technical'
+                  ? 'bg-[#8CC3A3] text-[#17305B] shadow-sm'
+                  : 'text-[#C3CFE0] hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <ShieldCheck className="w-4 h-4" />
+                <span>Technical Audits</span>
+              </div>
+            </button>
+
+            <button
+              onClick={() => {
+                setActiveTab('settings');
+                setMobileMenuOpen(false);
+              }}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                activeTab === 'settings'
+                  ? 'bg-[#8CC3A3] text-[#17305B] shadow-sm'
+                  : 'text-[#C3CFE0] hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <Settings className="w-4 h-4" />
+                <span>Website Settings</span>
+              </div>
+            </button>
+          </div>
+
+          <div className="pt-4 border-t border-[#2A436E] text-xs text-[#C3CFE0] space-y-2">
+            <div className="flex items-center justify-between">
+              <span>Branch:</span>
+              <span className="font-mono text-emerald-400">main</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>Framework:</span>
+              <span className="font-mono">Next.js 16 (SSG)</span>
+            </div>
+            <div className="text-[11px] text-[#8CC3A3]/80 pt-1">
+              Whistlenaut © 2026
+            </div>
+          </div>
+        </aside>
+
+        {/* MAIN CONTENT AREA */}
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+          {/* TAB 1: EXECUTIVE DASHBOARD */}
+          {activeTab === 'dashboard' && (
+            <div className="max-w-[1200px] mx-auto space-y-8 animate-fade-in">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#8CC3A3] mb-1.5">
-                  Overview & Controls
-                </p>
-                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white">
-                  Welcome to Whistlenaut Studio
+                <span className="text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] bg-[#E3F1E7] px-3.5 py-1 rounded-full">
+                  Executive Overview
+                </span>
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#17305B] mt-2 mb-2">
+                  Website Health & Operations
                 </h2>
-                <p className="text-[#C3CFE0] text-sm sm:text-base max-w-[38em] mt-1.5 leading-relaxed">
-                  Manage your marketing blog, brainstorm fresh topic ideas with AI, generate structured guides, and publish calmly.
+                <p className="text-sm text-[#4A5E7A] max-w-2xl">
+                  Comprehensive real-time telemetry for Whistlenaut: leads capture, services catalog, blog articles, and technical compliance.
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-3">
-                <button
-                  onClick={() => {
-                    setAiSubTab('ideas');
-                    setActiveTab('ai');
-                  }}
-                  className="px-5 py-2.5 rounded-full font-semibold text-xs bg-[#8CC3A3] text-[#17305B] hover:bg-[#A3D6B8] transition-all flex items-center gap-2 shadow-btn cursor-pointer"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#17305B]" />
-                  <span>AI Idea Generator</span>
-                </button>
-                <button
-                  onClick={handleCreateNewPost}
-                  className="px-5 py-2.5 rounded-full font-semibold text-xs bg-white text-[#17305B] hover:bg-[#E3F1E7] transition-all flex items-center gap-2 shadow-btn cursor-pointer"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>New Manual Post</span>
-                </button>
+              {/* 4 CORE KPI METRICS */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs font-semibold text-[#4A5E7A] uppercase tracking-wider">
+                      Inquiries & Leads
+                    </span>
+                    <div className="w-10 h-10 rounded-2xl bg-[#E3F1E7] text-[#2F6B50] flex items-center justify-center">
+                      <Users className="w-5 h-5" />
+                    </div>
+                  </div>
+                  <div className="font-serif text-3xl font-bold text-[#17305B] mb-1">
+                    {leads.length}
+                  </div>
+                  <div className="text-xs text-[#2F6B50] font-semibold flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    {newLeadsCount} new consultation requests
+                  </div>
+                </div>
+
+                <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs font-semibold text-[#4A5E7A] uppercase tracking-wider">
+                      Published Pages
+                    </span>
+                    <div className="w-10 h-10 rounded-2xl bg-[#E6EEF8] text-[#17305B] flex items-center justify-center">
+                      <FileText className="w-5 h-5" />
+                    </div>
+                  </div>
+                  <div className="font-serif text-3xl font-bold text-[#17305B] mb-1">
+                    {pages.length}
+                  </div>
+                  <div className="text-xs text-[#2F6B50] font-semibold flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    100% SEO Title/Meta compliant
+                  </div>
+                </div>
+
+                <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs font-semibold text-[#4A5E7A] uppercase tracking-wider">
+                      Core Services
+                    </span>
+                    <div className="w-10 h-10 rounded-2xl bg-[#F6EFE0] text-[#8A6D3B] flex items-center justify-center">
+                      <Briefcase className="w-5 h-5" />
+                    </div>
+                  </div>
+                  <div className="font-serif text-3xl font-bold text-[#17305B] mb-1">
+                    {services.filter((s) => s.active).length} / {services.length}
+                  </div>
+                  <div className="text-xs text-[#4A5E7A]">
+                    SEO, Ads, Social, Email, Content
+                  </div>
+                </div>
+
+                <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs font-semibold text-[#4A5E7A] uppercase tracking-wider">
+                      Blog Articles
+                    </span>
+                    <div className="w-10 h-10 rounded-2xl bg-[#E3F1E7] text-[#2F6B50] flex items-center justify-center">
+                      <BookOpen className="w-5 h-5" />
+                    </div>
+                  </div>
+                  <div className="font-serif text-3xl font-bold text-[#17305B] mb-1">
+                    {activePostsCount}
+                  </div>
+                  <div className="text-xs text-[#2F6B50] font-semibold flex items-center gap-1">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    AI Studio Connected & Ready
+                  </div>
+                </div>
+              </div>
+
+              {/* QUICK ACTIONS BANNER */}
+              <div className="bg-[#17305B] text-[#F8F2E7] rounded-[28px] p-6 sm:p-8 shadow-card">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div>
+                    <span className="text-xs font-bold tracking-[0.14em] uppercase text-[#8CC3A3] block mb-1">
+                      Quick Operations
+                    </span>
+                    <h3 className="font-serif text-2xl font-bold text-white mb-2">
+                      Ready to create content or follow up with leads?
+                    </h3>
+                    <p className="text-xs text-[#C3CFE0] max-w-xl leading-relaxed">
+                      Launch the AI Content Studio to brainstorm ideas or draft a full 1,000-word marketing article in seconds, or view your latest consultation submissions.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      onClick={() => {
+                        setActiveTab('blog');
+                        setBlogSubTab('ai');
+                      }}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#8CC3A3] text-[#17305B] font-bold text-sm shadow-btn hover:translate-y-[-1px] transition-transform"
+                    >
+                      <Sparkles className="w-4 h-4" />
+                      <span>Launch AI Studio</span>
+                    </button>
+                    <button
+                      onClick={() => setActiveTab('leads')}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 text-white font-semibold text-sm hover:bg-white/20 transition-colors border border-white/20"
+                    >
+                      <Users className="w-4 h-4" />
+                      <span>Review Leads ({leads.length})</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* TWO COLUMN GRID: RECENT LEADS & TECHNICAL STATUS */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* RECENT LEADS (2 COLS) */}
+                <div className="lg:col-span-2 bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 sm:p-7 shadow-card">
+                  <div className="flex items-center justify-between mb-5">
+                    <div>
+                      <h3 className="font-serif text-xl font-bold text-[#17305B]">
+                        Recent Consultation Inquiries
+                      </h3>
+                      <p className="text-xs text-[#4A5E7A]">
+                        Prospective clients requesting free audits and guidance
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setActiveTab('leads')}
+                      className="text-xs font-bold text-[#2F6B50] hover:underline flex items-center gap-1"
+                    >
+                      <span>View all</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  <div className="divide-y divide-[#E6DCC6]/60">
+                    {leads.slice(0, 3).map((lead) => (
+                      <div key={lead.id} className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="font-serif font-bold text-base text-[#17305B]">
+                              {lead.name}
+                            </span>
+                            <span
+                              className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                                lead.status === 'new'
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : lead.status === 'contacted'
+                                  ? 'bg-blue-100 text-blue-800'
+                                  : 'bg-amber-100 text-amber-800'
+                              }`}
+                            >
+                              {lead.status}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[#4A5E7A]">
+                            {lead.businessTypeAndCity} • {lead.email}
+                          </p>
+                          <p className="text-xs text-[#7B8EA7] mt-1 italic">
+                            &quot;{lead.notes}&quot;
+                          </p>
+                        </div>
+
+                        <div className="flex items-center gap-2 self-start sm:self-center">
+                          <a
+                            href={`https://wa.me/${lead.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
+                              `Hi ${lead.name}, thank you for reaching out to Whistlenaut. We reviewed your inquiry regarding ${lead.businessTypeAndCity} and would love to share our recommendations.`
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors"
+                            title="Chat on WhatsApp"
+                          >
+                            <MessageSquare className="w-4 h-4" />
+                          </a>
+                          <a
+                            href={`mailto:${lead.email}?subject=${encodeURIComponent(
+                              'Whistlenaut Marketing Consultation & Audit'
+                            )}`}
+                            className="p-2 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors"
+                            title="Send Email"
+                          >
+                            <Mail className="w-4 h-4" />
+                          </a>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* TECHNICAL HEALTH STATUS (1 COL) */}
+                <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 sm:p-7 shadow-card flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-serif text-xl font-bold text-[#17305B] mb-1">
+                      System Telemetry
+                    </h3>
+                    <p className="text-xs text-[#4A5E7A] mb-5">
+                      Production infrastructure and crawler status
+                    </p>
+
+                    <div className="space-y-3.5">
+                      <div className="flex items-center justify-between text-xs p-3 rounded-xl bg-[#F8F2E7]">
+                        <span className="font-medium text-[#17305B]">robots.txt</span>
+                        <span className="font-bold text-[#2F6B50] flex items-center gap-1">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          Live & Disallowed /admin/
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between text-xs p-3 rounded-xl bg-[#F8F2E7]">
+                        <span className="font-medium text-[#17305B]">sitemap.xml</span>
+                        <span className="font-bold text-[#2F6B50] flex items-center gap-1">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          17 URLs Mapped
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between text-xs p-3 rounded-xl bg-[#F8F2E7]">
+                        <span className="font-medium text-[#17305B]">SSL / HTTPS</span>
+                        <span className="font-bold text-[#2F6B50] flex items-center gap-1">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          Enforced (HSTS)
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between text-xs p-3 rounded-xl bg-[#F8F2E7]">
+                        <span className="font-medium text-[#17305B]">AI Studio Engine</span>
+                        <span className="font-bold text-[#17305B] flex items-center gap-1">
+                          <Sparkles className="w-3.5 h-3.5 text-[#8CC3A3]" />
+                          Gemini 2.5 Flash
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => setActiveTab('technical')}
+                    className="mt-6 w-full py-2.5 rounded-full border border-[#D5C9B3] text-xs font-semibold text-[#17305B] hover:bg-[#17305B] hover:text-[#F8F2E7] transition-colors"
+                  >
+                    Run Detailed Technical Check
+                  </button>
+                </div>
               </div>
             </div>
+          )}
 
-            {/* Metrics Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-              <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[20px] p-5 shadow-card">
-                <span className="text-xs font-semibold text-[#4A5E7A] uppercase tracking-wider block">
-                  Total Articles
-                </span>
-                <span className="font-serif text-3xl font-bold text-navy mt-1 block">
-                  {posts.length}
-                </span>
-                <span className="text-xs text-[#2F6B50] font-medium mt-1 block">
-                  In repository & browser
-                </span>
-              </div>
-
-              <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[20px] p-5 shadow-card">
-                <span className="text-xs font-semibold text-[#4A5E7A] uppercase tracking-wider block">
-                  Active (Published)
-                </span>
-                <span className="font-serif text-3xl font-bold text-[#2F6B50] mt-1 block">
-                  {posts.filter((p) => p.status === 'active').length}
-                </span>
-                <span className="text-xs text-[#4A5E7A] mt-1 block">
-                  Live on website
-                </span>
-              </div>
-
-              <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[20px] p-5 shadow-card">
-                <span className="text-xs font-semibold text-[#4A5E7A] uppercase tracking-wider block">
-                  Drafts
-                </span>
-                <span className="font-serif text-3xl font-bold text-amber-600 mt-1 block">
-                  {posts.filter((p) => p.status === 'draft').length}
-                </span>
-                <span className="text-xs text-[#4A5E7A] mt-1 block">
-                  Ready to review
-                </span>
-              </div>
-
-              <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[20px] p-5 shadow-card">
-                <span className="text-xs font-semibold text-[#4A5E7A] uppercase tracking-wider block">
-                  AI Ideas Saved
-                </span>
-                <span className="font-serif text-3xl font-bold text-navy mt-1 block">
-                  {aiIdeas.length}
-                </span>
-                <span className="text-xs text-[#4A5E7A] mt-1 block">
-                  Ready for drafting
-                </span>
-              </div>
-            </div>
-
-            {/* Quick Post List */}
-            <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 shadow-card">
-              <div className="flex items-center justify-between mb-5">
+          {/* TAB 2: INQUIRIES & LEADS CRM */}
+          {activeTab === 'leads' && (
+            <div className="max-w-[1200px] mx-auto space-y-6 animate-fade-in">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-serif text-xl font-semibold text-navy">
-                    Recent Articles
-                  </h3>
-                  <p className="text-xs text-[#4A5E7A] mt-0.5">
-                    Click the toggle to activate or deactivate any article immediately.
+                  <span className="text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] bg-[#E3F1E7] px-3.5 py-1 rounded-full">
+                    Client Relationship Management
+                  </span>
+                  <h2 className="font-serif text-3xl font-bold text-[#17305B] mt-2 mb-1">
+                    Inquiries & Leads
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#4A5E7A]">
+                    Manage consultation requests from the free audit form and direct contact page.
                   </p>
                 </div>
-                <button
-                  onClick={() => setActiveTab('blog')}
-                  className="text-xs font-semibold text-[#2F6B50] hover:underline flex items-center gap-1 cursor-pointer"
-                >
-                  <span>View All in Blog Panel</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={handleExportLeadsCSV}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#FFFDF8] border border-[#D5C9B3] text-xs font-semibold text-[#17305B] hover:border-[#17305B] transition-colors shadow-sm"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Export CSV</span>
+                  </button>
+                  <button
+                    onClick={() => setShowAddLeadModal(true)}
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#17305B] text-[#F8F2E7] text-xs font-bold shadow-btn hover:translate-y-[-1px] transition-transform"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add Manual Lead</span>
+                  </button>
+                </div>
               </div>
 
-              <div className="space-y-3">
-                {posts.slice(0, 5).map((post) => (
-                  <div
-                    key={post.id}
-                    className="p-4 rounded-[16px] bg-[#F8F2E7]/60 border border-[#E6DCC6] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 hover:bg-[#F8F2E7] transition-colors"
-                  >
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[0.7rem] font-bold px-2.5 py-0.5 rounded-full bg-[#E3F1E7] text-[#2F6B50]">
-                          {post.topicTag}
-                        </span>
-                        {post.isAiGenerated && (
-                          <span className="text-[0.65rem] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 flex items-center gap-1">
-                            <Sparkles className="w-2.5 h-2.5" /> AI
+              {/* SEARCH & STATUS FILTER BAR */}
+              <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-4 sm:p-5 shadow-card flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="relative w-full sm:w-80">
+                  <Search className="w-4 h-4 text-[#7B8EA7] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={leadSearch}
+                    onChange={(e) => setLeadSearch(e.target.value)}
+                    placeholder="Search by name, email, city..."
+                    className="w-full pl-9 pr-4 py-2.5 rounded-full border border-[#D5C9B3] text-xs text-[#17305B] focus:outline-none focus:border-[#17305B]"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+                  {(['all', 'new', 'contacted', 'in_progress', 'converted', 'archived'] as const).map((status) => (
+                    <button
+                      key={status}
+                      onClick={() => setLeadStatusFilter(status)}
+                      className={`text-xs px-3 py-1.5 rounded-full font-semibold capitalize transition-all ${
+                        leadStatusFilter === status
+                          ? 'bg-[#17305B] text-white shadow-sm'
+                          : 'bg-[#F8F2E7] text-[#4A5E7A] hover:bg-[#EAE1D0]'
+                      }`}
+                    >
+                      {status === 'all' ? 'All Leads' : status.replace('_', ' ')}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* LEADS LIST */}
+              <div className="space-y-4">
+                {filteredLeads.length === 0 ? (
+                  <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-12 text-center text-[#7B8EA7]">
+                    <Users className="w-10 h-10 mx-auto mb-3 opacity-40" />
+                    <p className="font-serif text-lg text-[#17305B] font-semibold mb-1">
+                      No matching leads found
+                    </p>
+                    <p className="text-xs">Try adjusting your search query or status filter.</p>
+                  </div>
+                ) : (
+                  filteredLeads.map((lead) => (
+                    <div
+                      key={lead.id}
+                      className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-5 sm:p-6 shadow-card hover:border-[#8CC3A3] transition-all flex flex-col md:flex-row md:items-center justify-between gap-5"
+                    >
+                      <div className="space-y-2 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-serif text-lg font-bold text-[#17305B]">
+                            {lead.name}
+                          </h3>
+                          <span
+                            className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                              lead.status === 'new'
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : lead.status === 'contacted'
+                                ? 'bg-blue-100 text-blue-800'
+                                : lead.status === 'in_progress'
+                                ? 'bg-amber-100 text-amber-800'
+                                : lead.status === 'converted'
+                                ? 'bg-purple-100 text-purple-800'
+                                : 'bg-gray-100 text-gray-800'
+                            }`}
+                          >
+                            {lead.status.replace('_', ' ')}
                           </span>
+                          <span className="text-[11px] text-[#7B8EA7]">
+                            • {new Date(lead.date).toLocaleDateString()}
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-[#4A5E7A]">
+                          <div>
+                            <span className="font-semibold text-[#17305B]">Business & City:</span>{' '}
+                            {lead.businessTypeAndCity}
+                          </div>
+                          <div>
+                            <span className="font-semibold text-[#17305B]">Email:</span> {lead.email}
+                          </div>
+                          <div>
+                            <span className="font-semibold text-[#17305B]">WhatsApp:</span> +{lead.whatsapp}
+                          </div>
+                        </div>
+
+                        {lead.websiteUrl && (
+                          <div className="text-xs text-[#4A5E7A]">
+                            <span className="font-semibold text-[#17305B]">Website:</span>{' '}
+                            <a
+                              href={lead.websiteUrl.startsWith('http') ? lead.websiteUrl : `https://${lead.websiteUrl}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[#2F6B50] hover:underline"
+                            >
+                              {lead.websiteUrl}
+                            </a>
+                          </div>
                         )}
-                        <span className="text-xs text-[#4A5E7A]">{post.formattedDate}</span>
+
+                        {lead.notes && (
+                          <div className="bg-[#F8F2E7] p-3 rounded-xl text-xs text-[#4A5E7A] border border-[#E6DCC6]/60">
+                            <span className="font-semibold text-[#17305B]">Inquiry / Notes:</span> {lead.notes}
+                          </div>
+                        )}
                       </div>
-                      <h4 className="font-serif font-semibold text-navy text-base leading-snug">
-                        {post.title}
-                      </h4>
+
+                      {/* ACTIONS & STATUS SELECTOR */}
+                      <div className="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-[#E6DCC6]">
+                        <div className="flex items-center gap-2">
+                          <label className="text-xs text-[#4A5E7A] font-semibold hidden md:inline">
+                            Status:
+                          </label>
+                          <select
+                            value={lead.status}
+                            onChange={(e) => handleStatusChange(lead.id, e.target.value as LeadItem['status'])}
+                            className="text-xs font-semibold px-3 py-1.5 rounded-full border border-[#D5C9B3] bg-white text-[#17305B] focus:outline-none"
+                          >
+                            <option value="new">New</option>
+                            <option value="contacted">Contacted</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="converted">Converted</option>
+                            <option value="archived">Archived</option>
+                          </select>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <a
+                            href={`https://wa.me/${lead.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
+                              `Hi ${lead.name}, thank you for reaching out to Whistlenaut. We reviewed your inquiry regarding ${lead.businessTypeAndCity} and would love to share our recommendations.`
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold transition-colors"
+                          >
+                            <MessageSquare className="w-3.5 h-3.5" />
+                            <span>WhatsApp</span>
+                          </a>
+
+                          <a
+                            href={`mailto:${lead.email}?subject=${encodeURIComponent(
+                              'Whistlenaut Marketing Consultation & Audit'
+                            )}`}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-blue-50 text-blue-800 hover:bg-blue-100 text-xs font-semibold transition-colors"
+                          >
+                            <Mail className="w-3.5 h-3.5" />
+                            <span>Email</span>
+                          </a>
+
+                          <button
+                            onClick={() => handleDeleteLead(lead.id)}
+                            className="p-1.5 rounded-full text-red-500 hover:bg-red-50 transition-colors"
+                            title="Delete lead"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              {/* MODAL: ADD MANUAL LEAD */}
+              {showAddLeadModal && (
+                <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+                  <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[28px] p-6 sm:p-8 max-w-lg w-full shadow-2xl animate-fade-in">
+                    <div className="flex items-center justify-between mb-5">
+                      <h3 className="font-serif text-2xl font-bold text-[#17305B]">
+                        Log Client Lead
+                      </h3>
+                      <button
+                        onClick={() => setShowAddLeadModal(false)}
+                        className="p-1.5 rounded-full text-[#7B8EA7] hover:bg-black/5"
+                      >
+                        <X className="w-5 h-5" />
+                      </button>
                     </div>
 
-                    <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 pt-2 sm:pt-0 border-[#E6DCC6]">
-                      <button
-                        onClick={() => handleToggleStatus(post.id)}
-                        className={`text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5 cursor-pointer transition-colors ${
-                          post.status === 'active'
-                            ? 'bg-[#8CC3A3] text-[#17305B]'
-                            : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                        }`}
-                        title="Click to toggle status"
-                      >
-                        {post.status === 'active' ? (
-                          <>
-                            <CheckCircle2 className="w-3.5 h-3.5" />
-                            <span>Active</span>
-                          </>
-                        ) : (
-                          <>
-                            <Clock className="w-3.5 h-3.5" />
-                            <span>Draft</span>
-                          </>
-                        )}
-                      </button>
+                    <form onSubmit={handleCreateLead} className="space-y-4 text-xs">
+                      <div>
+                        <label className="font-semibold text-[#17305B] block mb-1">
+                          Client Full Name *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={newLeadForm.name}
+                          onChange={(e) => setNewLeadForm({ ...newLeadForm, name: e.target.value })}
+                          placeholder="e.g. Priya Sundaram"
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none focus:border-[#17305B]"
+                        />
+                      </div>
 
-                      <button
-                        onClick={() => handleEditPost(post)}
-                        className="text-xs font-semibold text-navy hover:text-[#2F6B50] px-2.5 py-1 rounded hover:bg-white transition-colors cursor-pointer"
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="font-semibold text-[#17305B] block mb-1">
+                            Email Address *
+                          </label>
+                          <input
+                            type="email"
+                            required
+                            value={newLeadForm.email}
+                            onChange={(e) => setNewLeadForm({ ...newLeadForm, email: e.target.value })}
+                            placeholder="priya@example.com"
+                            className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none focus:border-[#17305B]"
+                          />
+                        </div>
+                        <div>
+                          <label className="font-semibold text-[#17305B] block mb-1">
+                            WhatsApp Number *
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            value={newLeadForm.whatsapp}
+                            onChange={(e) => setNewLeadForm({ ...newLeadForm, whatsapp: e.target.value })}
+                            placeholder="919876543210"
+                            className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none focus:border-[#17305B]"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="font-semibold text-[#17305B] block mb-1">
+                          Business Type & City
+                        </label>
+                        <input
+                          type="text"
+                          value={newLeadForm.businessTypeAndCity}
+                          onChange={(e) => setNewLeadForm({ ...newLeadForm, businessTypeAndCity: e.target.value })}
+                          placeholder="e.g. Boutique Yoga Studio, Bangalore"
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none focus:border-[#17305B]"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="font-semibold text-[#17305B] block mb-1">
+                          Website URL (optional)
+                        </label>
+                        <input
+                          type="text"
+                          value={newLeadForm.websiteUrl}
+                          onChange={(e) => setNewLeadForm({ ...newLeadForm, websiteUrl: e.target.value })}
+                          placeholder="https://example.com"
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none focus:border-[#17305B]"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="font-semibold text-[#17305B] block mb-1">
+                          Lead Notes & Requirements
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={newLeadForm.notes}
+                          onChange={(e) => setNewLeadForm({ ...newLeadForm, notes: e.target.value })}
+                          placeholder="Interested in local SEO and Google reviews audit..."
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none focus:border-[#17305B]"
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-end gap-3 pt-3">
+                        <button
+                          type="button"
+                          onClick={() => setShowAddLeadModal(false)}
+                          className="px-4 py-2 rounded-full border border-[#D5C9B3] text-[#4A5E7A] font-semibold text-xs"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="submit"
+                          className="px-6 py-2 rounded-full bg-[#17305B] text-white font-bold text-xs shadow-btn"
+                        >
+                          Save Lead
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 3: SERVICES MANAGER */}
+          {activeTab === 'services' && (
+            <div className="max-w-[1200px] mx-auto space-y-6 animate-fade-in">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span className="text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] bg-[#E3F1E7] px-3.5 py-1 rounded-full">
+                    Core Offerings
+                  </span>
+                  <h2 className="font-serif text-3xl font-bold text-[#17305B] mt-2 mb-1">
+                    Services Manager
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#4A5E7A]">
+                    Manage the 5 core Whistlenaut digital marketing services, hero messaging, and deliverables.
+                  </p>
+                </div>
+                <Link
+                  href="/services/"
+                  target="_blank"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFFDF8] border border-[#D5C9B3] text-xs font-semibold text-[#17305B] hover:border-[#17305B] transition-colors"
+                >
+                  <span>Preview Public /services/</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {services.map((service) => (
+                  <div
+                    key={service.id}
+                    className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 shadow-card hover:border-[#8CC3A3] transition-all flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="font-mono text-sm font-bold text-[#2F6B50]">
+                          {service.number}
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={() => handleToggleService(service.id)}
+                            className={`text-xs px-3 py-1 rounded-full font-bold transition-colors ${
+                              service.active
+                                ? 'bg-[#E3F1E7] text-[#2F6B50]'
+                                : 'bg-gray-200 text-gray-600'
+                            }`}
+                          >
+                            {service.active ? 'Active' : 'Inactive'}
+                          </button>
+                        </div>
+                      </div>
+
+                      <h3 className="font-serif text-xl font-bold text-[#17305B] mb-2">
+                        {service.title}
+                      </h3>
+                      <p className="text-xs text-[#4A5E7A] leading-relaxed mb-4">
+                        {service.shortDescription}
+                      </p>
+
+                      <div className="bg-[#F8F2E7] p-3.5 rounded-xl mb-4 text-xs text-[#4A5E7A]">
+                        <span className="font-semibold text-[#17305B] block mb-1">Hero Summary:</span>
+                        {service.heroSummary}
+                      </div>
+
+                      <div className="space-y-1 mb-4">
+                        <span className="text-xs font-semibold text-[#17305B] block mb-1">
+                          Included Deliverables ({service.whatIncluded?.length || 0}):
+                        </span>
+                        <ul className="text-xs text-[#4A5E7A] space-y-1 list-disc list-inside">
+                          {service.whatIncluded?.slice(0, 3).map((item, idx) => (
+                            <li key={idx} className="line-clamp-1">{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-[#E6DCC6] flex items-center justify-between text-xs">
+                      <Link
+                        href={`/services/${service.slug}/`}
+                        target="_blank"
+                        className="text-[#2F6B50] font-semibold hover:underline inline-flex items-center gap-1"
                       >
-                        Edit
+                        <span>View detail page</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </Link>
+                      <button
+                        onClick={() => setEditingService(service)}
+                        className="inline-flex items-center gap-1 text-[#17305B] font-bold hover:text-[#2F6B50]"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" />
+                        <span>Edit Details</span>
                       </button>
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
-          </div>
-        )}
 
-        {/* ========================================================= */}
-        {/* TAB 2: BLOG PANEL (MANAGEMENT)                           */}
-        {/* ========================================================= */}
-        {activeTab === 'blog' && (
-          <div className="space-y-6 animate-fadeIn">
-            {/* Header & Controls Bar */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-[#FFFDF8] p-5 rounded-[22px] border border-[#E6DCC6] shadow-card">
-              <div>
-                <h2 className="font-serif text-2xl font-semibold text-navy">
-                  Blog Management Panel
-                </h2>
-                <p className="text-xs text-[#4A5E7A] mt-1">
-                  Activate, edit, draft, and organize all marketing guides and articles.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  onClick={() => {
-                    setAiSubTab('writer');
-                    setActiveTab('ai');
-                  }}
-                  className="px-4 py-2 rounded-full font-semibold text-xs bg-[#17305B] text-[#F8F2E7] hover:bg-[#22427A] transition-all flex items-center gap-1.5 shadow-btn cursor-pointer"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                  <span>Write with AI</span>
-                </button>
-
-                <button
-                  onClick={handleCreateNewPost}
-                  className="px-4 py-2 rounded-full font-semibold text-xs bg-[#8CC3A3] text-[#17305B] hover:bg-[#A3D6B8] transition-all flex items-center gap-1.5 shadow-btn cursor-pointer"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>Create Article</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Filter & Search Bar */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#FFFDF8] p-4 rounded-[18px] border border-[#E6DCC6]">
-              {/* Search */}
-              <div className="relative w-full sm:w-72">
-                <Search className="w-4 h-4 text-[#7C97C0] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search articles by title or tag..."
-                  className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-full pl-9 pr-4 py-2 text-xs text-navy focus:outline-none focus:border-[#2F6B50]"
-                />
-              </div>
-
-              {/* Status Filter Pills */}
-              <div className="flex items-center gap-1.5 w-full sm:w-auto overflow-x-auto">
-                <span className="text-xs text-[#4A5E7A] mr-1 hidden sm:inline">Status:</span>
-                <button
-                  onClick={() => setStatusFilter('all')}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
-                    statusFilter === 'all' ? 'bg-[#17305B] text-white' : 'bg-[#F8F2E7] text-[#4A5E7A] hover:bg-[#E3F1E7]'
-                  }`}
-                >
-                  All ({posts.length})
-                </button>
-                <button
-                  onClick={() => setStatusFilter('active')}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
-                    statusFilter === 'active' ? 'bg-[#2F6B50] text-white' : 'bg-[#F8F2E7] text-[#4A5E7A] hover:bg-[#E3F1E7]'
-                  }`}
-                >
-                  Active ({posts.filter((p) => p.status === 'active').length})
-                </button>
-                <button
-                  onClick={() => setStatusFilter('draft')}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
-                    statusFilter === 'draft' ? 'bg-amber-600 text-white' : 'bg-[#F8F2E7] text-[#4A5E7A] hover:bg-[#E3F1E7]'
-                  }`}
-                >
-                  Drafts ({posts.filter((p) => p.status === 'draft').length})
-                </button>
-              </div>
-            </div>
-
-            {/* Articles List */}
-            <div className="space-y-4">
-              {filteredPosts.length === 0 ? (
-                <div className="bg-[#FFFDF8] rounded-[24px] p-12 text-center border border-[#E6DCC6]">
-                  <p className="text-base font-semibold text-navy">No articles match your search criteria.</p>
-                  <p className="text-xs text-[#4A5E7A] mt-1">Try clearing filters or create a new article.</p>
-                </div>
-              ) : (
-                filteredPosts.map((post) => (
-                  <div
-                    key={post.id}
-                    className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-5 sm:p-6 shadow-card hover:border-[#8CC3A3] transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-5"
-                  >
-                    <div className="flex-1 space-y-2">
-                      <div className="flex flex-wrap items-center gap-2 text-xs">
-                        {/* Status Badge Toggle */}
-                        <button
-                          onClick={() => handleToggleStatus(post.id)}
-                          className={`font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer transition-colors ${
-                            post.status === 'active'
-                              ? 'bg-[#E3F1E7] text-[#2F6B50] border border-[#8CC3A3]'
-                              : 'bg-amber-50 text-amber-800 border border-amber-300'
-                          }`}
-                          title="Click to toggle Active vs Draft"
-                        >
-                          {post.status === 'active' ? (
-                            <>
-                              <CheckCircle2 className="w-3 h-3" />
-                              <span>Active / Live</span>
-                            </>
-                          ) : (
-                            <>
-                              <Clock className="w-3 h-3" />
-                              <span>Draft Only</span>
-                            </>
-                          )}
-                        </button>
-
-                        <span className="text-[0.75rem] font-bold px-2.5 py-0.5 rounded-full bg-[#F8F2E7] text-navy border border-[#E6DCC6]">
-                          {post.topicTag}
-                        </span>
-
-                        {post.isAiGenerated && (
-                          <span className="text-[0.7rem] font-medium px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 flex items-center gap-1">
-                            <Sparkles className="w-2.5 h-2.5 text-purple-600" /> AI Generated
-                          </span>
-                        )}
-
-                        <span className="text-[#4A5E7A] flex items-center gap-1">
-                          <Calendar className="w-3 h-3" /> {post.formattedDate}
-                        </span>
-                        <span className="text-[#4A5E7A]">•</span>
-                        <span className="text-[#4A5E7A] flex items-center gap-1">
-                          <Clock className="w-3 h-3" /> {post.readTime}
-                        </span>
-                      </div>
-
-                      <h3 className="font-serif text-lg sm:text-xl font-semibold text-navy leading-snug">
-                        {post.title}
+              {/* MODAL: EDIT SERVICE */}
+              {editingService && (
+                <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+                  <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[28px] p-6 sm:p-8 max-w-xl w-full shadow-2xl animate-fade-in max-h-[90vh] overflow-y-auto">
+                    <div className="flex items-center justify-between mb-5">
+                      <h3 className="font-serif text-2xl font-bold text-[#17305B]">
+                        Edit Service: {editingService.title}
                       </h3>
-
-                      <p className="text-xs text-[#4A5E7A] line-clamp-2 leading-relaxed">
-                        {post.excerpt}
-                      </p>
-
-                      <div className="text-[0.7rem] text-[#7C97C0] font-mono">
-                        URL Slug: /blog/{post.slug}/
-                      </div>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="flex flex-wrap md:flex-col lg:flex-row items-center gap-2 pt-3 md:pt-0 border-t md:border-t-0 border-[#E6DCC6] w-full md:w-auto justify-end">
                       <button
-                        onClick={() => handleToggleStatus(post.id)}
-                        className="px-3 py-1.5 rounded-full text-xs font-semibold border border-[#17305B] text-navy hover:bg-[#17305B] hover:text-white transition-colors cursor-pointer flex items-center gap-1"
-                        title={post.status === 'active' ? 'Set as Draft' : 'Set as Active'}
+                        onClick={() => setEditingService(null)}
+                        className="p-1.5 rounded-full text-[#7B8EA7] hover:bg-black/5"
                       >
-                        {post.status === 'active' ? <ToggleRight className="w-4 h-4 text-[#2F6B50]" /> : <ToggleLeft className="w-4 h-4 text-gray-400" />}
-                        <span>{post.status === 'active' ? 'Deactivate' : 'Activate'}</span>
-                      </button>
-
-                      <button
-                        onClick={() => setPreviewPost(post)}
-                        className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#E3F1E7] text-[#2F6B50] hover:bg-[#8CC3A3] hover:text-[#17305B] transition-colors cursor-pointer flex items-center gap-1"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>Preview</span>
-                      </button>
-
-                      <button
-                        onClick={() => handleEditPost(post)}
-                        className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#17305B] text-white hover:bg-[#22427A] transition-colors cursor-pointer flex items-center gap-1"
-                      >
-                        <Edit3 className="w-3.5 h-3.5" />
-                        <span>Edit</span>
-                      </button>
-
-                      <button
-                        onClick={() => handleDuplicatePost(post)}
-                        className="p-1.5 rounded-full text-[#4A5E7A] hover:bg-[#F8F2E7] hover:text-navy transition-colors cursor-pointer"
-                        title="Duplicate as draft"
-                      >
-                        <Copy className="w-3.5 h-3.5" />
-                      </button>
-
-                      <button
-                        onClick={() => handleDeletePost(post.id, post.title)}
-                        className="p-1.5 rounded-full text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
-                        title="Delete article"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <X className="w-5 h-5" />
                       </button>
                     </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-        )}
 
-        {/* ========================================================= */}
-        {/* TAB 3: AI STUDIO (IDEA GENERATOR & BLOG WRITER)          */}
-        {/* ========================================================= */}
-        {activeTab === 'ai' && (
-          <div className="space-y-6 animate-fadeIn">
-            {/* AI Studio Header & Mode Switcher */}
-            <div className="bg-[#17305B] text-[#F8F2E7] rounded-[24px] p-6 sm:p-8 shadow-card border border-[#3B5C93]/40">
-              <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                <div>
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <Sparkles className="w-5 h-5 text-amber-300" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#8CC3A3]">
-                      Whistlenaut AI Studio
-                    </span>
-                  </div>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white">
-                    Think Ideas & Write Guides with AI
-                  </h2>
-                  <p className="text-[#C3CFE0] text-sm mt-1 max-w-[42em]">
-                    Tell the AI what topic or marketing problem you want to explore. Brainstorm structured blog concepts or generate complete, publication-ready guides in Whistlenaut’s calm, honest tone.
-                  </p>
-                </div>
-
-                {/* Sub-tab pills */}
-                <div className="flex items-center gap-1.5 bg-[#22427A] p-1.5 rounded-full border border-[#3B5C93]">
-                  <button
-                    onClick={() => setAiSubTab('ideas')}
-                    className={`px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
-                      aiSubTab === 'ideas' ? 'bg-[#8CC3A3] text-[#17305B]' : 'text-[#C3CFE0] hover:text-white'
-                    }`}
-                  >
-                    1. Brainstorm Ideas
-                  </button>
-                  <button
-                    onClick={() => setAiSubTab('writer')}
-                    className={`px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
-                      aiSubTab === 'writer' ? 'bg-[#8CC3A3] text-[#17305B]' : 'text-[#C3CFE0] hover:text-white'
-                    }`}
-                  >
-                    2. Write Full Guide
-                  </button>
-                  <button
-                    onClick={() => setAiSubTab('config')}
-                    className={`px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
-                      aiSubTab === 'config' ? 'bg-[#8CC3A3] text-[#17305B]' : 'text-[#C3CFE0] hover:text-white'
-                    }`}
-                  >
-                    AI Key Settings
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* AI SUB-TAB 1: IDEA GENERATOR */}
-            {aiSubTab === 'ideas' && (
-              <div className="space-y-6">
-                <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card space-y-4">
-                  <h3 className="font-serif text-xl font-semibold text-navy flex items-center gap-2">
-                    <Lightbulb className="w-5 h-5 text-amber-500" />
-                    <span>Brainstorm New Blog Ideas</span>
-                  </h3>
-                  <p className="text-xs text-[#4A5E7A]">
-                    Enter any keyword, industry, or customer question (e.g., &quot;Local SEO for coffee shops&quot;, &quot;Is Google Ads worth it for plumbers?&quot;), or leave blank for top digital marketing ideas.
-                  </p>
-
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="text"
-                      value={ideaPrompt}
-                      onChange={(e) => setIdeaPrompt(e.target.value)}
-                      placeholder="e.g. Email marketing without being spammy, or Local SEO basics..."
-                      className="flex-1 bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl px-4 py-3 text-sm text-navy focus:outline-none focus:border-[#2F6B50]"
-                    />
-                    <button
-                      onClick={handleGenerateIdeas}
-                      disabled={isGeneratingIdeas}
-                      className="px-6 py-3 rounded-xl font-semibold text-xs bg-[#2F6B50] text-white hover:bg-[#23533E] disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-btn cursor-pointer"
-                    >
-                      {isGeneratingIdeas ? (
-                        <>
-                          <RefreshCw className="w-4 h-4 animate-spin" />
-                          <span>Brainstorming...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Sparkles className="w-4 h-4 text-amber-300" />
-                          <span>Generate 4 Ideas</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  {/* Preset quick ideas */}
-                  <div className="flex flex-wrap items-center gap-1.5 pt-2">
-                    <span className="text-[0.7rem] font-semibold text-[#4A5E7A] mr-1">Quick Suggestions:</span>
-                    {['Local SEO for Service Businesses', 'Google Ads Budget Mistakes', 'Calm Social Media Routine', 'Email Follow-up for Leads', 'Website Clarity Checklist'].map((tag) => (
-                      <button
-                        key={tag}
-                        onClick={() => setIdeaPrompt(tag)}
-                        className="text-[0.7rem] font-medium px-2.5 py-1 rounded-full bg-[#E3F1E7] text-[#2F6B50] hover:bg-[#8CC3A3] hover:text-[#17305B] transition-colors cursor-pointer"
-                      >
-                        {tag}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Ideas Grid */}
-                <div className="space-y-4">
-                  <h4 className="font-serif text-lg font-semibold text-navy">
-                    Generated Ideas ({aiIdeas.length})
-                  </h4>
-
-                  <div className="grid md:grid-cols-2 gap-5">
-                    {aiIdeas.map((idea) => (
-                      <div
-                        key={idea.id}
-                        className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all flex flex-col justify-between"
-                      >
-                        <div className="space-y-3">
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#E3F1E7] text-[#2F6B50]">
-                              {idea.topicTag}
-                            </span>
-                            <span className="text-[0.7rem] text-[#7C97C0]">Idea</span>
-                          </div>
-
-                          <h4 className="font-serif text-lg font-semibold text-navy leading-snug">
-                            {idea.title}
-                          </h4>
-
-                          <div className="text-xs text-[#4A5E7A] space-y-1.5 bg-[#F8F2E7]/60 p-3 rounded-xl border border-[#E6DCC6]">
-                            <p><strong>Audience:</strong> {idea.targetAudience}</p>
-                            <p><strong>Problem:</strong> {idea.coreProblem}</p>
-                            <p><strong>Key Takeaway:</strong> {idea.keyTakeaways}</p>
-                          </div>
-
-                          <div>
-                            <span className="text-[0.7rem] font-bold uppercase tracking-wider text-[#7C97C0] block mb-1">
-                              Suggested 3-Point Outline:
-                            </span>
-                            <ul className="text-xs text-[#4A5E7A] list-disc pl-4 space-y-1">
-                              {idea.outline.map((pt, i) => (
-                                <li key={i}>{pt}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
-
-                        <div className="mt-5 pt-4 border-t border-[#E6DCC6] flex items-center justify-between gap-3">
-                          <button
-                            onClick={() => {
-                              setEditingPost({
-                                ...editingPost,
-                                id: `post-${Date.now()}`,
-                                title: idea.title,
-                                slug: slugify(idea.title),
-                                topicTag: idea.topicTag,
-                                excerpt: idea.keyTakeaways,
-                                intro: `Many business owners struggle with ${idea.coreProblem.toLowerCase()}. Here is a calm, honest breakdown.`,
-                                toc: idea.outline.map((o, idx) => ({ id: `part-${idx + 1}`, title: `${idx + 1}. ${o}` })),
-                                content: idea.outline.map((o, idx) => ({
-                                  sectionId: `part-${idx + 1}`,
-                                  sectionTitle: `${idx + 1}. ${o}`,
-                                  paragraphs: [`Explain ${o.toLowerCase()} in plain language without jargon.`],
-                                  callout: `Tip: Focus on steady execution.`
-                                }))
-                              });
-                              setActiveTab('editor');
-                            }}
-                            className="text-xs font-semibold text-navy hover:text-[#2F6B50] cursor-pointer"
-                          >
-                            Open in Editor →
-                          </button>
-
-                          <button
-                            onClick={() => handleUseIdeaForArticle(idea)}
-                            className="px-4 py-2 rounded-full font-semibold text-xs bg-[#2F6B50] text-white hover:bg-[#23533E] transition-all flex items-center gap-1.5 shadow-btn cursor-pointer"
-                          >
-                            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                            <span>Write Full Guide</span>
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* AI SUB-TAB 2: ARTICLE WRITER */}
-            {aiSubTab === 'writer' && (
-              <div className="space-y-6">
-                <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card space-y-5">
-                  <h3 className="font-serif text-xl font-semibold text-navy flex items-center gap-2">
-                    <Edit3 className="w-5 h-5 text-[#2F6B50]" />
-                    <span>AI Blog Writer</span>
-                  </h3>
-                  <p className="text-xs text-[#4A5E7A]">
-                    Give the AI a topic or idea title. It will write an entire structured, publication-ready guide with an introduction, table of contents, 3 detailed body sections, callout tips, and an SEO meta description.
-                  </p>
-
-                  <div className="space-y-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-navy mb-1.5">
-                        Topic or Article Title
-                      </label>
-                      <input
-                        type="text"
-                        value={writerPrompt}
-                        onChange={(e) => setWriterPrompt(e.target.value)}
-                        placeholder="e.g. How Small Businesses Can Run Google Ads Without Wasting Budget"
-                        className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl px-4 py-3 text-sm text-navy focus:outline-none focus:border-[#2F6B50]"
-                      />
-                    </div>
-
-                    <div className="grid sm:grid-cols-2 gap-4">
+                    <form onSubmit={handleSaveService} className="space-y-4 text-xs">
                       <div>
-                        <label className="block text-xs font-semibold text-navy mb-1.5">
-                          Voice & Tone
-                        </label>
-                        <select
-                          value={writerTone}
-                          onChange={(e) => setWriterTone(e.target.value)}
-                          className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl px-4 py-2.5 text-xs text-navy focus:outline-none focus:border-[#2F6B50]"
-                        >
-                          <option value="Calm & Plain-language (Whistlenaut style)">Calm & Plain-language (Whistlenaut style)</option>
-                          <option value="Practical Step-by-Step Playbook">Practical Step-by-Step Playbook</option>
-                          <option value="Beginner Checklist & Myths">Beginner Checklist & Myths</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-semibold text-navy mb-1.5">
-                          Target Keywords to Weave In (Optional)
+                        <label className="font-semibold text-[#17305B] block mb-1">
+                          Service Title
                         </label>
                         <input
                           type="text"
-                          value={writerKeywords}
-                          onChange={(e) => setWriterKeywords(e.target.value)}
-                          placeholder="e.g. google ads budget, local search, conversion"
-                          className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl px-4 py-2.5 text-xs text-navy focus:outline-none focus:border-[#2F6B50]"
+                          value={editingService.title}
+                          onChange={(e) => setEditingService({ ...editingService, title: e.target.value })}
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="font-semibold text-[#17305B] block mb-1">
+                          Short Description (Cards)
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={editingService.shortDescription}
+                          onChange={(e) => setEditingService({ ...editingService, shortDescription: e.target.value })}
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="font-semibold text-[#17305B] block mb-1">
+                          Hero Summary (Detail Page Banner)
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={editingService.heroSummary}
+                          onChange={(e) => setEditingService({ ...editingService, heroSummary: e.target.value })}
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-end gap-3 pt-3">
+                        <button
+                          type="button"
+                          onClick={() => setEditingService(null)}
+                          className="px-4 py-2 rounded-full border border-[#D5C9B3] text-[#4A5E7A] font-semibold"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="submit"
+                          className="px-6 py-2 rounded-full bg-[#17305B] text-white font-bold shadow-btn"
+                        >
+                          Save Changes
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 4: SITE PAGES & SEO HUB */}
+          {activeTab === 'pages' && (
+            <div className="max-w-[1200px] mx-auto space-y-6 animate-fade-in">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span className="text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] bg-[#E3F1E7] px-3.5 py-1 rounded-full">
+                    SEO & Page Metadata
+                  </span>
+                  <h2 className="font-serif text-3xl font-bold text-[#17305B] mt-2 mb-1">
+                    Site Pages & Meta Tags
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#4A5E7A]">
+                    Inspect and validate Title tags (55–59 chars) and Meta descriptions (150–159 chars) across all 17 routes.
+                  </p>
+                </div>
+                <button
+                  onClick={handleRunCrawlerCheck}
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#17305B] text-[#F8F2E7] text-xs font-bold shadow-btn hover:translate-y-[-1px] transition-transform"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${crawlerRunning ? 'animate-spin' : ''}`} />
+                  <span>Verify All Meta Tags</span>
+                </button>
+              </div>
+
+              {/* SEARCH & SECTION FILTER */}
+              <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-4 sm:p-5 shadow-card flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="relative w-full sm:w-80">
+                  <Search className="w-4 h-4 text-[#7B8EA7] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={pageSearch}
+                    onChange={(e) => setPageSearch(e.target.value)}
+                    placeholder="Search by path or title..."
+                    className="w-full pl-9 pr-4 py-2.5 rounded-full border border-[#D5C9B3] text-xs text-[#17305B] focus:outline-none"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+                  {(['all', 'main', 'service', 'blog', 'legal'] as const).map((sec) => (
+                    <button
+                      key={sec}
+                      onClick={() => setPageSectionFilter(sec)}
+                      className={`text-xs px-3 py-1.5 rounded-full font-semibold capitalize transition-all ${
+                        pageSectionFilter === sec
+                          ? 'bg-[#17305B] text-white shadow-sm'
+                          : 'bg-[#F8F2E7] text-[#4A5E7A] hover:bg-[#EAE1D0]'
+                      }`}
+                    >
+                      {sec === 'all' ? 'All (17)' : `${sec} Pages`}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* PAGES TABLE / CARDS */}
+              <div className="space-y-3.5">
+                {filteredPages.map((page) => {
+                  const titleLen = page.title.length;
+                  const descLen = page.description.length;
+                  const titleOk = titleLen >= 55 && titleLen <= 59;
+                  const descOk = descLen >= 150 && descLen <= 159;
+
+                  return (
+                    <div
+                      key={page.path}
+                      className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[20px] p-5 shadow-card hover:border-[#8CC3A3] transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                    >
+                      <div className="space-y-2 flex-1">
+                        <div className="flex items-center gap-2">
+                          <code className="text-xs font-mono font-bold text-[#17305B] bg-[#EAE1D0] px-2.5 py-1 rounded-md">
+                            {page.path}
+                          </code>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#7B8EA7] bg-white border border-[#D5C9B3] px-2 py-0.5 rounded-full">
+                            {page.section}
+                          </span>
+                        </div>
+
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-semibold text-[#17305B]">Title:</span>
+                            <span
+                              className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                                titleOk ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'
+                              }`}
+                            >
+                              {titleLen} chars {titleOk ? '✓ (55-59)' : '✗ outside 55-59'}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[#17305B] font-medium mt-0.5">{page.title}</p>
+                        </div>
+
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-semibold text-[#17305B]">Description:</span>
+                            <span
+                              className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                                descOk ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'
+                              }`}
+                            >
+                              {descLen} chars {descOk ? '✓ (150-159)' : '✗ outside 150-159'}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[#4A5E7A] mt-0.5 leading-relaxed">{page.description}</p>
+                        </div>
+                      </div>
+
+                      <div className="flex lg:flex-col items-center lg:items-end justify-between gap-2 pt-3 lg:pt-0 border-t lg:border-t-0 border-[#E6DCC6]">
+                        <a
+                          href={page.path}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs text-[#2F6B50] font-semibold hover:underline"
+                        >
+                          <span>Open Live</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                        <button
+                          onClick={() => setEditingPage(page)}
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[#17305B] hover:text-[#2F6B50] bg-[#F8F2E7] px-3 py-1.5 rounded-full"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                          <span>Edit Meta</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* MODAL: EDIT PAGE METADATA */}
+              {editingPage && (
+                <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+                  <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[28px] p-6 sm:p-8 max-w-xl w-full shadow-2xl animate-fade-in">
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <h3 className="font-serif text-2xl font-bold text-[#17305B]">
+                          Edit SEO Meta
+                        </h3>
+                        <code className="text-xs text-[#2F6B50] font-mono">{editingPage.path}</code>
+                      </div>
+                      <button
+                        onClick={() => setEditingPage(null)}
+                        className="p-1.5 rounded-full text-[#7B8EA7] hover:bg-black/5"
+                      >
+                        <X className="w-5 h-5" />
+                      </button>
+                    </div>
+
+                    <form onSubmit={handleSavePageMetadata} className="space-y-4 text-xs">
+                      <div>
+                        <div className="flex items-center justify-between mb-1">
+                          <label className="font-semibold text-[#17305B]">
+                            Page Title (Target: 55-59 chars)
+                          </label>
+                          <span
+                            className={`font-mono text-xs font-bold ${
+                              editingPage.title.length >= 55 && editingPage.title.length <= 59
+                                ? 'text-emerald-600'
+                                : 'text-amber-600'
+                            }`}
+                          >
+                            {editingPage.title.length} chars
+                          </span>
+                        </div>
+                        <input
+                          type="text"
+                          value={editingPage.title}
+                          onChange={(e) => setEditingPage({ ...editingPage, title: e.target.value })}
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <div className="flex items-center justify-between mb-1">
+                          <label className="font-semibold text-[#17305B]">
+                            Meta Description (Target: 150-159 chars)
+                          </label>
+                          <span
+                            className={`font-mono text-xs font-bold ${
+                              editingPage.description.length >= 150 && editingPage.description.length <= 159
+                                ? 'text-emerald-600'
+                                : 'text-amber-600'
+                            }`}
+                          >
+                            {editingPage.description.length} chars
+                          </span>
+                        </div>
+                        <textarea
+                          rows={3}
+                          value={editingPage.description}
+                          onChange={(e) => setEditingPage({ ...editingPage, description: e.target.value })}
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-end gap-3 pt-3">
+                        <button
+                          type="button"
+                          onClick={() => setEditingPage(null)}
+                          className="px-4 py-2 rounded-full border border-[#D5C9B3] text-[#4A5E7A] font-semibold"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="submit"
+                          className="px-6 py-2 rounded-full bg-[#17305B] text-white font-bold shadow-btn"
+                        >
+                          Save Metadata
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 5: BLOG PANEL & AI STUDIO (THE NESTED BLOG MODULE) */}
+          {activeTab === 'blog' && (
+            <div className="max-w-[1200px] mx-auto space-y-6 animate-fade-in">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span className="text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] bg-[#E3F1E7] px-3.5 py-1 rounded-full">
+                    Content Marketing Engine
+                  </span>
+                  <h2 className="font-serif text-3xl font-bold text-[#17305B] mt-2 mb-1">
+                    Blog Panel & AI Studio
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#4A5E7A]">
+                    Manage published articles, brainstorm new ideas, generate full guides with AI, and activate live posts.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => handleOpenEditor()}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#17305B] text-[#F8F2E7] text-xs font-bold shadow-btn hover:translate-y-[-1px] transition-transform"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Write New Post</span>
+                  </button>
+                  <Link
+                    href="/blog/"
+                    target="_blank"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#FFFDF8] border border-[#D5C9B3] text-xs font-semibold text-[#17305B] hover:border-[#17305B] transition-colors"
+                  >
+                    <span>View /blog/</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* NESTED SUB-TAB NAVIGATION */}
+              <div className="flex items-center gap-2 border-b border-[#E6DCC6] pb-3 overflow-x-auto">
+                <button
+                  onClick={() => setBlogSubTab('posts')}
+                  className={`text-xs px-4 py-2 rounded-full font-bold flex items-center gap-2 transition-all ${
+                    blogSubTab === 'posts'
+                      ? 'bg-[#17305B] text-white shadow-sm'
+                      : 'bg-white text-[#4A5E7A] hover:bg-[#EAE1D0]'
+                  }`}
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Articles Library ({posts.length})</span>
+                </button>
+
+                <button
+                  onClick={() => setBlogSubTab('ai')}
+                  className={`text-xs px-4 py-2 rounded-full font-bold flex items-center gap-2 transition-all ${
+                    blogSubTab === 'ai'
+                      ? 'bg-[#8CC3A3] text-[#17305B] shadow-sm'
+                      : 'bg-white text-[#4A5E7A] hover:bg-[#EAE1D0]'
+                  }`}
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>AI Studio (Writer & Brainstormer)</span>
+                </button>
+
+                <button
+                  onClick={() => setBlogSubTab('editor')}
+                  className={`text-xs px-4 py-2 rounded-full font-bold flex items-center gap-2 transition-all ${
+                    blogSubTab === 'editor'
+                      ? 'bg-[#17305B] text-white shadow-sm'
+                      : 'bg-white text-[#4A5E7A] hover:bg-[#EAE1D0]'
+                  }`}
+                >
+                  <Edit3 className="w-3.5 h-3.5" />
+                  <span>Article Editor</span>
+                </button>
+
+                <button
+                  onClick={() => setBlogSubTab('export')}
+                  className={`text-xs px-4 py-2 rounded-full font-bold flex items-center gap-2 transition-all ${
+                    blogSubTab === 'export'
+                      ? 'bg-[#17305B] text-white shadow-sm'
+                      : 'bg-white text-[#4A5E7A] hover:bg-[#EAE1D0]'
+                  }`}
+                >
+                  <Code className="w-3.5 h-3.5" />
+                  <span>Export Code (TypeScript)</span>
+                </button>
+              </div>
+
+              {/* SUB-VIEW 1: ARTICLES LIBRARY */}
+              {blogSubTab === 'posts' && (
+                <div className="space-y-4">
+                  {/* SEARCH & TOPIC FILTER */}
+                  <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-4 shadow-card flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div className="relative w-full sm:w-80">
+                      <Search className="w-4 h-4 text-[#7B8EA7] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={blogSearch}
+                        onChange={(e) => setBlogSearch(e.target.value)}
+                        placeholder="Search articles..."
+                        className="w-full pl-9 pr-4 py-2 rounded-full border border-[#D5C9B3] text-xs text-[#17305B] focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+                      {(['all', 'SEO', 'Local SEO', 'Paid Ads', 'Content Marketing', 'Social Media'] as const).map((tag) => (
+                        <button
+                          key={tag}
+                          onClick={() => setBlogTagFilter(tag)}
+                          className={`text-xs px-3 py-1.5 rounded-full font-semibold transition-all ${
+                            blogTagFilter === tag
+                              ? 'bg-[#17305B] text-white shadow-sm'
+                              : 'bg-[#F8F2E7] text-[#4A5E7A] hover:bg-[#EAE1D0]'
+                          }`}
+                        >
+                          {tag === 'all' ? 'All Tags' : tag}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* POSTS LIST */}
+                  <div className="space-y-3.5">
+                    {filteredPosts.map((post) => (
+                      <div
+                        key={post.id}
+                        className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-5 sm:p-6 shadow-card hover:border-[#8CC3A3] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
+                      >
+                        <div className="space-y-2 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-[11px] font-bold text-[#2F6B50] bg-[#E3F1E7] px-2.5 py-0.5 rounded-full">
+                              {post.topicTag}
+                            </span>
+                            <span className="text-xs text-[#7B8EA7]">
+                              {post.readTime} • Published {post.formattedDate}
+                            </span>
+                            {post.isAiGenerated && (
+                              <span className="text-[10px] font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                                <Sparkles className="w-3 h-3" /> AI Generated
+                              </span>
+                            )}
+                          </div>
+
+                          <h3 className="font-serif text-lg font-bold text-[#17305B]">
+                            {post.title}
+                          </h3>
+                          <p className="text-xs text-[#4A5E7A] line-clamp-2 leading-relaxed">
+                            {post.excerpt}
+                          </p>
+                        </div>
+
+                        {/* STATUS TOGGLE & BUTTONS */}
+                        <div className="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-3 pt-3 md:pt-0 border-t md:border-t-0 border-[#E6DCC6]">
+                          <button
+                            onClick={() => handleTogglePostStatus(post.id)}
+                            className={`text-xs px-3 py-1.5 rounded-full font-bold transition-all flex items-center gap-1.5 ${
+                              post.status === 'active'
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : 'bg-gray-100 text-gray-700'
+                            }`}
+                          >
+                            <span
+                              className={`w-2 h-2 rounded-full ${
+                                post.status === 'active' ? 'bg-emerald-500' : 'bg-gray-400'
+                              }`}
+                            />
+                            <span>{post.status === 'active' ? 'Active on /blog/' : 'Draft (Hidden)'}</span>
+                          </button>
+
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              onClick={() => setPreviewPost(post)}
+                              className="p-1.5 rounded-full text-[#4A5E7A] hover:bg-black/5"
+                              title="Preview"
+                            >
+                              <Eye className="w-4 h-4" />
+                            </button>
+                            <button
+                              onClick={() => handleOpenEditor(post)}
+                              className="p-1.5 rounded-full text-[#17305B] hover:bg-black/5"
+                              title="Edit"
+                            >
+                              <Edit3 className="w-4 h-4" />
+                            </button>
+                            <button
+                              onClick={() => handleDuplicatePost(post)}
+                              className="p-1.5 rounded-full text-[#4A5E7A] hover:bg-black/5"
+                              title="Duplicate"
+                            >
+                              <Copy className="w-4 h-4" />
+                            </button>
+                            <button
+                              onClick={() => handleDeletePost(post.id)}
+                              className="p-1.5 rounded-full text-red-500 hover:bg-red-50"
+                              title="Delete"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* SUB-VIEW 2: AI STUDIO */}
+              {blogSubTab === 'ai' && (
+                <div className="space-y-8">
+                  {/* GENERATOR CONTROLS */}
+                  <div className="bg-[#17305B] text-[#F8F2E7] rounded-[28px] p-6 sm:p-8 shadow-card">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Sparkles className="w-5 h-5 text-[#8CC3A3]" />
+                      <span className="text-xs font-bold tracking-[0.14em] uppercase text-[#8CC3A3]">
+                        AI Content Intelligence
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-2xl font-bold text-white mb-2">
+                      Brainstorm Concepts or Write Full Articles
+                    </h3>
+                    <p className="text-xs text-[#C3CFE0] max-w-2xl mb-6 leading-relaxed">
+                      Powered by Google Gemini 2.5 Flash with built-in digital marketing knowledge for local businesses, SEO, paid search, and conversion audits.
+                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div>
+                        <label className="text-xs font-semibold text-[#8CC3A3] block mb-1">
+                          Niche or Topic Keyword
+                        </label>
+                        <input
+                          type="text"
+                          value={aiTopicInput}
+                          onChange={(e) => setAiTopicInput(e.target.value)}
+                          placeholder="e.g. Local SEO for Artisan Bakeries"
+                          className="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#8CC3A3]"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs font-semibold text-[#8CC3A3] block mb-1">
+                          Target Reader Audience
+                        </label>
+                        <input
+                          type="text"
+                          value={aiAudienceInput}
+                          onChange={(e) => setAiAudienceInput(e.target.value)}
+                          placeholder="e.g. Local business owners in India"
+                          className="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#8CC3A3]"
                         />
                       </div>
                     </div>
 
-                    <button
-                      onClick={handleGenerateArticle}
-                      disabled={isGeneratingArticle}
-                      className="w-full py-3.5 px-6 rounded-full font-semibold text-sm bg-[#17305B] text-white hover:bg-[#22427A] disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-btn cursor-pointer"
-                    >
-                      {isGeneratingArticle ? (
-                        <>
-                          <RefreshCw className="w-4 h-4 animate-spin text-[#8CC3A3]" />
-                          <span>Drafting Complete Guide with AI...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Sparkles className="w-4 h-4 text-amber-300" />
-                          <span>Generate Complete Guide Now</span>
-                        </>
-                      )}
-                    </button>
+                    {/* SUGGESTION CHIPS */}
+                    <div className="flex flex-wrap items-center gap-2 mb-6">
+                      <span className="text-[11px] text-[#C3CFE0]">Quick Topics:</span>
+                      {[
+                        'Local SEO Checklist for Retail',
+                        'Google Ads Budgeting for Small Brands',
+                        'Instagram vs Organic Search',
+                        'Email Follow-ups that Convert',
+                        'How Google Ranks Mobile Sites',
+                      ].map((chip) => (
+                        <button
+                          key={chip}
+                          onClick={() => setAiTopicInput(chip)}
+                          className="text-[11px] bg-white/10 hover:bg-white/20 text-white px-3 py-1 rounded-full transition-colors"
+                        >
+                          {chip}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3">
+                      <button
+                        onClick={handleBrainstormIdeas}
+                        disabled={aiIsBrainstorming}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#8CC3A3] text-[#17305B] text-xs font-bold shadow-btn hover:translate-y-[-1px] transition-transform disabled:opacity-50"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>{aiIsBrainstorming ? 'Brainstorming...' : 'Brainstorm 3 Ideas'}</span>
+                      </button>
+
+                      <button
+                        onClick={() => handleGenerateFullArticle(aiTopicInput)}
+                        disabled={aiIsWriting}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#17305B] text-xs font-bold shadow-btn hover:translate-y-[-1px] transition-transform disabled:opacity-50"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>{aiIsWriting ? 'Writing Guide...' : 'Write Full 1,000-Word Article'}</span>
+                      </button>
+                    </div>
                   </div>
-                </div>
 
-                {/* Generated Article Result Preview */}
-                {generatedArticlePreview && (
-                  <div className="bg-[#FFFDF8] border-2 border-[#8CC3A3] rounded-[24px] p-6 sm:p-8 shadow-card space-y-6 animate-fadeIn">
-                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-[#E6DCC6]">
-                      <div>
-                        <span className="text-xs font-bold text-[#2F6B50] uppercase tracking-wider block mb-1">
-                          Generated Draft Preview
+                  {/* GENERATED FULL ARTICLE PREVIEW BANNER */}
+                  {generatedArticle && (
+                    <div className="bg-[#FFFDF8] border-2 border-[#8CC3A3] rounded-[28px] p-6 sm:p-8 shadow-xl animate-fade-in space-y-4">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-[#2F6B50] bg-[#E3F1E7] px-3.5 py-1 rounded-full flex items-center gap-1.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                          Full Article Generated & Ready
                         </span>
-                        <h4 className="font-serif text-2xl font-bold text-navy">
-                          {generatedArticlePreview.title}
-                        </h4>
-                      </div>
-
-                      <div className="flex items-center gap-2.5">
                         <button
-                          onClick={() => {
-                            setEditingPost(generatedArticlePreview);
-                            setActiveTab('editor');
-                          }}
-                          className="px-4 py-2 rounded-full text-xs font-semibold border border-[#17305B] text-navy hover:bg-[#17305B] hover:text-white transition-colors cursor-pointer"
-                        >
-                          Refine in Editor
-                        </button>
-                        <button
-                          onClick={() => handleSaveGeneratedArticle('draft')}
-                          className="px-4 py-2 rounded-full text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700 transition-colors shadow-sm cursor-pointer"
-                        >
-                          Save as Draft
-                        </button>
-                        <button
-                          onClick={() => handleSaveGeneratedArticle('active')}
-                          className="px-5 py-2 rounded-full text-xs font-semibold bg-[#2F6B50] text-white hover:bg-[#23533E] transition-colors shadow-btn flex items-center gap-1.5 cursor-pointer"
+                          onClick={handleSaveAiArticleToBlog}
+                          className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#2F6B50] text-white text-xs font-bold shadow-btn hover:translate-y-[-1px] transition-transform"
                         >
                           <Check className="w-4 h-4" />
-                          <span>Publish / Activate Now</span>
+                          <span>Save & Activate on Blog</span>
                         </button>
                       </div>
-                    </div>
 
-                    {/* Meta description preview with character count */}
-                    <div className="p-4 rounded-xl bg-[#F8F2E7] border border-[#E6DCC6] space-y-1">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-navy">SEO Meta Description:</span>
-                        <span className={`font-mono font-bold ${
-                          generatedArticlePreview.metaDescription.length >= 150 && generatedArticlePreview.metaDescription.length <= 159
-                            ? 'text-emerald-700'
-                            : 'text-amber-700'
-                        }`}>
-                          {generatedArticlePreview.metaDescription.length} characters (Optimal: 150-159)
-                        </span>
-                      </div>
-                      <p className="text-xs text-[#4A5E7A] italic leading-relaxed">
-                        &quot;{generatedArticlePreview.metaDescription}&quot;
+                      <h3 className="font-serif text-2xl font-bold text-[#17305B]">
+                        {generatedArticle.title}
+                      </h3>
+                      <p className="text-xs text-[#4A5E7A] bg-[#F8F2E7] p-3 rounded-xl border border-[#E6DCC6]">
+                        <span className="font-semibold text-[#17305B]">SEO Meta Description:</span>{' '}
+                        {generatedArticle.metaDescription} ({generatedArticle.metaDescription.length} chars)
                       </p>
-                    </div>
 
-                    {/* Article Body Excerpt & Sections */}
-                    <div className="space-y-4">
-                      <div>
-                        <span className="text-xs font-bold text-navy uppercase tracking-wider block mb-1">Introduction</span>
-                        <p className="text-sm text-[#4A5E7A] leading-relaxed bg-white p-4 rounded-xl border border-[#E6DCC6]">
-                          {generatedArticlePreview.intro}
-                        </p>
-                      </div>
-
-                      <div className="space-y-4 pt-2">
-                        <span className="text-xs font-bold text-navy uppercase tracking-wider block">Structured Content Sections:</span>
-                        {generatedArticlePreview.content.map((sec, idx) => (
-                          <div key={idx} className="bg-white p-5 rounded-xl border border-[#E6DCC6] space-y-3">
-                            <h5 className="font-serif text-base font-semibold text-navy">
-                              {sec.sectionTitle}
-                            </h5>
-                            {sec.paragraphs.map((p, pIdx) => (
-                              <p key={pIdx} className="text-xs sm:text-sm text-[#4A5E7A] leading-relaxed">
-                                {p}
-                              </p>
+                      <div className="space-y-3 pt-2 text-xs text-[#4A5E7A]">
+                        <p className="font-medium text-[#17305B]">{generatedArticle.intro}</p>
+                        <div className="border-t border-[#E6DCC6] pt-3">
+                          <span className="font-semibold text-[#17305B] block mb-2">Sections Included:</span>
+                          <ul className="list-disc list-inside space-y-1">
+                            {generatedArticle.content.map((sec, i) => (
+                              <li key={i} className="font-medium text-[#17305B]">
+                                {sec.sectionTitle}
+                              </li>
                             ))}
-                            {sec.callout && (
-                              <div className="p-3 bg-[#E3F1E7] border-l-4 border-[#2F6B50] rounded-r-lg text-xs text-[#17305B] font-medium">
-                                💡 {sec.callout}
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* BRAINSTORMED IDEAS CARDS */}
+                  {ideas.length > 0 && (
+                    <div className="space-y-4">
+                      <h4 className="font-serif text-xl font-bold text-[#17305B]">
+                        Generated Content Strategies
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        {ideas.map((idea) => (
+                          <div
+                            key={idea.id}
+                            className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 shadow-card hover:border-[#8CC3A3] transition-all flex flex-col justify-between"
+                          >
+                            <div className="space-y-3">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-[#2F6B50] bg-[#E3F1E7] px-2.5 py-0.5 rounded-full">
+                                {idea.topicTag}
+                              </span>
+                              <h5 className="font-serif text-lg font-bold text-[#17305B]">
+                                {idea.title}
+                              </h5>
+                              <p className="text-xs text-[#4A5E7A]">
+                                <span className="font-semibold text-[#17305B]">Problem Solved:</span>{' '}
+                                {idea.coreProblem}
+                              </p>
+                              <div className="bg-[#F8F2E7] p-3 rounded-xl text-xs text-[#4A5E7A] space-y-1">
+                                <span className="font-semibold text-[#17305B] block">Outline:</span>
+                                {idea.outline?.map((pt, idx) => (
+                                  <div key={idx} className="flex items-start gap-1">
+                                    <span className="font-bold text-[#2F6B50]">{idx + 1}.</span>
+                                    <span>{pt}</span>
+                                  </div>
+                                ))}
                               </div>
-                            )}
+                            </div>
+
+                            <button
+                              onClick={() => handleGenerateFullArticle(idea.title, idea.targetAudience)}
+                              disabled={aiIsWriting}
+                              className="mt-5 w-full py-2.5 rounded-full bg-[#17305B] text-white text-xs font-bold shadow-btn hover:translate-y-[-1px] transition-transform flex items-center justify-center gap-1.5 disabled:opacity-50"
+                            >
+                              <BookOpen className="w-3.5 h-3.5" />
+                              <span>Write This Article</span>
+                            </button>
                           </div>
                         ))}
                       </div>
                     </div>
+                  )}
+                </div>
+              )}
+
+              {/* SUB-VIEW 3: ARTICLE EDITOR */}
+              {blogSubTab === 'editor' && (
+                <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[28px] p-6 sm:p-8 shadow-card space-y-6">
+                  <div className="flex items-center justify-between border-b border-[#E6DCC6] pb-4">
+                    <div>
+                      <h3 className="font-serif text-2xl font-bold text-[#17305B]">
+                        {editingPost ? `Edit Article: ${editingPost.title}` : 'Write New Article'}
+                      </h3>
+                      <p className="text-xs text-[#4A5E7A]">
+                        Craft publication-ready marketing guides with live character counters.
+                      </p>
+                    </div>
                   </div>
+
+                  <form onSubmit={handleSaveEditor} className="space-y-5 text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="font-semibold text-[#17305B] block mb-1">
+                          Article Title *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={editorFormData.title}
+                          onChange={(e) => setEditorFormData({ ...editorFormData, title: e.target.value })}
+                          placeholder="e.g. A Simple Local SEO Checklist for Any Business"
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="font-semibold text-[#17305B] block mb-1">
+                          URL Slug * (kebab-case)
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={editorFormData.slug}
+                          onChange={(e) => setEditorFormData({ ...editorFormData, slug: e.target.value })}
+                          placeholder="e.g. simple-local-seo-checklist"
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <div>
+                        <label className="font-semibold text-[#17305B] block mb-1">
+                          Topic Tag
+                        </label>
+                        <select
+                          value={editorFormData.topicTag}
+                          onChange={(e) => setEditorFormData({ ...editorFormData, topicTag: e.target.value })}
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none bg-white"
+                        >
+                          <option value="SEO">SEO</option>
+                          <option value="Local SEO">Local SEO</option>
+                          <option value="Paid Ads">Paid Ads</option>
+                          <option value="Content Marketing">Content Marketing</option>
+                          <option value="Social Media">Social Media</option>
+                          <option value="Email Marketing">Email Marketing</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="font-semibold text-[#17305B] block mb-1">
+                          Read Time
+                        </label>
+                        <input
+                          type="text"
+                          value={editorFormData.readTime}
+                          onChange={(e) => setEditorFormData({ ...editorFormData, readTime: e.target.value })}
+                          placeholder="e.g. 5 min read"
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="font-semibold text-[#17305B] block mb-1">
+                          Publication Status
+                        </label>
+                        <select
+                          value={editorFormData.status}
+                          onChange={(e) => setEditorFormData({ ...editorFormData, status: e.target.value as 'active' | 'draft' })}
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none bg-white"
+                        >
+                          <option value="active">Active (Visible on /blog/)</option>
+                          <option value="draft">Draft (Saved privately)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    {/* META DESCRIPTION WITH 150-159 CHAR VALIDATOR */}
+                    <div>
+                      <div className="flex items-center justify-between mb-1">
+                        <label className="font-semibold text-[#17305B]">
+                          SEO Meta Description (Target: 150–159 chars)
+                        </label>
+                        <span
+                          className={`font-mono text-xs font-bold ${
+                            editorFormData.metaDescription.length >= 150 && editorFormData.metaDescription.length <= 159
+                              ? 'text-emerald-600'
+                              : 'text-amber-600'
+                          }`}
+                        >
+                          {editorFormData.metaDescription.length} chars
+                        </span>
+                      </div>
+                      <textarea
+                        rows={2}
+                        value={editorFormData.metaDescription}
+                        onChange={(e) => setEditorFormData({ ...editorFormData, metaDescription: e.target.value })}
+                        placeholder="Concise 150-159 character description for Google search snippets..."
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="font-semibold text-[#17305B] block mb-1">
+                        Excerpt (Card summary)
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={editorFormData.excerpt}
+                        onChange={(e) => setEditorFormData({ ...editorFormData, excerpt: e.target.value })}
+                        placeholder="Short summary displayed on the blog hub..."
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="font-semibold text-[#17305B] block mb-1">
+                        Introduction Paragraph
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={editorFormData.intro}
+                        onChange={(e) => setEditorFormData({ ...editorFormData, intro: e.target.value })}
+                        placeholder="The introductory lead paragraph of the guide..."
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                      />
+                    </div>
+
+                    {/* SECTION 1 */}
+                    <div className="bg-[#F8F2E7] p-4 rounded-2xl border border-[#E6DCC6] space-y-3">
+                      <span className="font-bold text-[#17305B] block">Section 1</span>
+                      <input
+                        type="text"
+                        value={editorFormData.section1Title}
+                        onChange={(e) => setEditorFormData({ ...editorFormData, section1Title: e.target.value })}
+                        placeholder="Section 1 Heading"
+                        className="w-full px-4 py-2 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none bg-white"
+                      />
+                      <textarea
+                        rows={3}
+                        value={editorFormData.section1Body}
+                        onChange={(e) => setEditorFormData({ ...editorFormData, section1Body: e.target.value })}
+                        placeholder="Paragraphs (separate with empty line)..."
+                        className="w-full px-4 py-2 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none bg-white"
+                      />
+                      <input
+                        type="text"
+                        value={editorFormData.callout}
+                        onChange={(e) => setEditorFormData({ ...editorFormData, callout: e.target.value })}
+                        placeholder="Practical Callout / Tip box (optional)"
+                        className="w-full px-4 py-2 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none bg-white"
+                      />
+                    </div>
+
+                    {/* SECTION 2 */}
+                    <div className="bg-[#F8F2E7] p-4 rounded-2xl border border-[#E6DCC6] space-y-3">
+                      <span className="font-bold text-[#17305B] block">Section 2</span>
+                      <input
+                        type="text"
+                        value={editorFormData.section2Title}
+                        onChange={(e) => setEditorFormData({ ...editorFormData, section2Title: e.target.value })}
+                        placeholder="Section 2 Heading"
+                        className="w-full px-4 py-2 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none bg-white"
+                      />
+                      <textarea
+                        rows={3}
+                        value={editorFormData.section2Body}
+                        onChange={(e) => setEditorFormData({ ...editorFormData, section2Body: e.target.value })}
+                        placeholder="Paragraphs (separate with empty line)..."
+                        className="w-full px-4 py-2 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none bg-white"
+                      />
+                    </div>
+
+                    {/* SECTION 3 */}
+                    <div className="bg-[#F8F2E7] p-4 rounded-2xl border border-[#E6DCC6] space-y-3">
+                      <span className="font-bold text-[#17305B] block">Section 3</span>
+                      <input
+                        type="text"
+                        value={editorFormData.section3Title}
+                        onChange={(e) => setEditorFormData({ ...editorFormData, section3Title: e.target.value })}
+                        placeholder="Section 3 Heading"
+                        className="w-full px-4 py-2 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none bg-white"
+                      />
+                      <textarea
+                        rows={3}
+                        value={editorFormData.section3Body}
+                        onChange={(e) => setEditorFormData({ ...editorFormData, section3Body: e.target.value })}
+                        placeholder="Paragraphs (separate with empty line)..."
+                        className="w-full px-4 py-2 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none bg-white"
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E6DCC6]">
+                      <button
+                        type="button"
+                        onClick={() => setBlogSubTab('posts')}
+                        className="px-5 py-2.5 rounded-full border border-[#D5C9B3] text-[#4A5E7A] font-semibold text-xs"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="px-8 py-2.5 rounded-full bg-[#17305B] text-white font-bold text-xs shadow-btn hover:translate-y-[-1px] transition-transform"
+                      >
+                        Save Article
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              )}
+
+              {/* SUB-VIEW 4: EXPORT CODE */}
+              {blogSubTab === 'export' && (
+                <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[28px] p-6 sm:p-8 shadow-card space-y-5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <h3 className="font-serif text-2xl font-bold text-[#17305B]">
+                        Production Code Exporter
+                      </h3>
+                      <p className="text-xs text-[#4A5E7A]">
+                        Because Whistlenaut builds statically to GitHub Pages, you can export the active articles directly into `src/data/blogPosts.ts`.
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => {
+                          const code = generateTypeScriptCode(posts);
+                          navigator.clipboard.writeText(code);
+                          showToast('TypeScript code copied to clipboard');
+                        }}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#17305B] text-white text-xs font-bold shadow-btn"
+                      >
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy Code</span>
+                      </button>
+                      <button
+                        onClick={() => {
+                          const code = generateTypeScriptCode(posts);
+                          const blob = new Blob([code], { type: 'text/typescript' });
+                          const url = URL.createObjectURL(blob);
+                          const link = document.createElement('a');
+                          link.href = url;
+                          link.download = 'blogPosts.ts';
+                          link.click();
+                          showToast('blogPosts.ts downloaded');
+                        }}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#8CC3A3] text-[#17305B] text-xs font-bold shadow-btn"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Download .ts File</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="relative">
+                    <pre className="bg-[#17305B] text-[#C3CFE0] p-5 rounded-2xl text-xs font-mono overflow-x-auto max-h-[460px] border border-[#2A436E]">
+                      {generateTypeScriptCode(posts)}
+                    </pre>
+                  </div>
+                </div>
+              )}
+
+              {/* MODAL: POST PREVIEW */}
+              {previewPost && (
+                <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+                  <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[28px] p-6 sm:p-10 max-w-2xl w-full shadow-2xl animate-fade-in max-h-[90vh] overflow-y-auto">
+                    <div className="flex items-center justify-between border-b border-[#E6DCC6] pb-4 mb-5">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-[#2F6B50] bg-[#E3F1E7] px-3 py-0.5 rounded-full">
+                          {previewPost.topicTag}
+                        </span>
+                        <span className="text-xs text-[#7B8EA7]">{previewPost.readTime}</span>
+                      </div>
+                      <button
+                        onClick={() => setPreviewPost(null)}
+                        className="p-1.5 rounded-full text-[#7B8EA7] hover:bg-black/5"
+                      >
+                        <X className="w-5 h-5" />
+                      </button>
+                    </div>
+
+                    <h2 className="font-serif text-3xl font-bold text-[#17305B] mb-3 leading-snug">
+                      {previewPost.title}
+                    </h2>
+                    <p className="text-sm text-[#4A5E7A] leading-relaxed mb-6 font-medium">
+                      {previewPost.intro}
+                    </p>
+
+                    <div className="space-y-6 pt-4 border-t border-[#E6DCC6]">
+                      {previewPost.content.map((sec, idx) => (
+                        <div key={idx} className="space-y-2">
+                          {sec.sectionTitle && (
+                            <h3 className="font-serif text-xl font-bold text-[#17305B]">
+                              {sec.sectionTitle}
+                            </h3>
+                          )}
+                          {sec.paragraphs.map((p, pIdx) => (
+                            <p key={pIdx} className="text-xs sm:text-sm text-[#4A5E7A] leading-relaxed">
+                              {p}
+                            </p>
+                          ))}
+                          {sec.callout && (
+                            <div className="bg-[#E3F1E7] border-l-4 border-[#2F6B50] p-4 rounded-r-xl text-xs text-[#2F6B50] font-medium my-3">
+                              {sec.callout}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-8 pt-4 border-t border-[#E6DCC6] flex justify-end">
+                      <button
+                        onClick={() => setPreviewPost(null)}
+                        className="px-6 py-2 rounded-full bg-[#17305B] text-white font-bold text-xs"
+                      >
+                        Close Preview
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 6: TECHNICAL SEO & AUDITS */}
+          {activeTab === 'technical' && (
+            <div className="max-w-[1200px] mx-auto space-y-6 animate-fade-in">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span className="text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] bg-[#E3F1E7] px-3.5 py-1 rounded-full">
+                    Diagnostics & Infrastructure
+                  </span>
+                  <h2 className="font-serif text-3xl font-bold text-[#17305B] mt-2 mb-1">
+                    Technical Audits
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#4A5E7A]">
+                    Live verification of robots.txt, sitemap.xml, SSL headers, and crawl directives.
+                  </p>
+                </div>
+                <button
+                  onClick={handleRunCrawlerCheck}
+                  disabled={crawlerRunning}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#17305B] text-[#F8F2E7] text-xs font-bold shadow-btn hover:translate-y-[-1px] transition-transform disabled:opacity-50"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${crawlerRunning ? 'animate-spin' : ''}`} />
+                  <span>{crawlerRunning ? 'Running Audit...' : 'Run Diagnostics'}</span>
+                </button>
+              </div>
+
+              {/* AUDIT SUMMARY CARDS */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 shadow-card">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-serif font-bold text-lg text-[#17305B]">robots.txt</span>
+                    <span className="text-xs font-bold text-[#2F6B50] bg-[#E3F1E7] px-2.5 py-0.5 rounded-full">
+                      Protected
+                    </span>
+                  </div>
+                  <pre className="bg-[#F8F2E7] p-3 rounded-xl text-[11px] font-mono text-[#17305B] border border-[#E6DCC6] leading-relaxed mb-3">
+{`User-Agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://whistlenaut.online/sitemap.xml`}
+                  </pre>
+                  <p className="text-[11px] text-[#4A5E7A]">
+                    Ensures public content is crawled while /admin/ remains hidden from search bots.
+                  </p>
+                </div>
+
+                <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 shadow-card">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-serif font-bold text-lg text-[#17305B]">sitemap.xml</span>
+                    <span className="text-xs font-bold text-[#2F6B50] bg-[#E3F1E7] px-2.5 py-0.5 rounded-full">
+                      17 Routes
+                    </span>
+                  </div>
+                  <div className="space-y-1.5 text-xs text-[#4A5E7A] bg-[#F8F2E7] p-3 rounded-xl border border-[#E6DCC6] mb-3">
+                    <div className="flex justify-between">
+                      <span>Root Priority:</span>
+                      <span className="font-mono font-bold text-[#17305B]">1.0</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Services Priority:</span>
+                      <span className="font-mono font-bold text-[#17305B]">0.9</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Blog Articles:</span>
+                      <span className="font-mono font-bold text-[#17305B]">0.7</span>
+                    </div>
+                  </div>
+                  <a
+                    href="https://whistlenaut.online/sitemap.xml"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-bold text-[#2F6B50] hover:underline flex items-center gap-1"
+                  >
+                    <span>View raw XML</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+
+                <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 shadow-card">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-serif font-bold text-lg text-[#17305B]">Security & Domain</span>
+                    <span className="text-xs font-bold text-[#2F6B50] bg-[#E3F1E7] px-2.5 py-0.5 rounded-full">
+                      Active
+                    </span>
+                  </div>
+                  <div className="space-y-2 text-xs text-[#4A5E7A]">
+                    <div className="flex items-center justify-between">
+                      <span>Custom Domain:</span>
+                      <span className="font-mono font-bold text-[#17305B]">whistlenaut.online</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span>SSL Provider:</span>
+                      <span className="font-mono text-[#17305B]">Let&apos;s Encrypt / GitHub</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span>Honeypot Protection:</span>
+                      <span className="font-mono text-emerald-600 font-bold">botcheck Enabled</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* AUDIT RESULTS BOX */}
+              {crawlerResults && (
+                <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 shadow-card space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-serif text-xl font-bold text-[#17305B]">
+                      Crawl Verification Report
+                    </h3>
+                    <span
+                      className={`text-xs font-bold px-3 py-1 rounded-full ${
+                        crawlerResults.issues.length === 0
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : 'bg-amber-100 text-amber-800'
+                      }`}
+                    >
+                      {crawlerResults.passed} / {crawlerResults.checked} Pages Passed
+                    </span>
+                  </div>
+
+                  {crawlerResults.issues.length === 0 ? (
+                    <div className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 p-3 rounded-xl">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                      <span>All 17 pages strictly comply with title (55–59 chars) and description (150–159 chars) guidelines.</span>
+                    </div>
+                  ) : (
+                    <div className="space-y-1.5 text-xs text-amber-800 bg-amber-50 p-3 rounded-xl">
+                      <span className="font-bold block mb-1">Warnings identified:</span>
+                      {crawlerResults.issues.map((iss, i) => (
+                        <div key={i}>• {iss}</div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 7: WEBSITE SETTINGS & KEYS */}
+          {activeTab === 'settings' && (
+            <div className="max-w-[1200px] mx-auto space-y-8 animate-fade-in">
+              <div>
+                <span className="text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] bg-[#E3F1E7] px-3.5 py-1 rounded-full">
+                  Configuration & Credentials
+                </span>
+                <h2 className="font-serif text-3xl font-bold text-[#17305B] mt-2 mb-1">
+                  Website Settings
+                </h2>
+                <p className="text-xs sm:text-sm text-[#4A5E7A]">
+                  Manage business contact details, Google Gemini API key, admin passcode, and data backups.
+                </p>
+              </div>
+
+              {/* AI API KEY CONFIGURATION */}
+              <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 sm:p-8 shadow-card space-y-4">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-[#8CC3A3]" />
+                  <h3 className="font-serif text-xl font-bold text-[#17305B]">
+                    Google Gemini AI Configuration
+                  </h3>
+                </div>
+                <p className="text-xs text-[#4A5E7A] leading-relaxed">
+                  Enter your free Google Gemini API key to power the AI Studio with live models (`gemini-2.5-flash`). If left blank, a rich built-in offline generator handles article drafting seamlessly.
+                </p>
+
+                <div className="flex flex-col sm:flex-row items-center gap-3">
+                  <input
+                    type="password"
+                    value={apiKeyInput}
+                    onChange={(e) => setApiKeyInput(e.target.value)}
+                    placeholder="Enter AI Studio Gemini API key (AIzaSy...)"
+                    className="w-full sm:w-96 px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                  />
+                  <button
+                    onClick={handleTestApiKey}
+                    disabled={apiKeyTesting}
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#17305B] text-white text-xs font-bold shadow-btn hover:translate-y-[-1px] transition-transform disabled:opacity-50"
+                  >
+                    {apiKeyTesting ? 'Testing Key...' : 'Test & Save Key'}
+                  </button>
+                </div>
+
+                {apiKeyStatus === 'valid' && (
+                  <p className="text-xs text-emerald-600 font-semibold flex items-center gap-1">
+                    <CheckCircle2 className="w-4 h-4" /> API key verified and saved!
+                  </p>
+                )}
+                {apiKeyStatus === 'invalid' && (
+                  <p className="text-xs text-red-600 font-semibold flex items-center gap-1">
+                    <AlertTriangle className="w-4 h-4" /> Key test failed. Please verify the API key.
+                  </p>
                 )}
               </div>
-            )}
 
-            {/* AI SUB-TAB 3: CONFIGURATION */}
-            {aiSubTab === 'config' && (
-              <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 sm:p-8 shadow-card space-y-6">
-                <div>
-                  <h3 className="font-serif text-xl font-semibold text-navy flex items-center gap-2">
-                    <Sliders className="w-5 h-5 text-[#2F6B50]" />
-                    <span>AI Model & Key Settings</span>
-                  </h3>
-                  <p className="text-xs text-[#4A5E7A] mt-1">
-                    Connect your free Google Gemini API Key to enable real-time generative responses. The key is kept strictly in your local browser and is never stored on external servers.
-                  </p>
-                </div>
-
-                <div className="space-y-4 max-w-xl">
-                  <div>
-                    <label className="block text-xs font-semibold text-navy mb-1.5">
-                      Google Gemini API Key
-                    </label>
-                    <input
-                      type="password"
-                      value={settings.geminiApiKey}
-                      onChange={(e) => {
-                        const updated = { ...settings, geminiApiKey: e.target.value };
-                        setSettings(updated);
-                        saveAdminSettings(updated);
-                      }}
-                      placeholder="AIzaSy..."
-                      className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl px-4 py-3 text-xs font-mono text-navy focus:outline-none focus:border-[#2F6B50]"
-                    />
-                    <div className="flex items-center justify-between text-[0.7rem] text-[#4A5E7A] mt-1.5">
-                      <span>Don&apos;t have a key? Get one 100% free from Google:</span>
-                      <a
-                        href="https://aistudio.google.com/app/apikey"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#2F6B50] font-semibold hover:underline flex items-center gap-1"
-                      >
-                        <span>Google AI Studio</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <button
-                      onClick={handleTestApiKey}
-                      disabled={apiTestStatus.testing || !settings.geminiApiKey}
-                      className="px-5 py-2 rounded-full font-semibold text-xs bg-[#17305B] text-white hover:bg-[#22427A] disabled:opacity-50 transition-all flex items-center gap-1.5 cursor-pointer shadow-btn"
-                    >
-                      {apiTestStatus.testing ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
-                      <span>Test API Key Connection</span>
-                    </button>
-                    {apiTestStatus.message && (
-                      <span className={`text-xs font-medium ${apiTestStatus.success ? 'text-emerald-700' : 'text-red-600'}`}>
-                        {apiTestStatus.message}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-[#E3F1E7]/60 border border-[#8CC3A3] text-xs text-[#17305B] space-y-1">
-                    <p className="font-semibold">Built-in Offline Intelligence Active</p>
-                    <p className="text-[#4A5E7A]">
-                      Even without an API key, Whistlenaut’s built-in digital marketing prompt engine automatically generates structured article concepts and guides instantly.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* ========================================================= */}
-        {/* TAB 4: POST EDITOR                                       */}
-        {/* ========================================================= */}
-        {activeTab === 'editor' && (
-          <div className="space-y-6 animate-fadeIn">
-            {/* Top Editor Bar */}
-            <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-5 shadow-card flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#2F6B50]">
-                  {editingPost.id ? 'Edit Article' : 'New Article Draft'}
-                </span>
-                <h3 className="font-serif text-2xl font-semibold text-navy">
-                  {editingPost.title || 'Untitled Article'}
+              {/* BRAND & CONTACT DETAILS */}
+              <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 sm:p-8 shadow-card space-y-5">
+                <h3 className="font-serif text-xl font-bold text-[#17305B]">
+                  Brand & Contact Information
                 </h3>
-              </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  onClick={() => setEditorPreviewMode(!editorPreviewMode)}
-                  className="px-4 py-2 rounded-full text-xs font-semibold border border-[#17305B] text-navy hover:bg-[#17305B] hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
-                >
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>{editorPreviewMode ? 'Return to Edit Form' : 'Live Preview'}</span>
-                </button>
-
-                <button
-                  onClick={() => handleSaveEditorPost('draft')}
-                  className="px-4 py-2 rounded-full text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700 transition-colors shadow-sm cursor-pointer"
-                >
-                  Save as Draft
-                </button>
-
-                <button
-                  onClick={() => handleSaveEditorPost('active')}
-                  className="px-5 py-2 rounded-full text-xs font-semibold bg-[#2F6B50] text-white hover:bg-[#23533E] transition-colors shadow-btn flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Check className="w-4 h-4" />
-                  <span>Save & Activate</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Editor Body or Live Preview */}
-            {!editorPreviewMode ? (
-              <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 sm:p-8 shadow-card space-y-6">
-                {/* Basic Meta Fields */}
-                <div className="grid md:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-xs font-semibold text-navy mb-1.5">
-                      Article Title *
-                    </label>
-                    <input
-                      type="text"
-                      value={editingPost.title}
-                      onChange={(e) => {
-                        const newTitle = e.target.value;
-                        setEditingPost({
-                          ...editingPost,
-                          title: newTitle,
-                          slug: editingPost.slug || slugify(newTitle)
-                        });
-                      }}
-                      placeholder="e.g. A Simple Local SEO Checklist for Any Business"
-                      className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl px-4 py-2.5 text-sm text-navy font-semibold focus:outline-none focus:border-[#2F6B50]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-navy mb-1.5">
-                      URL Slug * (kebab-case)
-                    </label>
-                    <input
-                      type="text"
-                      value={editingPost.slug}
-                      onChange={(e) => setEditingPost({ ...editingPost, slug: slugify(e.target.value) })}
-                      placeholder="e.g. simple-local-seo-checklist"
-                      className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl px-4 py-2.5 text-sm font-mono text-navy focus:outline-none focus:border-[#2F6B50]"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid sm:grid-cols-3 gap-5">
-                  <div>
-                    <label className="block text-xs font-semibold text-navy mb-1.5">
-                      Topic Tag
-                    </label>
-                    <input
-                      type="text"
-                      value={editingPost.topicTag}
-                      onChange={(e) => setEditingPost({ ...editingPost, topicTag: e.target.value })}
-                      placeholder="e.g. Local SEO, Paid Ads"
-                      className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl px-4 py-2 text-xs text-navy focus:outline-none focus:border-[#2F6B50]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-navy mb-1.5">
-                      Read Time
-                    </label>
-                    <input
-                      type="text"
-                      value={editingPost.readTime}
-                      onChange={(e) => setEditingPost({ ...editingPost, readTime: e.target.value })}
-                      placeholder="e.g. 5 min read"
-                      className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl px-4 py-2 text-xs text-navy focus:outline-none focus:border-[#2F6B50]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-navy mb-1.5">
-                      Publish Date
-                    </label>
-                    <input
-                      type="date"
-                      value={editingPost.publishDate}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        const dateObj = new Date(val);
-                        setEditingPost({
-                          ...editingPost,
-                          publishDate: val,
-                          formattedDate: dateObj.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-                        });
-                      }}
-                      className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl px-4 py-2 text-xs text-navy focus:outline-none focus:border-[#2F6B50]"
-                    />
-                  </div>
-                </div>
-
-                {/* Meta Description with SEO Character Gauge */}
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-semibold text-navy">
-                      SEO Meta Description (Target: 150 - 159 characters)
-                    </label>
-                    <span className={`text-xs font-mono font-bold ${
-                      editingPost.metaDescription.length >= 150 && editingPost.metaDescription.length <= 159
-                        ? 'text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full'
-                        : 'text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full'
-                    }`}>
-                      {editingPost.metaDescription.length} / 159 chars
-                    </span>
-                  </div>
-                  <textarea
-                    rows={2}
-                    value={editingPost.metaDescription}
-                    onChange={(e) => setEditingPost({ ...editingPost, metaDescription: e.target.value })}
-                    placeholder="Concise summary shown in Google search results..."
-                    className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl p-3 text-xs text-navy focus:outline-none focus:border-[#2F6B50]"
-                  />
-                </div>
-
-                {/* Excerpt */}
-                <div>
-                  <label className="block text-xs font-semibold text-navy mb-1.5">
-                    Short Excerpt (Displayed on Blog Cards)
-                  </label>
-                  <input
-                    type="text"
-                    value={editingPost.excerpt}
-                    onChange={(e) => setEditingPost({ ...editingPost, excerpt: e.target.value })}
-                    placeholder="1-2 sentences summarizing the article hook..."
-                    className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl px-4 py-2.5 text-xs text-navy focus:outline-none focus:border-[#2F6B50]"
-                  />
-                </div>
-
-                {/* Introduction */}
-                <div>
-                  <label className="block text-xs font-semibold text-navy mb-1.5">
-                    Introduction Section
-                  </label>
-                  <textarea
-                    rows={4}
-                    value={editingPost.intro}
-                    onChange={(e) => setEditingPost({ ...editingPost, intro: e.target.value })}
-                    placeholder="Opening context explaining the problem calmly..."
-                    className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl p-3 text-sm text-navy leading-relaxed focus:outline-none focus:border-[#2F6B50]"
-                  />
-                </div>
-
-                {/* Content Sections Builder */}
-                <div className="space-y-4 pt-4 border-t border-[#E6DCC6]">
-                  <div className="flex items-center justify-between">
+                <form onSubmit={handleSaveGeneralSettings} className="space-y-4 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <h4 className="font-serif text-lg font-semibold text-navy">
-                        Article Content Sections ({editingPost.content.length})
-                      </h4>
-                      <p className="text-xs text-[#4A5E7A]">
-                        Each section is automatically included in the Table of Contents.
-                      </p>
+                      <label className="font-semibold text-[#17305B] block mb-1">
+                        Brand Name
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.brandName}
+                        onChange={(e) => setSiteSettings({ ...siteSettings, brandName: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                      />
                     </div>
+                    <div>
+                      <label className="font-semibold text-[#17305B] block mb-1">
+                        Founder Name
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.founderName}
+                        onChange={(e) => setSiteSettings({ ...siteSettings, founderName: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                      />
+                    </div>
+                  </div>
 
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label className="font-semibold text-[#17305B] block mb-1">
+                        Contact Email
+                      </label>
+                      <input
+                        type="email"
+                        value={siteSettings.email}
+                        onChange={(e) => setSiteSettings({ ...siteSettings, email: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-[#17305B] block mb-1">
+                        Phone
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.phone}
+                        onChange={(e) => setSiteSettings({ ...siteSettings, phone: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-[#17305B] block mb-1">
+                        WhatsApp Number (digits only)
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.whatsappNumber}
+                        onChange={(e) => setSiteSettings({ ...siteSettings, whatsappNumber: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end pt-3">
                     <button
-                      onClick={handleAddSection}
-                      className="px-4 py-2 rounded-full text-xs font-semibold bg-[#8CC3A3] text-[#17305B] hover:bg-[#A3D6B8] transition-colors flex items-center gap-1.5 cursor-pointer shadow-btn"
+                      type="submit"
+                      className="px-6 py-2.5 rounded-full bg-[#17305B] text-white font-bold text-xs shadow-btn"
                     >
-                      <Plus className="w-3.5 h-3.5" />
-                      <span>Add Section</span>
+                      Save Brand Details
                     </button>
                   </div>
+                </form>
+              </div>
 
-                  <div className="space-y-4">
-                    {editingPost.content.map((sec, sIdx) => (
-                      <div key={sIdx} className="bg-[#F8F2E7]/60 border border-[#E6DCC6] rounded-[20px] p-5 space-y-3">
-                        <div className="flex items-center justify-between gap-3">
-                          <span className="text-xs font-bold text-[#2F6B50] uppercase tracking-wider">
-                            Section {sIdx + 1}
-                          </span>
-                          <button
-                            onClick={() => handleRemoveSection(sIdx)}
-                            className="text-xs text-red-600 hover:text-red-800 transition-colors flex items-center gap-1 cursor-pointer"
-                          >
-                            <Trash2 className="w-3 h-3" />
-                            <span>Remove</span>
-                          </button>
-                        </div>
+              {/* SECURITY: CHANGE PASSCODE */}
+              <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 sm:p-8 shadow-card space-y-4">
+                <div className="flex items-center gap-2">
+                  <Lock className="w-5 h-5 text-[#17305B]" />
+                  <h3 className="font-serif text-xl font-bold text-[#17305B]">
+                    Admin Security Passcode
+                  </h3>
+                </div>
+                <p className="text-xs text-[#4A5E7A]">
+                  Change the security passcode used to unlock this Admin Hub.
+                </p>
 
-                        <div>
-                          <label className="block text-xs font-semibold text-navy mb-1">
-                            Section Heading
-                          </label>
-                          <input
-                            type="text"
-                            value={sec.sectionTitle || ''}
-                            onChange={(e) => {
-                              const newTitle = e.target.value;
-                              const updatedContent = [...editingPost.content];
-                              updatedContent[sIdx].sectionTitle = newTitle;
-                              const updatedToc = [...editingPost.toc];
-                              if (updatedToc[sIdx]) {
-                                updatedToc[sIdx].title = newTitle;
-                              }
-                              setEditingPost({ ...editingPost, content: updatedContent, toc: updatedToc });
-                            }}
-                            className="w-full bg-white border border-[#E6DCC6] rounded-xl px-3.5 py-2 text-xs font-semibold text-navy focus:outline-none focus:border-[#2F6B50]"
-                          />
-                        </div>
+                <form onSubmit={handleSavePasscode} className="flex flex-col sm:flex-row items-center gap-3">
+                  <input
+                    type="password"
+                    value={newPasscode}
+                    onChange={(e) => setNewPasscode(e.target.value)}
+                    placeholder="Enter new passcode (min 6 chars)"
+                    className="w-full sm:w-80 px-4 py-2.5 rounded-xl border border-[#D5C9B3] text-xs focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#17305B] text-white text-xs font-bold shadow-btn"
+                  >
+                    Update Passcode
+                  </button>
+                </form>
+              </div>
 
-                        <div>
-                          <label className="block text-xs font-semibold text-navy mb-1">
-                            Paragraphs (Separate multiple paragraphs with blank lines)
-                          </label>
-                          <textarea
-                            rows={4}
-                            value={sec.paragraphs.join('\n\n')}
-                            onChange={(e) => {
-                              const split = e.target.value.split('\n\n').filter((p) => p.trim() !== '');
-                              const updatedContent = [...editingPost.content];
-                              updatedContent[sIdx].paragraphs = split;
-                              setEditingPost({ ...editingPost, content: updatedContent });
-                            }}
-                            className="w-full bg-white border border-[#E6DCC6] rounded-xl p-3 text-xs text-navy leading-relaxed focus:outline-none focus:border-[#2F6B50]"
-                          />
-                        </div>
+              {/* DATA BACKUP & RESTORE */}
+              <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 sm:p-8 shadow-card space-y-4">
+                <h3 className="font-serif text-xl font-bold text-[#17305B]">
+                  Data Backup & Disaster Recovery
+                </h3>
+                <p className="text-xs text-[#4A5E7A]">
+                  Export a complete JSON snapshot of all consultation leads, blog posts, services, and website configurations.
+                </p>
 
-                        <div>
-                          <label className="block text-xs font-semibold text-navy mb-1">
-                            Callout Tip (Optional highlighted takeaway)
-                          </label>
-                          <input
-                            type="text"
-                            value={sec.callout || ''}
-                            onChange={(e) => {
-                              const updatedContent = [...editingPost.content];
-                              updatedContent[sIdx].callout = e.target.value;
-                              setEditingPost({ ...editingPost, content: updatedContent });
-                            }}
-                            placeholder="e.g. Simple test: Read your sentence aloud to see if it sounds natural."
-                            className="w-full bg-white border border-[#E6DCC6] rounded-xl px-3.5 py-2 text-xs text-navy focus:outline-none focus:border-[#2F6B50]"
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    onClick={handleDownloadFullBackup}
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#17305B] text-white text-xs font-bold shadow-btn"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download Full Backup (JSON)</span>
+                  </button>
+
+                  <label className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#FFFDF8] border border-[#D5C9B3] text-xs font-bold text-[#17305B] hover:border-[#17305B] cursor-pointer">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>Restore from JSON</span>
+                    <input
+                      type="file"
+                      accept=".json"
+                      onChange={handleRestoreBackup}
+                      className="hidden"
+                    />
+                  </label>
                 </div>
               </div>
-            ) : (
-              /* Live Preview within Editor */
-              <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[28px] overflow-hidden shadow-card">
-                <div className="bg-[#17305B] text-[#F8F2E7] py-10 px-6 sm:px-10">
-                  <div className="max-w-[800px] mx-auto space-y-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#8CC3A3]">
-                      {editingPost.topicTag}
-                    </span>
-                    <h1 className="font-serif text-2xl sm:text-4xl font-semibold text-white">
-                      {editingPost.title || 'Untitled Article'}
-                    </h1>
-                    <div className="flex items-center gap-4 text-xs text-[#C3CFE0] pt-1">
-                      <span>Author: {settings.authorName}</span>
-                      <span>•</span>
-                      <span>{editingPost.formattedDate}</span>
-                      <span>•</span>
-                      <span>{editingPost.readTime}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="py-10 px-6 sm:px-10 max-w-[800px] mx-auto space-y-8">
-                  <div className="p-5 rounded-2xl bg-[#F8F2E7] border border-[#E6DCC6]">
-                    <span className="text-xs font-bold text-navy uppercase tracking-wider block mb-2">
-                      Table of Contents
-                    </span>
-                    <ul className="text-xs text-[#2F6B50] space-y-1 list-disc pl-5">
-                      {editingPost.toc.map((t, i) => (
-                        <li key={i}>{t.title}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <p className="text-base text-[#17305B] leading-relaxed">
-                    {editingPost.intro}
-                  </p>
-
-                  {editingPost.content.map((sec, i) => (
-                    <section key={i} className="space-y-3 pt-3">
-                      <h2 className="font-serif text-xl sm:text-2xl font-semibold text-navy">
-                        {sec.sectionTitle}
-                      </h2>
-                      {sec.paragraphs.map((p, pIdx) => (
-                        <p key={pIdx} className="text-sm sm:text-base text-[#4A5E7A] leading-relaxed">
-                          {p}
-                        </p>
-                      ))}
-                      {sec.callout && (
-                        <div className="p-4 bg-[#E3F1E7] border-l-4 border-[#2F6B50] rounded-r-xl text-xs sm:text-sm text-[#17305B] font-medium">
-                          💡 {sec.callout}
-                        </div>
-                      )}
-                    </section>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* ========================================================= */}
-        {/* TAB 5: CODE EXPORT & DEPLOY HELPER                       */}
-        {/* ========================================================= */}
-        {activeTab === 'export' && (
-          <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 sm:p-8 shadow-card space-y-6 animate-fadeIn">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#2F6B50]">
-                Production Synchronization
-              </span>
-              <h2 className="font-serif text-2xl font-semibold text-navy mt-1">
-                Export to Static Website Code
-              </h2>
-              <p className="text-xs text-[#4A5E7A] mt-1 max-w-[44em]">
-                Whistlenaut runs as a high-performance static website on GitHub Pages. Any posts marked <strong>Active</strong> in this panel can be exported into the source code (`src/data/blogPosts.ts`) to be permanently baked into future production builds.
-              </p>
             </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                onClick={handleCopyCode}
-                className="px-5 py-2.5 rounded-full text-xs font-semibold bg-[#2F6B50] text-white hover:bg-[#23533E] transition-all flex items-center gap-1.5 shadow-btn cursor-pointer"
-              >
-                {copiedCode ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                <span>{copiedCode ? 'Code Copied to Clipboard!' : 'Copy TypeScript Code'}</span>
-              </button>
-
-              <button
-                onClick={handleDownloadFile}
-                className="px-5 py-2.5 rounded-full text-xs font-semibold bg-[#17305B] text-white hover:bg-[#22427A] transition-all flex items-center gap-1.5 shadow-btn cursor-pointer"
-              >
-                <Download className="w-4 h-4" />
-                <span>Download blogPosts.ts</span>
-              </button>
-            </div>
-
-            <div className="space-y-2">
-              <label className="block text-xs font-semibold text-navy">
-                Generated `src/data/blogPosts.ts` Code:
-              </label>
-              <pre className="p-4 rounded-2xl bg-[#17305B] text-[#C3CFE0] text-xs font-mono overflow-x-auto max-h-[450px] border border-[#3B5C93]/60 leading-relaxed">
-                {generateTypeScriptCode(posts)}
-              </pre>
-            </div>
-          </div>
-        )}
-
-        {/* ========================================================= */}
-        {/* TAB 6: SETTINGS                                          */}
-        {/* ========================================================= */}
-        {activeTab === 'settings' && (
-          <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-6 sm:p-8 shadow-card space-y-6 animate-fadeIn max-w-xl">
-            <div>
-              <h2 className="font-serif text-2xl font-semibold text-navy">
-                Admin Panel Settings
-              </h2>
-              <p className="text-xs text-[#4A5E7A] mt-1">
-                Customize your security passcode and publishing preferences.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <div>
-                <label className="block text-xs font-semibold text-navy mb-1.5">
-                  Change Admin Passcode
-                </label>
-                <input
-                  type="text"
-                  value={settings.passcode}
-                  onChange={(e) => {
-                    const updated = { ...settings, passcode: e.target.value };
-                    setSettings(updated);
-                    saveAdminSettings(updated);
-                  }}
-                  className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl px-4 py-2.5 text-xs font-mono text-navy focus:outline-none focus:border-[#2F6B50]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-navy mb-1.5">
-                  Author Name on Articles
-                </label>
-                <input
-                  type="text"
-                  value={settings.authorName}
-                  onChange={(e) => {
-                    const updated = { ...settings, authorName: e.target.value };
-                    setSettings(updated);
-                    saveAdminSettings(updated);
-                  }}
-                  className="w-full bg-[#F8F2E7]/70 border border-[#E6DCC6] rounded-xl px-4 py-2.5 text-xs text-navy focus:outline-none focus:border-[#2F6B50]"
-                />
-              </div>
-
-              <div className="pt-4 border-t border-[#E6DCC6] flex items-center justify-between">
-                <span className="text-xs text-[#4A5E7A]">Reset posts to initial defaults:</span>
-                <button
-                  onClick={() => {
-                    if (window.confirm('Reset all posts to default static articles?')) {
-                      localStorage.removeItem('whistlenaut_admin_blog_posts');
-                      window.location.reload();
-                    }
-                  }}
-                  className="text-xs font-semibold text-red-600 hover:underline cursor-pointer"
-                >
-                  Reset All Data
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </main>
-
-      {/* Preview Modal for Blog Manager */}
-      {previewPost && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[28px] max-w-3xl w-full max-h-[85vh] overflow-y-auto shadow-2xl relative">
-            <div className="sticky top-0 z-10 bg-[#17305B] text-white p-4 px-6 flex items-center justify-between border-b border-[#3B5C93]">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#8CC3A3]">
-                Previewing: {previewPost.title}
-              </span>
-              <button
-                onClick={() => setPreviewPost(null)}
-                className="p-1 rounded-full text-white hover:bg-[#22427A] transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="p-6 sm:p-8 space-y-6">
-              <div className="space-y-2">
-                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#E3F1E7] text-[#2F6B50]">
-                  {previewPost.topicTag}
-                </span>
-                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy">
-                  {previewPost.title}
-                </h2>
-                <div className="text-xs text-[#4A5E7A] flex items-center gap-3">
-                  <span>{previewPost.formattedDate}</span>
-                  <span>•</span>
-                  <span>{previewPost.readTime}</span>
-                  <span>•</span>
-                  <span className={previewPost.status === 'active' ? 'text-emerald-700 font-bold' : 'text-amber-700 font-bold'}>
-                    Status: {previewPost.status.toUpperCase()}
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#F8F2E7] border border-[#E6DCC6] text-xs space-y-1">
-                <span className="font-bold text-navy">Meta Description:</span>
-                <p className="text-[#4A5E7A] italic">{previewPost.metaDescription}</p>
-              </div>
-
-              <p className="text-sm text-[#17305B] leading-relaxed">
-                {previewPost.intro}
-              </p>
-
-              <div className="space-y-4 pt-2">
-                {previewPost.content.map((sec, idx) => (
-                  <div key={idx} className="space-y-2">
-                    <h3 className="font-serif text-lg font-semibold text-navy">
-                      {sec.sectionTitle}
-                    </h3>
-                    {sec.paragraphs.map((p, pIdx) => (
-                      <p key={pIdx} className="text-xs sm:text-sm text-[#4A5E7A] leading-relaxed">
-                        {p}
-                      </p>
-                    ))}
-                    {sec.callout && (
-                      <div className="p-3 bg-[#E3F1E7] border-l-4 border-[#2F6B50] rounded-r-lg text-xs text-[#17305B] font-medium">
-                        💡 {sec.callout}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="p-4 bg-[#F8F2E7] border-t border-[#E6DCC6] flex justify-end">
-              <button
-                onClick={() => setPreviewPost(null)}
-                className="px-5 py-2 rounded-full text-xs font-semibold bg-[#17305B] text-white hover:bg-[#22427A] cursor-pointer"
-              >
-                Close Preview
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+          )}
+        </main>
+      </div>
     </div>
   );
 }

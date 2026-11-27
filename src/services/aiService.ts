@@ -392,3 +392,11 @@ Return ONLY raw JSON, no markdown codeblocks.`;
     relatedPostSlugs: ['seo-myths-and-fixes', 'local-seo-checklist']
   };
 }
+
+// Aliases for admin panel convenience
+export const generateFullArticle = generateBlogPost;
+export const testGeminiApiKey = async (apiKey: string): Promise<boolean> => {
+  const res = await testGeminiConnection(apiKey);
+  return res.success;
+};
+
