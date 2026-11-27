@@ -63,18 +63,18 @@ export default function FreeSeoAuditPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(auditStructuredData) }}
       />
 
-      <div className="py-12 md:py-16">
+      <div className="py-14 md:py-18">
         <div className="max-w-[1080px] mx-auto px-5">
-          <div className="grid gap-10 lg:gap-14 min-[900px]:grid-cols-2 items-start mb-8 md:mb-10">
+          <div className="grid gap-10 lg:gap-14 min-[900px]:grid-cols-2 items-start mb-14 md:mb-16">
             {/* Left Content Column */}
             <div>
-              <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-2.5">
+              <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-3">
                 Free, no pressure
               </p>
-              <h1 className="font-serif text-[clamp(1.75rem,3.2vw,2.35rem)] font-semibold text-navy leading-[1.2] tracking-[-0.015em] mb-3">
+              <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-navy leading-[1.14] tracking-[-0.015em] mb-4">
                 Get your first consultation free
               </h1>
-              <p className="lead text-base sm:text-lg text-[#4A5E7A] max-w-[34em] leading-[1.65] mb-6">
+              <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.65] mb-8">
                 Whistlenaut reviews your current online presence and shares clear, honest recommendations in a 1-on-1 consultation or plain-language report. No cost and no pressure.
               </p>
 

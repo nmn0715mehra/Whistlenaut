@@ -15,8 +15,8 @@ export const AuditCtaBand: React.FC<AuditCtaBandProps> = ({
   buttonHref = "/free-seo-audit/",
 }) => {
   return (
-    <div className="w max-w-[1080px] mx-auto px-5 my-12 md:my-14">
-      <div className="band bg-[#17305B] text-[#F8F2E7] rounded-[26px] py-10 sm:py-12 px-6 sm:px-8 text-center shadow-card rv">
+    <div className="w max-w-[1080px] mx-auto px-5 my-16 md:my-20">
+      <div className="band bg-[#17305B] text-[#F8F2E7] rounded-[28px] py-12 sm:py-14 px-8 sm:px-10 text-center shadow-card rv">
         <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold mb-3 text-[#F8F2E7] leading-tight">
           {heading}
         </h2>

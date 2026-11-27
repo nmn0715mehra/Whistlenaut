@@ -60,25 +60,25 @@ export default function ServicesPage() {
       />
 
       {/* Navy Title Band */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-12 md:py-14">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-14 md:py-16">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs items={[{ label: 'Services' }]} />
-          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-2">
+          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-2.5">
             Five services, one clear plan
           </p>
-          <h1 className="font-serif text-[clamp(1.85rem,3.5vw,2.5rem)] font-semibold text-[#F8F2E7] leading-[1.2] tracking-[-0.015em] mb-2.5">
+          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.14] tracking-[-0.015em] mb-3">
             Services
           </h1>
-          <p className="lead text-base sm:text-lg text-[#C3CFE0] max-w-[34em] leading-[1.65]">
+          <p className="lead text-lg sm:text-[1.2rem] text-[#C3CFE0] max-w-[34em] leading-[1.65]">
             Pick one or combine a few. Everything starts with a free consultation.
           </p>
         </div>
       </div>
 
       {/* Main Content on Sand Background */}
-      <div className="py-12 md:py-16">
+      <div className="py-16 md:py-20">
         <div className="max-w-[1080px] mx-auto px-5">
-          <div className="max-w-[780px] mb-8 md:mb-10">
+          <div className="max-w-[780px] mb-10 md:mb-12">
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-3">
               Clear digital marketing, explained in plain steps
             </h2>
@@ -88,7 +88,7 @@ export default function ServicesPage() {
           </div>
 
           {/* Five Service Cards Grid */}
-          <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 mb-10 md:mb-12">
+          <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 mb-16 md:mb-20">
             {servicesData.map((service) => (
               <div
                 key={service.slug}
@@ -138,7 +138,7 @@ export default function ServicesPage() {
           </div>
 
           {/* Reassurance Hub Card */}
-          <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[28px] p-8 sm:p-10 shadow-card text-center max-w-[800px] mx-auto mb-0">
+          <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[28px] p-9 sm:p-12 shadow-card text-center max-w-[800px] mx-auto mb-10">
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-4">
               Not sure which service your business needs first?
             </h2>

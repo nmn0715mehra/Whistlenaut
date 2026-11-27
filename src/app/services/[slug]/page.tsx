@@ -127,7 +127,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       />
 
       {/* Navy Title Band matching reference design */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-12 md:py-14">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-14 md:py-16">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs
             items={[
@@ -135,19 +135,19 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               { label: service.title }
             ]}
           />
-          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-2">
+          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-2.5">
             Service {service.number}
           </p>
-          <h1 className="font-serif text-[clamp(1.85rem,3.5vw,2.5rem)] font-semibold text-[#F8F2E7] leading-[1.2] tracking-[-0.015em] mb-2.5">
+          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.14] tracking-[-0.015em] mb-3">
             {service.title}
           </h1>
-          <p className="lead text-base sm:text-lg text-[#C3CFE0] max-w-[34em] leading-[1.65]">
+          <p className="lead text-lg sm:text-[1.2rem] text-[#C3CFE0] max-w-[34em] leading-[1.65]">
             {service.heroSummary}
           </p>
-          <div className="mt-5">
+          <div className="mt-6">
             <Link
               href="/free-seo-audit/"
-              className="btn s inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full font-semibold text-[#17305B] bg-[#8CC3A3] hover:translate-y-[-2px] transition-transform shadow-btn"
+              className="btn s inline-flex items-center justify-center min-h-[50px] px-8 py-3.5 rounded-full font-semibold text-[#17305B] bg-[#8CC3A3] hover:translate-y-[-2px] transition-transform shadow-btn"
             >
               Get your first consultation free
             </Link>
@@ -156,7 +156,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       </div>
 
       {/* Main Content on Sand Background */}
-      <article className="py-12 md:py-16">
+      <article className="py-16 md:py-20">
         <div className="max-w-[840px] mx-auto px-5">
           {/* 1. What it is */}
           <section className="mb-12 pb-10 border-b border-[#E6DCC6]">

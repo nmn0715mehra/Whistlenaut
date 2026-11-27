@@ -58,23 +58,23 @@ export default function AboutPage() {
       />
 
       {/* Navy Title Band */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-12 md:py-14">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-14 md:py-16">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs items={[{ label: 'About' }]} />
-          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-2">
+          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-2.5">
             About
           </p>
-          <h1 className="font-serif text-[clamp(1.85rem,3.5vw,2.5rem)] font-semibold text-[#F8F2E7] leading-[1.2] tracking-[-0.015em] mb-2.5">
+          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.14] tracking-[-0.015em] mb-3">
             Be noticed. Be found.
           </h1>
-          <p className="lead text-base sm:text-lg text-[#C3CFE0] max-w-[34em] leading-[1.65]">
+          <p className="lead text-lg sm:text-[1.2rem] text-[#C3CFE0] max-w-[34em] leading-[1.65]">
             The whistle is about being noticed and heard. The naut is about navigating digital marketing like a sailor, with a clear map through search, social and ads.
           </p>
         </div>
       </div>
 
       {/* Content on Sand Background */}
-      <div className="py-12 md:py-16">
+      <div className="py-16 md:py-20">
         <div className="max-w-[1080px] mx-auto px-5">
           {/* Brand Story Section */}
           <section className="max-w-[780px] mb-10 md:mb-12 text-[#17305B] text-base sm:text-lg leading-relaxed space-y-4">
