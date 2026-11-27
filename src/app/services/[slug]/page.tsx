@@ -127,7 +127,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       />
 
       {/* Navy Title Band matching reference design */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-14 md:py-16">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-16 md:py-18">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs
             items={[
@@ -156,7 +156,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       </div>
 
       {/* Main Content on Sand Background */}
-      <article className="py-16 md:py-20">
+      <article className="py-18 md:py-22">
         <div className="max-w-[840px] mx-auto px-5">
           {/* 1. What it is */}
           <section className="mb-12 pb-10 border-b border-[#E6DCC6]">

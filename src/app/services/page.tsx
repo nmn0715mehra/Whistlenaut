@@ -60,7 +60,7 @@ export default function ServicesPage() {
       />
 
       {/* Navy Title Band */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-14 md:py-16">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-16 md:py-18">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs items={[{ label: 'Services' }]} />
           <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-2.5">
@@ -76,7 +76,7 @@ export default function ServicesPage() {
       </div>
 
       {/* Main Content on Sand Background */}
-      <div className="py-16 md:py-20">
+      <div className="py-18 md:py-22">
         <div className="max-w-[1080px] mx-auto px-5">
           <div className="max-w-[780px] mb-10 md:mb-12">
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-3">

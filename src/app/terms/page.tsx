@@ -25,7 +25,7 @@ export default function TermsPage() {
   return (
     <>
       {/* Navy Title Band */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-14 md:py-16">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-16 md:py-18">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs items={[{ label: 'Terms of Service' }]} />
           <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-2.5">
@@ -41,7 +41,7 @@ export default function TermsPage() {
       </div>
 
       {/* Content on Sand Background */}
-      <div className="py-16 md:py-20">
+      <div className="py-18 md:py-22">
         <div className="max-w-[800px] mx-auto px-5">
           <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[28px] p-8 sm:p-12 shadow-card text-[#17305B] text-base leading-relaxed space-y-10">
             <section>

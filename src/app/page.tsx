@@ -75,7 +75,7 @@ export default function HomePage() {
       />
 
       {/* 1. HERO SECTION */}
-      <div className="hero relative overflow-hidden pt-12 pb-12 md:pt-16 md:pb-16">
+      <div className="hero relative overflow-hidden pt-14 pb-14 md:pt-18 md:pb-18">
         {/* Floating blobs from reference */}
         <div className="bl b1 absolute rounded-full bg-[#E3F1E7] w-[360px] h-[360px] -right-[90px] -top-[70px] animate-blob-1 pointer-events-none" aria-hidden="true" />
         <div className="bl b2 absolute rounded-full bg-[#8CC3A3] opacity-35 w-[210px] h-[210px] -left-[70px] -bottom-[50px] animate-blob-2 pointer-events-none" aria-hidden="true" />
@@ -145,7 +145,7 @@ export default function HomePage() {
       </div>
 
       {/* THREE TRUST CARDS */}
-      <section className="max-w-[1080px] mx-auto px-5 mb-14 md:mb-16">
+      <section className="max-w-[1080px] mx-auto px-5 mb-16 md:mb-18">
         <ul className="grid gap-5 sm:gap-6 grid-cols-1 md:grid-cols-3 list-none p-0 m-0">
           {/* Card 1: Navy */}
           <li className="card rv bg-[#17305B] text-[#F8F2E7] border border-[#17305B] rounded-[22px] p-6 sm:p-7 shadow-card hover:translate-y-[-5px] hover:shadow-lift transition-all">
@@ -189,7 +189,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. FREE CONSULTATION SECTION (FORM ON HOMEPAGE) */}
-      <section className="sec pt-12 md:pt-14 pb-16 md:pb-20 scroll-mt-20" id="audit">
+      <section className="sec pt-14 md:pt-16 pb-18 md:pb-22 scroll-mt-20" id="audit">
         <div className="max-w-[1080px] mx-auto px-5">
           <div className="grid gap-10 lg:gap-14 min-[900px]:grid-cols-2 items-start">
             {/* Left Column: Details */}
@@ -226,7 +226,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. SERVICES ON SOFT SAGE TINT (#E3F1E7) */}
-      <section className="sec alt bg-[#E3F1E7] py-16 md:py-20 scroll-mt-20" id="services">
+      <section className="sec alt bg-[#E3F1E7] py-18 md:py-22 scroll-mt-20" id="services">
         <div className="max-w-[1080px] mx-auto px-5">
           <div className="rv mb-8 md:mb-10">
             <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-2.5">
@@ -265,7 +265,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. HOW IT WORKS */}
-      <section className="sec py-16 md:py-20 scroll-mt-20" id="how">
+      <section className="sec py-18 md:py-22 scroll-mt-20" id="how">
         <div className="max-w-[1080px] mx-auto px-5 rv">
           <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-2.5">
             A steady process
@@ -322,7 +322,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. FROM THE BLOG */}
-      <section className="sec py-16 md:py-20 scroll-mt-20" id="blog">
+      <section className="sec py-18 md:py-22 scroll-mt-20" id="blog">
         <div className="max-w-[1080px] mx-auto px-5">
           <div className="rv mb-8 md:mb-10">
             <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-2.5">
@@ -358,7 +358,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. ABOUT SECTION (ALT BG #E3F1E7) */}
-      <section className="sec alt bg-[#E3F1E7] py-16 md:py-20 scroll-mt-20" id="about">
+      <section className="sec alt bg-[#E3F1E7] py-18 md:py-22 scroll-mt-20" id="about">
         <div className="max-w-[1080px] mx-auto px-5">
           <div className="rv mb-8 md:mb-10">
             <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-2.5">
@@ -454,7 +454,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. CONTACT SECTION */}
-      <section className="sec py-16 md:py-20 scroll-mt-20" id="contact">
+      <section className="sec py-18 md:py-22 scroll-mt-20" id="contact">
         <div className="max-w-[1080px] mx-auto px-5">
           <div className="rv mb-8 md:mb-10">
             <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-2.5">
@@ -551,7 +551,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. QUICK ANSWERS / FAQ (ALT BG #E3F1E7) */}
-      <section className="sec alt bg-[#E3F1E7] py-16 md:py-20 scroll-mt-20" id="faq">
+      <section className="sec alt bg-[#E3F1E7] py-18 md:py-22 scroll-mt-20" id="faq">
         <div className="max-w-[800px] mx-auto px-5">
           <div className="rv">
             <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-2.5">

@@ -134,7 +134,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       />
 
       {/* Navy Title Band */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-14 md:py-16">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-16 md:py-18">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs
             items={[
@@ -161,7 +161,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       </div>
 
       {/* Article Content on Sand Background */}
-      <article className="py-16 md:py-20">
+      <article className="py-18 md:py-22">
         <div className="max-w-[800px] mx-auto px-5">
           {/* Table of Contents Box */}
           <div className="bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 sm:p-7 mb-10 shadow-card">
