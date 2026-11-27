@@ -131,60 +131,60 @@ export const servicesData: ServiceItem[] = [
       }
     ],
     relatedServices: [
-      { slug: 'content-marketing', title: 'Content Marketing' },
-      { slug: 'paid-ads', title: 'Paid Ads' }
+      { slug: 'paid-ads', title: 'Paid Ads' },
+      { slug: 'social-media-marketing', title: 'Social Media Marketing' }
     ],
     relatedBlogSlug: 'how-google-ranks-a-website'
   },
   {
-    id: 'content-marketing',
-    slug: 'content-marketing',
+    id: 'paid-ads',
+    slug: 'paid-ads',
     number: '02',
-    title: 'Content Marketing',
-    shortDescription: 'Useful pages, articles and guides that earn trust and traffic.',
-    heroSummary: 'Whistlenaut creates helpful blog articles, website copy, and educational guides that answer customer questions, build authority, and support your long-term organic search rankings.',
-    whatItIs: 'Content marketing is the deliberate creation and sharing of educational, relevant information that solves genuine problems for your target audience. Rather than broadcasting repetitive sales pitches, thoughtful content positions your business as a knowledgeable, trustworthy resource. When potential clients search for solutions to their challenges, your articles provide clear answers, introducing your services naturally at the moment of intent.',
+    title: 'Paid Ads',
+    shortDescription: 'Google and Meta campaigns planned around your budget.',
+    heroSummary: 'Whistlenaut plans, configures, and manages targeted Google and Meta advertising campaigns designed around your budget, with precise audience research and transparent tracking.',
+    whatItIs: 'Paid advertising allows your business to appear immediately before specific audiences based on what they search for on Google or their professional interests on Meta platforms (Facebook and Instagram). When planned thoughtfully, paid ads complement organic SEO by providing immediate visibility while search rankings compound. Whistlenaut manages campaigns prudently, focusing on tightly targeted keywords, clear ad copy, and transparent reporting so every dollar has an identifiable purpose.',
     whoItsFor: [
-      'Businesses wanting to educate their buyers rather than relying on aggressive direct pitches.',
-      'Founders looking to establish industry credibility through helpful guides and articles.',
-      'Websites that need fresh, topical content to earn search rankings for informative queries.',
-      'Brands with existing websites whose written copy feels outdated, thin, or unclear.'
+      'Businesses launching a new service that needs immediate visibility while SEO builds momentum.',
+      'Companies with a defined ad budget that want professional setup and ongoing management.',
+      'Founders who previously ran ads with disappointing results or confusing dashboards.',
+      'Service providers wanting targeted local exposure to capture high-intent searchers.'
     ],
     whatIncluded: [
-      'Audience question research identifying what your prospective customers actually search for.',
-      'Content calendar outlining topics, publication schedules, and target search phrases.',
-      'Well-researched, clearly written articles and website copy tailored to your brand voice.',
-      'Internal linking strategy connecting blog posts directly to relevant service pages.',
-      'Review and revitalization of older, underperforming articles to recover visibility.'
+      'Detailed keyword and audience targeting research tailored to your budget constraints.',
+      'Compelling ad copy writing and creative variation testing for maximum clarity.',
+      'Conversion tracking configuration in Google Analytics to measure real inquiry actions.',
+      'Negative keyword management to prevent wasteful spending on irrelevant search queries.',
+      'Monthly performance reviews explaining spend, clicks, inquiries, and future recommendations.'
     ],
     howItWorks: [
       {
         step: 1,
         title: 'Audit',
-        description: 'We examine your existing site content, identifying top-performing pages, outdated copy, and critical subject areas your website currently overlooks.'
+        description: 'We review past advertising accounts, landing page conversion health, and competitor ad strategies to establish a realistic baseline for your budget.'
       },
       {
         step: 2,
         title: 'Plan',
-        description: 'We construct a practical editorial plan focused on questions your customers frequently ask, organizing topics by relevance and search opportunity.'
+        description: 'We structure targeted campaigns with tightly focused ad groups, negative keyword lists, and dedicated landing page destinations.'
       },
       {
         step: 3,
         title: 'Fix',
-        description: 'Whistlenaut drafts plain-language articles, structures informative headers, and writes clear explanations that make complex subjects easy to grasp.'
+        description: 'We write clear ad headlines, configure conversion tracking parameters, establish bidding guardrails, and launch campaigns smoothly.'
       },
       {
         step: 4,
         title: 'Track',
-        description: 'We monitor page views, search queries driving readers to each article, and user engagement metrics to refine subsequent publication topics.'
+        description: 'We evaluate search term reports weekly, pausing non-performing queries, adjusting bids, and sharing honest monthly breakdowns of spend and outcomes.'
       }
     ],
-    honestExpectations: 'Content marketing is a compounding investment rather than an immediate traffic tap. A single blog post rarely transforms a business overnight. Consistent, quality writing builds domain authority over six to twelve months as search engines recognize your depth of knowledge. We focus on clarity, accuracy, and reader utility rather than vanity publishing volume.',
+    honestExpectations: 'Digital advertising is an active testing environment. Platform ad costs fluctuate based on competition, auction dynamics, and seasonal trends. Whistlenaut never promises guaranteed returns on ad spend (ROAS), fixed cost-per-click numbers, or guaranteed sales. We commit to disciplined budget management, transparent reporting, and relentless reduction of wasteful ad spend.',
     relatedServices: [
       { slug: 'seo', title: 'SEO' },
-      { slug: 'email-marketing', title: 'Email Marketing' }
+      { slug: 'social-media-marketing', title: 'Social Media Marketing' }
     ],
-    relatedBlogSlug: 'seo-myths-and-fixes'
+    relatedBlogSlug: 'how-google-ranks-a-website'
   },
   {
     id: 'social-media-marketing',
@@ -231,8 +231,8 @@ export const servicesData: ServiceItem[] = [
     ],
     honestExpectations: 'Social media algorithms shift frequently, and organic reach varies widely across platforms. Genuine audience growth requires patience and sustained effort over many months. We do not use automated follower bots, follow-unfollow schemes, or fabricated engagement pods. We build credible, authentic presence that reflects your true business values.',
     relatedServices: [
-      { slug: 'content-marketing', title: 'Content Marketing' },
-      { slug: 'paid-ads', title: 'Paid Ads' }
+      { slug: 'paid-ads', title: 'Paid Ads' },
+      { slug: 'email-marketing', title: 'Email Marketing' }
     ],
     relatedBlogSlug: 'local-seo-checklist'
   },
@@ -287,53 +287,53 @@ export const servicesData: ServiceItem[] = [
     relatedBlogSlug: 'seo-myths-and-fixes'
   },
   {
-    id: 'paid-ads',
-    slug: 'paid-ads',
+    id: 'content-marketing',
+    slug: 'content-marketing',
     number: '05',
-    title: 'Paid Ads',
-    shortDescription: 'Google and Meta campaigns planned around your budget.',
-    heroSummary: 'Whistlenaut plans, configures, and manages targeted Google and Meta advertising campaigns designed around your budget, with precise audience research and transparent tracking.',
-    whatItIs: 'Paid advertising allows your business to appear immediately before specific audiences based on what they search for on Google or their professional interests on Meta platforms (Facebook and Instagram). When planned thoughtfully, paid ads complement organic SEO by providing immediate visibility while search rankings compound. Whistlenaut manages campaigns prudently, focusing on tightly targeted keywords, clear ad copy, and transparent reporting so every dollar has an identifiable purpose.',
+    title: 'Content Marketing',
+    shortDescription: 'Useful pages, articles and guides that earn trust and traffic.',
+    heroSummary: 'Whistlenaut creates helpful blog articles, website copy, and educational guides that answer customer questions, build authority, and support your long-term organic search rankings.',
+    whatItIs: 'Content marketing is the deliberate creation and sharing of educational, relevant information that solves genuine problems for your target audience. Rather than broadcasting repetitive sales pitches, thoughtful content positions your business as a knowledgeable, trustworthy resource. When potential clients search for solutions to their challenges, your articles provide clear answers, introducing your services naturally at the moment of intent.',
     whoItsFor: [
-      'Businesses launching a new service that needs immediate visibility while SEO builds momentum.',
-      'Companies with a defined ad budget that want professional setup and ongoing management.',
-      'Founders who previously ran ads with disappointing results or confusing dashboards.',
-      'Service providers wanting targeted local exposure to capture high-intent searchers.'
+      'Businesses wanting to educate their buyers rather than relying on aggressive direct pitches.',
+      'Founders looking to establish industry credibility through helpful guides and articles.',
+      'Websites that need fresh, topical content to earn search rankings for informative queries.',
+      'Brands with existing websites whose written copy feels outdated, thin, or unclear.'
     ],
     whatIncluded: [
-      'Detailed keyword and audience targeting research tailored to your budget constraints.',
-      'Compelling ad copy writing and creative variation testing for maximum clarity.',
-      'Conversion tracking configuration in Google Analytics to measure real inquiry actions.',
-      'Negative keyword management to prevent wasteful spending on irrelevant search queries.',
-      'Monthly performance reviews explaining spend, clicks, inquiries, and future recommendations.'
+      'Audience question research identifying what your prospective customers actually search for.',
+      'Content calendar outlining topics, publication schedules, and target search phrases.',
+      'Well-researched, clearly written articles and website copy tailored to your brand voice.',
+      'Internal linking strategy connecting blog posts directly to relevant service pages.',
+      'Review and revitalization of older, underperforming articles to recover visibility.'
     ],
     howItWorks: [
       {
         step: 1,
         title: 'Audit',
-        description: 'We review past advertising accounts, landing page conversion health, and competitor ad strategies to establish a realistic baseline for your budget.'
+        description: 'We examine your existing site content, identifying top-performing pages, outdated copy, and critical subject areas your website currently overlooks.'
       },
       {
         step: 2,
         title: 'Plan',
-        description: 'We structure targeted campaigns with tightly focused ad groups, negative keyword lists, and dedicated landing page destinations.'
+        description: 'We construct a practical editorial plan focused on questions your customers frequently ask, organizing topics by relevance and search opportunity.'
       },
       {
         step: 3,
         title: 'Fix',
-        description: 'We write clear ad headlines, configure conversion tracking parameters, establish bidding guardrails, and launch campaigns smoothly.'
+        description: 'Whistlenaut drafts plain-language articles, structures informative headers, and writes clear explanations that make complex subjects easy to grasp.'
       },
       {
         step: 4,
         title: 'Track',
-        description: 'We evaluate search term reports weekly, pausing non-performing queries, adjusting bids, and sharing honest monthly breakdowns of spend and outcomes.'
+        description: 'We monitor page views, search queries driving readers to each article, and user engagement metrics to refine subsequent publication topics.'
       }
     ],
-    honestExpectations: 'Digital advertising is an active testing environment. Platform ad costs fluctuate based on competition, auction dynamics, and seasonal trends. Whistlenaut never promises guaranteed returns on ad spend (ROAS), fixed cost-per-click numbers, or guaranteed sales. We commit to disciplined budget management, transparent reporting, and relentless reduction of wasteful ad spend.',
+    honestExpectations: 'Content marketing is a compounding investment rather than an immediate traffic tap. A single blog post rarely transforms a business overnight. Consistent, quality writing builds domain authority over six to twelve months as search engines recognize your depth of knowledge. We focus on clarity, accuracy, and reader utility rather than vanity publishing volume.',
     relatedServices: [
       { slug: 'seo', title: 'SEO' },
-      { slug: 'social-media-marketing', title: 'Social Media Marketing' }
+      { slug: 'email-marketing', title: 'Email Marketing' }
     ],
-    relatedBlogSlug: 'how-google-ranks-a-website'
+    relatedBlogSlug: 'seo-myths-and-fixes'
   }
 ];

@@ -11,8 +11,8 @@ export const seoMetadata = [
   },
   {
     path: '/services/',
-    title: 'Digital Marketing Services: SEO, Content, Email and Ads',
-    description: 'Explore Whistlenaut’s five digital marketing services: SEO, content, social media, email and paid ads, all explained in plain language and planned around you.'
+    title: 'Digital Marketing Services: SEO, Paid Ads, Social & Email',
+    description: 'Explore Whistlenaut’s five digital marketing services: SEO, paid ads, social media, email and content marketing, all explained in calm, clear language.'
   },
   {
     path: '/services/seo/',
@@ -20,9 +20,9 @@ export const seoMetadata = [
     description: 'Whistlenaut’s SEO services cover local, on-page, technical, link building, e-commerce and audits, helping the right people find you on Google and Maps.'
   },
   {
-    path: '/services/content-marketing/',
-    title: 'Content Marketing: Blogs, Copy and Guides | Whistlenaut',
-    description: 'Whistlenaut creates useful blog posts, website copy and guides that earn trust and attention. See how content marketing supports your SEO and your customers.'
+    path: '/services/paid-ads/',
+    title: 'Paid Ads on Google and Meta: Planned for You | Whistlenaut',
+    description: 'Whistlenaut plans and manages Google and Meta ad campaigns around your budget, with careful audience research, clear tracking and honest monthly reviews.'
   },
   {
     path: '/services/social-media-marketing/',
@@ -35,9 +35,9 @@ export const seoMetadata = [
     description: 'Whistlenaut builds simple email marketing, including welcome emails, newsletters and follow-ups, that keep customers and leads connected with your business.'
   },
   {
-    path: '/services/paid-ads/',
-    title: 'Paid Ads on Google and Meta: Planned for You | Whistlenaut',
-    description: 'Whistlenaut plans and manages Google and Meta ad campaigns around your budget, with careful audience research, clear tracking and honest monthly reviews.'
+    path: '/services/content-marketing/',
+    title: 'Content Marketing: Blogs, Copy and Guides | Whistlenaut',
+    description: 'Whistlenaut creates useful blog posts, website copy and guides that earn trust and attention. See how content marketing supports your SEO and your customers.'
   },
   {
     path: '/blog/',

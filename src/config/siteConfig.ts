@@ -45,9 +45,9 @@ export const siteConfig = {
           summary: "Help the right people find your business on Google and Maps." 
         },
         { 
-          label: "Content Marketing", 
-          path: "/services/content-marketing/", 
-          summary: "Useful pages, articles and guides that earn trust and traffic." 
+          label: "Paid Ads", 
+          path: "/services/paid-ads/", 
+          summary: "Google and Meta campaigns planned around your budget." 
         },
         { 
           label: "Social Media Marketing", 
@@ -60,9 +60,9 @@ export const siteConfig = {
           summary: "Simple emails that keep customers and leads in touch." 
         },
         { 
-          label: "Paid Ads", 
-          path: "/services/paid-ads/", 
-          summary: "Google and Meta campaigns planned around your budget." 
+          label: "Content Marketing", 
+          path: "/services/content-marketing/", 
+          summary: "Useful pages, articles and guides that earn trust and traffic." 
         },
       ]
     },

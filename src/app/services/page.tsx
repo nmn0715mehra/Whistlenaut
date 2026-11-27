@@ -8,15 +8,15 @@ import { siteConfig } from '../../config/siteConfig';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Digital Marketing Services: SEO, Content, Email and Ads',
+    absolute: 'Digital Marketing Services: SEO, Paid Ads, Social & Email',
   },
-  description: 'Explore Whistlenaut’s five digital marketing services: SEO, content, social media, email and paid ads, all explained in plain language and planned around you.',
+  description: 'Explore Whistlenaut’s five digital marketing services: SEO, paid ads, social media, email and content marketing, all explained in calm, clear language.',
   alternates: {
     canonical: `${siteConfig.siteUrl}/services/`,
   },
   openGraph: {
-    title: 'Digital Marketing Services: SEO, Content, Email and Ads',
-    description: 'Explore Whistlenaut’s five digital marketing services: SEO, content, social media, email and paid ads, all explained in plain language and planned around you.',
+    title: 'Digital Marketing Services: SEO, Paid Ads, Social & Email',
+    description: 'Explore Whistlenaut’s five digital marketing services: SEO, paid ads, social media, email and content marketing, all explained in calm, clear language.',
     url: `${siteConfig.siteUrl}/services/`,
     siteName: siteConfig.brandName,
     type: 'website',
@@ -28,8 +28,8 @@ export default function ServicesPage() {
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Digital Marketing Services: SEO, Content, Email and Ads",
-      "description": "Explore Whistlenaut’s five digital marketing services: SEO, content, social media, email and paid ads, all explained in plain language and planned around you.",
+      "name": "Digital Marketing Services: SEO, Paid Ads, Social & Email",
+      "description": "Explore Whistlenaut’s five digital marketing services: SEO, paid ads, social media, email and content marketing, all explained in calm, clear language.",
       "url": `${siteConfig.siteUrl}/services/`,
     },
     {
