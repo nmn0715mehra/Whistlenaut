@@ -58,13 +58,13 @@ export default function AboutPage() {
       />
 
       {/* Navy Title Band */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-16 md:py-20 lg:py-24">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-12 md:py-14">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs items={[{ label: 'About' }]} />
-          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-3">
+          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-2.5">
             About
           </p>
-          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.14] tracking-[-0.015em] mb-4">
+          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.14] tracking-[-0.015em] mb-3">
             Be noticed. Be found.
           </h1>
           <p className="lead text-lg sm:text-[1.2rem] text-[#C3CFE0] max-w-[34em] leading-[1.65]">
@@ -74,11 +74,11 @@ export default function AboutPage() {
       </div>
 
       {/* Content on Sand Background */}
-      <div className="py-20 md:py-28 lg:py-32">
+      <div className="py-12 md:py-16">
         <div className="max-w-[1080px] mx-auto px-5">
           {/* Brand Story Section */}
-          <section className="max-w-[780px] mb-16 md:mb-20 text-[#17305B] text-base sm:text-lg leading-relaxed space-y-5">
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-5">
+          <section className="max-w-[780px] mb-10 md:mb-12 text-[#17305B] text-base sm:text-lg leading-relaxed space-y-4">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-4">
               The idea behind Whistlenaut
             </h2>
             <p>
@@ -90,9 +90,9 @@ export default function AboutPage() {
           </section>
 
           {/* Four Working Principles */}
-          <section className="mb-16 md:mb-20">
-            <div className="mb-10">
-              <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-3">
+          <section className="mb-10 md:mb-12">
+            <div className="mb-8">
+              <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#2F6B50] mb-2.5">
                 Our Standards
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy">
@@ -100,7 +100,7 @@ export default function AboutPage() {
               </h2>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
               <div className="card bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-7 sm:p-8 shadow-card">
                 <div className="w-11 h-11 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-5">
                   01

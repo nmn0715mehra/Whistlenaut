@@ -127,7 +127,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       />
 
       {/* Navy Title Band matching reference design */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-16 md:py-20 lg:py-24">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-12 md:py-14">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs
             items={[
@@ -135,16 +135,16 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               { label: service.title }
             ]}
           />
-          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-3">
+          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-2.5">
             Service {service.number}
           </p>
-          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.14] tracking-[-0.015em] mb-4">
+          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.14] tracking-[-0.015em] mb-3">
             {service.title}
           </h1>
           <p className="lead text-lg sm:text-[1.2rem] text-[#C3CFE0] max-w-[34em] leading-[1.65]">
             {service.heroSummary}
           </p>
-          <div className="mt-8">
+          <div className="mt-6">
             <Link
               href="/free-seo-audit/"
               className="btn s inline-flex items-center justify-center min-h-[50px] px-8 py-3.5 rounded-full font-semibold text-[#17305B] bg-[#8CC3A3] hover:translate-y-[-2px] transition-transform shadow-btn"
@@ -156,11 +156,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       </div>
 
       {/* Main Content on Sand Background */}
-      <article className="py-20 md:py-28 lg:py-32">
+      <article className="py-12 md:py-16">
         <div className="max-w-[840px] mx-auto px-5">
           {/* 1. What it is */}
-          <section className="mb-14 pb-12 border-b border-[#E6DCC6]">
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-4">
+          <section className="mb-10 pb-8 border-b border-[#E6DCC6]">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-3">
               What it is
             </h2>
             <div className="text-[#17305B] text-base sm:text-lg leading-relaxed space-y-4">
@@ -170,8 +170,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
           {/* Special Flagship SEO Page: Six Sub-sections */}
           {service.seoSections && service.seoSections.length > 0 && (
-            <section className="mb-14 pb-12 border-b border-[#E6DCC6]">
-              <div className="mb-8">
+            <section className="mb-10 pb-8 border-b border-[#E6DCC6]">
+              <div className="mb-6">
                 <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
                   Comprehensive Scope
                 </p>

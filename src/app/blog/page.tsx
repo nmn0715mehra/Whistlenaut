@@ -65,13 +65,13 @@ export default function BlogHubPage() {
       />
 
       {/* Navy Title Band */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-16 md:py-20 lg:py-24">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-12 md:py-14">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs items={[{ label: 'Blog' }]} />
-          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-3">
+          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-2.5">
             Learn SEO calmly
           </p>
-          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.14] tracking-[-0.015em] mb-4">
+          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.14] tracking-[-0.015em] mb-3">
             Blog
           </h1>
           <p className="lead text-lg sm:text-[1.2rem] text-[#C3CFE0] max-w-[34em] leading-[1.65]">
@@ -81,9 +81,9 @@ export default function BlogHubPage() {
       </div>
 
       {/* Blog Cards Grid on Sand Background */}
-      <div className="py-20 md:py-28 lg:py-32">
+      <div className="py-12 md:py-16">
         <div className="max-w-[1080px] mx-auto px-5">
-          <div className="grid gap-6 md:gap-8 md:grid-cols-2 lg:grid-cols-3 mb-20 md:mb-24">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 mb-12 md:mb-14">
             {blogPosts.map((post) => (
               <article
                 key={post.slug}

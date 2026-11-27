@@ -59,13 +59,13 @@ export default function ContactPage() {
       />
 
       {/* Navy Title Band */}
-      <div className="bg-[#17305B] text-[#F8F2E7] py-16 md:py-20 lg:py-24">
+      <div className="bg-[#17305B] text-[#F8F2E7] py-12 md:py-14">
         <div className="max-w-[1080px] mx-auto px-5">
           <Breadcrumbs items={[{ label: 'Contact' }]} />
-          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-3">
+          <p className="eb text-xs font-bold tracking-[0.12em] uppercase text-[#8CC3A3] mb-2.5">
             Contact
           </p>
-          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.14] tracking-[-0.015em] mb-4">
+          <h1 className="font-serif text-[clamp(2.2rem,6vw,3.4rem)] font-semibold text-[#F8F2E7] leading-[1.14] tracking-[-0.015em] mb-3">
             Say hello
           </h1>
           <p className="lead text-lg sm:text-[1.2rem] text-[#C3CFE0] max-w-[34em] leading-[1.65]">
@@ -75,10 +75,10 @@ export default function ContactPage() {
       </div>
 
       {/* Content on Sand Background */}
-      <div className="py-20 md:py-28 lg:py-32">
+      <div className="py-12 md:py-16">
         <div className="max-w-[1080px] mx-auto px-5">
           {/* Contact Cards Grid */}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-16 md:mb-20">
+          <div className="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-10 md:mb-12">
             {/* Email */}
             <div className="card bg-[#FFFDF8] border border-[#E6DCC6] rounded-[24px] p-7 sm:p-8 shadow-card hover:border-[#8CC3A3] transition-all">
               <h3 className="font-serif text-xl font-semibold text-navy mb-2.5">
