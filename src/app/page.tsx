@@ -355,7 +355,200 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. QUICK ANSWERS / FAQ (ALT BG #E3F1E7) */}
+      {/* 6. ABOUT SECTION (ALT BG #E3F1E7) */}
+      <section className="sec alt bg-[#E3F1E7] py-14" id="about">
+        <div className="max-w-[1080px] mx-auto px-5">
+          <div className="rv mb-8">
+            <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+              About
+            </p>
+            <h2 className="font-serif text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold text-navy mb-3">
+              Be noticed. Be found.
+            </h2>
+            <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.6]">
+              The whistle is about being noticed and heard. The naut is about navigating Google like a sailor, with a clear map.
+            </p>
+          </div>
+
+          {/* 4 Working Principles */}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-10">
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+              <div className="w-10 h-10 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-4">
+                01
+              </div>
+              <h3 className="font-serif text-lg font-semibold text-navy mb-2">
+                Plain language
+              </h3>
+              <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
+                Everything is explained simply. Digital marketing does not need to sound mysterious or overwhelming.
+              </p>
+            </div>
+
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+              <div className="w-10 h-10 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-4">
+                02
+              </div>
+              <h3 className="font-serif text-lg font-semibold text-navy mb-2">
+                Fundamentals first
+              </h3>
+              <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
+                Fix the basics before anything fancy. A site needs clean technical crawlability, clear answers, and fast pages.
+              </p>
+            </div>
+
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+              <div className="w-10 h-10 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-4">
+                03
+              </div>
+              <h3 className="font-serif text-lg font-semibold text-navy mb-2">
+                Honest results
+              </h3>
+              <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
+                Clear timelines, no guarantees. Sustainable search gains take several months of steady, honest work.
+              </p>
+            </div>
+
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+              <div className="w-10 h-10 rounded-full bg-[#E3F1E7] text-[#2F6B50] font-bold text-sm flex items-center justify-center mb-4">
+                04
+              </div>
+              <h3 className="font-serif text-lg font-semibold text-navy mb-2">
+                Measure and share
+              </h3>
+              <p className="text-[#4A5E7A] text-sm leading-relaxed m-0">
+                Track changes and share what is learned. Data should tell a plain-language story you understand.
+              </p>
+            </div>
+          </div>
+
+          {/* Personal Note from Founder */}
+          <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[26px] p-6 sm:p-8 shadow-card flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
+            <div
+              className="ph w-[100px] h-[100px] rounded-full bg-[#E3F1E7] border-2 border-dashed border-[#8CC3A3] flex flex-col items-center justify-center text-[#2F6B50] text-xs font-semibold text-center flex-shrink-0"
+              aria-label="Founder photo placeholder"
+            >
+              <span>Your photo</span>
+            </div>
+
+            <div className="flex-1 text-center sm:text-left">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#2F6B50] block mb-1">
+                A personal note
+              </span>
+              <h3 className="font-serif text-xl sm:text-2xl font-semibold text-navy mb-2.5">
+                A note from the founder
+              </h3>
+              <p className="text-[#4A5E7A] text-sm sm:text-base leading-relaxed mb-4">
+                Whistlenaut is a growing freelance practice that explains everything it does. I work directly on every audit and recommendation, making sure you understand the reasons behind every fix. My goal is to give independent businesses and founders honest advice without the agency bloat or confusing marketing jargon.
+              </p>
+              <div className="text-xs text-[#4A5E7A] bg-[#F8F2E7] p-3 rounded-[12px] border border-[#E6DCC6] mb-3">
+                <strong className="text-navy">Primary tools used:</strong> {siteConfig.founderTools}
+              </div>
+              <div className="font-serif font-bold text-navy text-lg">
+                {siteConfig.founderName}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. CONTACT SECTION */}
+      <section className="sec py-14" id="contact">
+        <div className="max-w-[1080px] mx-auto px-5">
+          <div className="rv mb-8">
+            <p className="eb text-xs font-bold tracking-[0.1em] uppercase text-[#2F6B50] mb-2">
+              Contact
+            </p>
+            <h2 className="font-serif text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold text-navy mb-3">
+              Say hello
+            </h2>
+            <p className="lead text-lg sm:text-[1.2rem] text-[#4A5E7A] max-w-[34em] leading-[1.6]">
+              Tell Whistlenaut about your business. The best first step is the free audit.
+            </p>
+          </div>
+
+          {/* Contact Cards Grid */}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+            {/* Email */}
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+              <h3 className="font-serif text-xl font-semibold text-navy mb-2">
+                Email
+              </h3>
+              <p className="text-xs text-[#4A5E7A] mb-3">
+                For detailed project questions.
+              </p>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="text-sm font-semibold text-navy hover:text-[#2F6B50] hover:underline break-all block"
+              >
+                {siteConfig.email}
+              </a>
+            </div>
+
+            {/* Phone */}
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+              <h3 className="font-serif text-xl font-semibold text-navy mb-2">
+                Phone
+              </h3>
+              <p className="text-xs text-[#4A5E7A] mb-3">
+                Call for direct conversation.
+              </p>
+              <a
+                href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}
+                className="text-sm font-semibold text-navy hover:text-[#2F6B50] hover:underline block"
+              >
+                {siteConfig.phone}
+              </a>
+            </div>
+
+            {/* LinkedIn */}
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+              <h3 className="font-serif text-xl font-semibold text-navy mb-2">
+                LinkedIn
+              </h3>
+              <p className="text-xs text-[#4A5E7A] mb-3">
+                Professional updates and network.
+              </p>
+              <a
+                href={siteConfig.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-navy hover:text-[#2F6B50] hover:underline block break-all"
+              >
+                {siteConfig.linkedinUrl.replace(/^https?:\/\//, '')}
+              </a>
+            </div>
+
+            {/* Instagram */}
+            <div className="card rv bg-[#FFFDF8] border border-[#E6DCC6] rounded-[22px] p-6 shadow-card hover:border-[#8CC3A3] transition-all">
+              <h3 className="font-serif text-xl font-semibold text-navy mb-2">
+                Instagram
+              </h3>
+              <p className="text-xs text-[#4A5E7A] mb-3">
+                Social presence and quick updates.
+              </p>
+              <a
+                href={siteConfig.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-navy hover:text-[#2F6B50] hover:underline block break-all"
+              >
+                @whistlenaut
+              </a>
+            </div>
+          </div>
+
+          <div className="rv flex gap-3 flex-wrap">
+            <a
+              href="#audit"
+              className="btn inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-full font-semibold text-[1rem] bg-navy text-[#F8F2E7] shadow-btn hover:translate-y-[-2px] transition-transform"
+            >
+              Get a free SEO audit
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. QUICK ANSWERS / FAQ (ALT BG #E3F1E7) */}
       <section className="sec alt bg-[#E3F1E7] py-14" id="faq">
         <div className="max-w-[780px] mx-auto px-5">
           <div className="rv">

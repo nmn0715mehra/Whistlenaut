@@ -62,11 +62,10 @@ export const Navbar: React.FC = () => {
             <Link
               href="/"
               aria-current={isActive('/') && pathname !== '/free-seo-audit/' && !pathname.startsWith('/services/') && !pathname.startsWith('/blog/') && pathname !== '/about/' && pathname !== '/contact/' ? 'page' : undefined}
-              className={`px-3.5 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-full ${
-                isActive('/') && pathname !== '/free-seo-audit/' && !pathname.startsWith('/services/') && !pathname.startsWith('/blog/') && pathname !== '/about/' && pathname !== '/contact/'
+              className={`px-3.5 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-full ${isActive('/') && pathname !== '/free-seo-audit/' && !pathname.startsWith('/services/') && !pathname.startsWith('/blog/') && pathname !== '/about/' && pathname !== '/contact/'
                   ? 'bg-navy text-[#F8F2E7]'
                   : 'text-navy hover:bg-[#E3F1E7]'
-              }`}
+                }`}
             >
               Home
             </Link>
@@ -75,11 +74,10 @@ export const Navbar: React.FC = () => {
             <Link
               href={pathname === '/' ? '#audit' : '/free-seo-audit/'}
               aria-current={isActive('/free-seo-audit/') ? 'page' : undefined}
-              className={`px-3.5 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-full ${
-                isActive('/free-seo-audit/')
+              className={`px-3.5 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-full ${isActive('/free-seo-audit/')
                   ? 'bg-navy text-[#F8F2E7]'
                   : 'text-navy hover:bg-[#E3F1E7]'
-              }`}
+                }`}
             >
               Free SEO Audit
             </Link>
@@ -90,11 +88,10 @@ export const Navbar: React.FC = () => {
                 <Link
                   href={pathname === '/' ? '#services' : '/services/'}
                   aria-current={isActive('/services/') ? 'page' : undefined}
-                  className={`px-3 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-l-full ${
-                    isActive('/services/')
+                  className={`px-3 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-l-full ${isActive('/services/')
                       ? 'bg-navy text-[#F8F2E7]'
                       : 'text-navy hover:bg-[#E3F1E7]'
-                  }`}
+                    }`}
                 >
                   Services
                 </Link>
@@ -104,22 +101,21 @@ export const Navbar: React.FC = () => {
                   aria-label="Toggle services menu"
                   aria-expanded={isServicesOpen}
                   aria-haspopup="true"
-                  className={`pr-2.5 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-r-full ${
-                    isActive('/services/')
+                  className={`pr-2.5 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-r-full ${isActive('/services/')
                       ? 'bg-navy text-[#F8F2E7]'
                       : 'text-navy hover:bg-[#E3F1E7]'
-                  }`}
+                    }`}
                 >
-                  <ChevronDown 
-                    className={`w-4 h-4 transition-transform duration-200 ${isServicesOpen ? 'rotate-180' : ''}`} 
-                    aria-hidden="true" 
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-200 ${isServicesOpen ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
                   />
                 </button>
               </div>
 
               {/* Services Dropdown Menu */}
               {isServicesOpen && (
-                <div 
+                <div
                   role="menu"
                   aria-label="Services Submenu"
                   className="absolute left-0 mt-2 w-72 rounded-2xl bg-[#FFFDF8] border border-[#E6DCC6] shadow-card py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
@@ -138,11 +134,10 @@ export const Navbar: React.FC = () => {
                       key={item.path}
                       href={item.path}
                       role="menuitem"
-                      className={`block px-4 py-2.5 text-sm transition-colors duration-150 ${
-                        pathname === item.path 
-                          ? 'bg-[#E3F1E7] text-[#17305B] font-semibold' 
+                      className={`block px-4 py-2.5 text-sm transition-colors duration-150 ${pathname === item.path
+                          ? 'bg-[#E3F1E7] text-[#17305B] font-semibold'
                           : 'text-[#17305B] hover:bg-[#E3F1E7]/60'
-                      }`}
+                        }`}
                     >
                       <div className="font-semibold">{item.label}</div>
                       <div className="text-xs text-[#4A5E7A] line-clamp-1 mt-0.5">{item.summary}</div>
@@ -154,39 +149,36 @@ export const Navbar: React.FC = () => {
 
             {/* 4. Blog */}
             <Link
-              href="/blog/"
+              href={pathname === '/' ? '#blog' : '/blog/'}
               aria-current={isActive('/blog/') ? 'page' : undefined}
-              className={`px-3.5 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-full ${
-                isActive('/blog/')
+              className={`px-3.5 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-full ${isActive('/blog/')
                   ? 'bg-navy text-[#F8F2E7]'
                   : 'text-navy hover:bg-[#E3F1E7]'
-              }`}
+                }`}
             >
               Blog
             </Link>
 
             {/* 5. About */}
             <Link
-              href="/about/"
+              href={pathname === '/' ? '#about' : '/about/'}
               aria-current={isActive('/about/') ? 'page' : undefined}
-              className={`px-3.5 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-full ${
-                isActive('/about/')
+              className={`px-3.5 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-full ${isActive('/about/')
                   ? 'bg-navy text-[#F8F2E7]'
                   : 'text-navy hover:bg-[#E3F1E7]'
-              }`}
+                }`}
             >
               About
             </Link>
 
             {/* 6. Contact */}
             <Link
-              href="/contact/"
+              href={pathname === '/' ? '#contact' : '/contact/'}
               aria-current={isActive('/contact/') ? 'page' : undefined}
-              className={`px-3.5 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-full ${
-                isActive('/contact/')
+              className={`px-3.5 py-2 text-[0.9375rem] font-medium transition-colors duration-200 rounded-full ${isActive('/contact/')
                   ? 'bg-navy text-[#F8F2E7]'
                   : 'text-navy hover:bg-[#E3F1E7]'
-              }`}
+                }`}
             >
               Contact
             </Link>
@@ -210,18 +202,17 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer Menu - EXACT Order */}
       {isMobileMenuOpen && (
-        <nav 
+        <nav
           aria-label="Mobile Navigation"
           className="min-[900px]:hidden flex flex-col bg-[#F8F2E7] px-5 py-3 pb-5 border-b border-[#E6DCC6] space-y-1 animate-in fade-in duration-150"
         >
           {/* 1. Home */}
           <Link
             href="/"
-            className={`px-4 py-2.5 rounded-full text-base font-medium transition-colors ${
-              isActive('/') && pathname !== '/free-seo-audit/' && !pathname.startsWith('/services/') && !pathname.startsWith('/blog/') && pathname !== '/about/' && pathname !== '/contact/'
+            className={`px-4 py-2.5 rounded-full text-base font-medium transition-colors ${isActive('/') && pathname !== '/free-seo-audit/' && !pathname.startsWith('/services/') && !pathname.startsWith('/blog/') && pathname !== '/about/' && pathname !== '/contact/'
                 ? 'bg-navy text-[#F8F2E7]'
                 : 'text-navy hover:bg-[#E3F1E7]'
-            }`}
+              }`}
           >
             Home
           </Link>
@@ -229,11 +220,10 @@ export const Navbar: React.FC = () => {
           {/* 2. Free SEO Audit */}
           <Link
             href={pathname === '/' ? '#audit' : '/free-seo-audit/'}
-            className={`px-4 py-2.5 rounded-full text-base font-medium transition-colors ${
-              isActive('/free-seo-audit/')
+            className={`px-4 py-2.5 rounded-full text-base font-medium transition-colors ${isActive('/free-seo-audit/')
                 ? 'bg-navy text-[#F8F2E7]'
                 : 'text-navy hover:bg-[#E3F1E7]'
-            }`}
+              }`}
           >
             Free SEO Audit
           </Link>
@@ -243,9 +233,8 @@ export const Navbar: React.FC = () => {
             <div className="flex items-center justify-between px-4 py-2.5 rounded-full hover:bg-[#E3F1E7]">
               <Link
                 href={pathname === '/' ? '#services' : '/services/'}
-                className={`text-base font-medium flex-1 ${
-                  isActive('/services/') ? 'text-navy font-bold' : 'text-navy'
-                }`}
+                className={`text-base font-medium flex-1 ${isActive('/services/') ? 'text-navy font-bold' : 'text-navy'
+                  }`}
               >
                 Services
               </Link>
@@ -265,9 +254,8 @@ export const Navbar: React.FC = () => {
                   <Link
                     key={item.path}
                     href={item.path}
-                    className={`block px-3 py-2 rounded-lg text-sm ${
-                      pathname === item.path ? 'bg-navy text-[#F8F2E7] font-semibold' : 'text-navy hover:bg-[#E3F1E7]'
-                    }`}
+                    className={`block px-3 py-2 rounded-lg text-sm ${pathname === item.path ? 'bg-navy text-[#F8F2E7] font-semibold' : 'text-navy hover:bg-[#E3F1E7]'
+                      }`}
                   >
                     {item.label}
                   </Link>
@@ -278,36 +266,33 @@ export const Navbar: React.FC = () => {
 
           {/* 4. Blog */}
           <Link
-            href="/blog/"
-            className={`px-4 py-2.5 rounded-full text-base font-medium transition-colors ${
-              isActive('/blog/')
+            href={pathname === '/' ? '#blog' : '/blog/'}
+            className={`px-4 py-2.5 rounded-full text-base font-medium transition-colors ${isActive('/blog/')
                 ? 'bg-navy text-[#F8F2E7]'
                 : 'text-navy hover:bg-[#E3F1E7]'
-            }`}
+              }`}
           >
             Blog
           </Link>
 
           {/* 5. About */}
           <Link
-            href="/about/"
-            className={`px-4 py-2.5 rounded-full text-base font-medium transition-colors ${
-              isActive('/about/')
+            href={pathname === '/' ? '#about' : '/about/'}
+            className={`px-4 py-2.5 rounded-full text-base font-medium transition-colors ${isActive('/about/')
                 ? 'bg-navy text-[#F8F2E7]'
                 : 'text-navy hover:bg-[#E3F1E7]'
-            }`}
+              }`}
           >
             About
           </Link>
 
           {/* 6. Contact */}
           <Link
-            href="/contact/"
-            className={`px-4 py-2.5 rounded-full text-base font-medium transition-colors ${
-              isActive('/contact/')
+            href={pathname === '/' ? '#contact' : '/contact/'}
+            className={`px-4 py-2.5 rounded-full text-base font-medium transition-colors ${isActive('/contact/')
                 ? 'bg-navy text-[#F8F2E7]'
                 : 'text-navy hover:bg-[#E3F1E7]'
-            }`}
+              }`}
           >
             Contact
           </Link>
