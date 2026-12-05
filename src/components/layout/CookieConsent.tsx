@@ -4,6 +4,27 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { siteConfig } from '../../config/siteConfig';
 
+const updateGoogleConsent = (granted: boolean) => {
+  if (typeof window !== 'undefined' && (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag) {
+    (window as unknown as { gtag: (...args: unknown[]) => void }).gtag('consent', 'update', {
+      analytics_storage: granted ? 'granted' : 'denied',
+      ad_storage: granted ? 'granted' : 'denied',
+    });
+  }
+};
+
+const loadGoogleTagManager = () => {
+  if (!siteConfig.gtmId || siteConfig.gtmId === '[GTM_ID]' || document.getElementById('gtm-script')) {
+    return;
+  }
+
+  const script = document.createElement('script');
+  script.id = 'gtm-script';
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${siteConfig.gtmId}`;
+  document.head.appendChild(script);
+};
+
 export const CookieConsent: React.FC = () => {
   const [showConsent, setShowConsent] = useState(false);
 
@@ -13,6 +34,7 @@ export const CookieConsent: React.FC = () => {
     if (!savedChoice) {
       setShowConsent(true);
     } else if (savedChoice === 'accepted') {
+      updateGoogleConsent(true);
       loadGoogleTagManager();
     }
   }, []);
@@ -28,27 +50,6 @@ export const CookieConsent: React.FC = () => {
     localStorage.setItem('whistlenaut_cookie_consent', 'declined');
     setShowConsent(false);
     updateGoogleConsent(false);
-  };
-
-  const updateGoogleConsent = (granted: boolean) => {
-    if (typeof window !== 'undefined' && (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag) {
-      (window as unknown as { gtag: (...args: unknown[]) => void }).gtag('consent', 'update', {
-        analytics_storage: granted ? 'granted' : 'denied',
-        ad_storage: granted ? 'granted' : 'denied',
-      });
-    }
-  };
-
-  const loadGoogleTagManager = () => {
-    if (!siteConfig.gtmId || siteConfig.gtmId === '[GTM_ID]' || document.getElementById('gtm-script')) {
-      return;
-    }
-
-    const script = document.createElement('script');
-    script.id = 'gtm-script';
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtm.js?id=${siteConfig.gtmId}`;
-    document.head.appendChild(script);
   };
 
   if (!showConsent) return null;

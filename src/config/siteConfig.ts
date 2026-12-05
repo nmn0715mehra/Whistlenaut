@@ -25,7 +25,7 @@ export const siteConfig = {
 
   // Integration Placeholders
   web3formsAccessKey: "[WEB3FORMS_ACCESS_KEY]",
-  gtmId: "[GTM_ID]", // Google Tag Manager container ID, e.g. "GTM-XXXXXX"
+  gtmId: "GTM-5JXL5ZSW", // Google Tag Manager container ID
   gscVerification: "[GSC_VERIFICATION]", // Google Search Console verification code
 
   // Optional tool stack on About page
@@ -35,34 +35,34 @@ export const siteConfig = {
   navLinks: [
     { label: "Home", path: "/" },
     { label: "Free Consultation", path: "/free-seo-audit/" },
-    { 
-      label: "Services", 
+    {
+      label: "Services",
       path: "/services/",
       subItems: [
-        { 
-          label: "SEO", 
-          path: "/services/seo/", 
-          summary: "Help the right people find your business on Google and Maps." 
+        {
+          label: "SEO",
+          path: "/services/seo/",
+          summary: "Help the right people find your business on Google and Maps."
         },
-        { 
-          label: "Paid Ads", 
-          path: "/services/paid-ads/", 
-          summary: "Google and Meta campaigns planned around your budget." 
+        {
+          label: "Paid Ads",
+          path: "/services/paid-ads/",
+          summary: "Google and Meta campaigns planned around your budget."
         },
-        { 
-          label: "Social Media Marketing", 
-          path: "/services/social-media-marketing/", 
-          summary: "Consistent, thoughtful posting that builds an audience." 
+        {
+          label: "Social Media Marketing",
+          path: "/services/social-media-marketing/",
+          summary: "Consistent, thoughtful posting that builds an audience."
         },
-        { 
-          label: "Email Marketing", 
-          path: "/services/email-marketing/", 
-          summary: "Simple emails that keep customers and leads in touch." 
+        {
+          label: "Email Marketing",
+          path: "/services/email-marketing/",
+          summary: "Simple emails that keep customers and leads in touch."
         },
-        { 
-          label: "Content Marketing", 
-          path: "/services/content-marketing/", 
-          summary: "Useful pages, articles and guides that earn trust and traffic." 
+        {
+          label: "Content Marketing",
+          path: "/services/content-marketing/",
+          summary: "Useful pages, articles and guides that earn trust and traffic."
         },
       ]
     },

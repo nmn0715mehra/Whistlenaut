@@ -39,7 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${sourceSerif4.variable}`}>
       <head>
-        {/* Google Consent Mode v2 - Analytics storage denied by default */}
+        {/* Google Consent Mode v2 - Analytics & ad storage denied by default until user accepts */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -49,9 +49,18 @@ export default function RootLayout({
                 'analytics_storage': 'denied',
                 'ad_storage': 'denied'
               });
+              gtag('js', new Date());
             `,
           }}
         />
+        {/* Google Tag Manager */}
+        {siteConfig.gtmId && siteConfig.gtmId !== '[GTM_ID]' && (
+          <script
+            id="gtm-script"
+            async
+            src={`https://www.googletagmanager.com/gtm.js?id=${siteConfig.gtmId}`}
+          />
+        )}
       </head>
       <body className="bg-[#F8F2E7] text-navy antialiased selection:bg-[#8CC3A3]/40 selection:text-navy min-h-screen flex flex-col font-sans">
         <Navbar />
