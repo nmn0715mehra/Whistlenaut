@@ -14,7 +14,12 @@ const updateGoogleConsent = (granted: boolean) => {
 };
 
 const loadGoogleTagManager = () => {
-  if (!siteConfig.gtmId || siteConfig.gtmId === '[GTM_ID]' || document.getElementById('gtm-script')) {
+  if (
+    !siteConfig.gtmId ||
+    siteConfig.gtmId === '[GTM_ID]' ||
+    document.getElementById('gtm-script') ||
+    document.querySelector('script[src*="googletagmanager.com/gtm.js"]')
+  ) {
     return;
   }
 

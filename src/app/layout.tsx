@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import { Inter, Source_Serif_4 } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '../components/layout/Navbar';
@@ -40,7 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${sourceSerif4.variable}`}>
       <head>
-        {/* Google Consent Mode v2 - Must run before Google Tag Manager loads */}
+        {/* Google Consent Mode v2 & Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -51,18 +50,25 @@ export default function RootLayout({
                 'ad_storage': 'denied'
               });
               gtag('js', new Date());
+              ${siteConfig.gtmId && siteConfig.gtmId !== '[GTM_ID]'
+                ? `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${siteConfig.gtmId}');`
+                : ''
+              }
             `,
           }}
         />
       </head>
       <body className="bg-[#F8F2E7] text-navy antialiased selection:bg-[#8CC3A3]/40 selection:text-navy min-h-screen flex flex-col font-sans">
-        {/* Google Tag Manager */}
+        {/* Google Tag Manager (noscript) */}
         {siteConfig.gtmId && siteConfig.gtmId !== '[GTM_ID]' && (
-          <Script
-            id="gtm-script"
-            strategy="afterInteractive"
-            src={`https://www.googletagmanager.com/gtm.js?id=${siteConfig.gtmId}`}
-          />
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${siteConfig.gtmId}`}
+              height="0"
+              width="0"
+              style={{ display: 'none', visibility: 'hidden' }}
+            />
+          </noscript>
         )}
         <Navbar />
         <main id="main-content" className="flex-1 w-full">
