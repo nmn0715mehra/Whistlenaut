@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { Inter, Source_Serif_4 } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '../components/layout/Navbar';
@@ -39,7 +40,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${sourceSerif4.variable}`}>
       <head>
-        {/* Google Consent Mode v2 - Analytics & ad storage denied by default until user accepts */}
+        {/* Google Consent Mode v2 - Must run before Google Tag Manager loads */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -53,16 +54,16 @@ export default function RootLayout({
             `,
           }}
         />
+      </head>
+      <body className="bg-[#F8F2E7] text-navy antialiased selection:bg-[#8CC3A3]/40 selection:text-navy min-h-screen flex flex-col font-sans">
         {/* Google Tag Manager */}
         {siteConfig.gtmId && siteConfig.gtmId !== '[GTM_ID]' && (
-          <script
+          <Script
             id="gtm-script"
-            async
+            strategy="afterInteractive"
             src={`https://www.googletagmanager.com/gtm.js?id=${siteConfig.gtmId}`}
           />
         )}
-      </head>
-      <body className="bg-[#F8F2E7] text-navy antialiased selection:bg-[#8CC3A3]/40 selection:text-navy min-h-screen flex flex-col font-sans">
         <Navbar />
         <main id="main-content" className="flex-1 w-full">
           {children}
